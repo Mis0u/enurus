@@ -106,6 +106,33 @@ class ExerciseRepository extends ServiceEntityRepository
     }
 
     /**
+     * Exercices personnalisés de l'utilisateur dont le nom, casse ignorée, figure dans la liste —
+     * archivés compris (un exercice archivé garde son nom réservé, cf. copie de séance).
+     *
+     * @param list<string> $normalizedNames noms déjà passés par `ExerciseNameNormalizer`
+     * @return list<Exercise>
+     */
+    public function findCustomByOwnerAndNormalizedNames(User $owner, array $normalizedNames): array
+    {
+        if ([] === $normalizedNames) {
+            return [];
+        }
+
+        /** @var list<Exercise> */
+        return $this->createQueryBuilder('e')
+            ->leftJoin('e.exerciseMuscles', 'em')
+            ->addSelect('em')
+            ->leftJoin('em.muscleGroup', 'mg')
+            ->addSelect('mg')
+            ->where('e.owner = :owner')
+            ->andWhere('LOWER(e.name) IN (:names)')
+            ->setParameter('owner', $owner)
+            ->setParameter('names', $normalizedNames)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * Returns the user's archived custom exercises — only shown in the dedicated "Archivés"
      * filter of the library, never in the pickers.
      *
