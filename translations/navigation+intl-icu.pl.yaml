@@ -573,6 +573,8 @@ profile_connection:
             view: "Zobacz panel"
             view_for: "Zobacz panel użytkownika {nickname}"
             view_short: "Zobacz"
+            view_workouts: "Zobacz jego/jej treningi"
+            view_workouts_for: "Zobacz treningi użytkownika {nickname}"
         connections:
             empty: "Nie masz jeszcze żadnych połączeń."
             title: "Moje połączenia"
@@ -626,6 +628,24 @@ profile_connection:
             title: Udostępnij mój profil
         title: "Moje połączenia"
     workout:
+        copy:
+            bodyweight:
+                body: "Aby skopiować ten trening, musisz podać masę ciała – wymagają tego te ćwiczenia:"
+                close: "Zamknij"
+                go_to_settings: "Przejdź do ustawień"
+                title: "Wymagana masa ciała"
+            button: "Skopiuj ten trening"
+            error: "Nie udało się skopiować treningu. Spróbuj ponownie za chwilę."
+            exercise_name: "{name} (Kopia od {nickname})"
+            notice: "Trening skopiowany od {nickname}"
+            summary:
+                accept: "Skopiuj trening"
+                cancel: "Anuluj"
+                created: "Te ćwiczenia zostaną dodane do Twojej biblioteki:"
+                primary: "Główne"
+                restored: "Te ćwiczenia zostaną przywrócone z archiwum:"
+                secondary: "Pomocnicze"
+                title: "Skopiować ten trening?"
         list:
             back_to_dashboard: "Powrót do panelu {nickname}"
             title: "Treningi użytkownika {nickname}"

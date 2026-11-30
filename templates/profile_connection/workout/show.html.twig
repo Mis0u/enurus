@@ -19,11 +19,23 @@
 {% block state %}
     <div
         class="flex-1 relative overflow-y-auto overflow-x-hidden px-7 pb-[120px] max-md:px-4 max-md:pb-4"
-        data-controller="workout--share"
+        data-controller="workout--share profile-connection--workout-copy"
         data-workout--share-download-success-value="{{ 'workout.show.share.download_success'|trans({}, 'navigation') }}"
         data-workout--share-error-value="{{ 'workout.show.share.error'|trans({}, 'navigation') }}"
         data-workout--share-caption-share-value="{{ 'workout.show.share.caption'|trans({}, 'navigation') }}"
         data-workout--share-caption-download-only-value="{{ 'workout.show.share.caption_download_only'|trans({}, 'navigation') }}"
+        data-profile-connection--workout-copy-url-value="{{ path('app_profile_connection_workout_copy', {id: connection.id, workoutId: workout.id}) }}"
+        data-profile-connection--workout-copy-csrf-token-value="{{ csrf_token(copyCsrfTokenId) }}"
+        data-profile-connection--workout-copy-user-id-value="{{ app.user.id }}"
+        data-profile-connection--workout-copy-summary-title-value="{{ 'profile_connection.workout.copy.summary.title'|trans({}, 'navigation') }}"
+        data-profile-connection--workout-copy-accept-label-value="{{ 'profile_connection.workout.copy.summary.accept'|trans({}, 'navigation') }}"
+        data-profile-connection--workout-copy-cancel-label-value="{{ 'profile_connection.workout.copy.summary.cancel'|trans({}, 'navigation') }}"
+        data-profile-connection--workout-copy-bodyweight-title-value="{{ 'profile_connection.workout.copy.bodyweight.title'|trans({}, 'navigation') }}"
+        data-profile-connection--workout-copy-bodyweight-error-value="{{ 'profile_connection.workout.copy.bodyweight.body'|trans({}, 'navigation') }}"
+        data-profile-connection--workout-copy-settings-label-value="{{ 'profile_connection.workout.copy.bodyweight.go_to_settings'|trans({}, 'navigation') }}"
+        data-profile-connection--workout-copy-settings-url-value="{{ path('app_settings') }}"
+        data-profile-connection--workout-copy-close-label-value="{{ 'profile_connection.workout.copy.bodyweight.close'|trans({}, 'navigation') }}"
+        data-profile-connection--workout-copy-error-value="{{ 'profile_connection.workout.copy.error'|trans({}, 'navigation') }}"
     >
         {% include 'workout/show/_secondary_nav.html.twig' with {
             'workout': workout,
@@ -44,6 +56,9 @@
             'allSecondarySvgIds': allSecondarySvgIds,
         } only %}
         {% include 'workout/show/_share_preview_modal.html.twig' only %}
+        {% include 'profile_connection/workout/_copy_dialogs.html.twig' with {
+            'copyPreview': copyPreview,
+        } only %}
         <div class="pt-6 max-md:pt-4">
             {% include 'workout/show/_header.html.twig' with {
                 'workout': workout,

@@ -10,6 +10,7 @@ use App\Enum\Entity\ProfileConnection\ProfileConnectionStatusEnum;
 use App\Repository\ProfileConnectionRepository;
 use App\Service\ProfileSharing\ProfileConnectionActivityDetector;
 use App\Service\ProfileSharing\ProfileConnectionOverviewService;
+use App\Service\ProfileSharing\ProfileConnectionSharedWorkoutsDetector;
 use PHPUnit\Framework\TestCase;
 
 final class ProfileConnectionOverviewServiceTest extends TestCase
@@ -91,14 +92,27 @@ final class ProfileConnectionOverviewServiceTest extends TestCase
         self::assertFalse($overview->connections[1]->hasNewWorkout);
     }
 
+    public function testAcceptedConnectionsAreFlaggedWhenTheirWorkoutsCanBeOpened(): void
+    {
+        $me = $this->createSearchableUser('Me', 'M3M3M3');
+        $sharing = $this->createConnection($me, $this->createSearchableUser('Alice', 'A1C3A4'), ProfileConnectionStatusEnum::ACCEPTED);
+        $private = $this->createConnection($me, $this->createSearchableUser('Bob', 'B0B5B6'), ProfileConnectionStatusEnum::ACCEPTED);
+
+        $overview = $this->createService([$sharing, $private], withSharedWorkouts: [$sharing])->forUser($me);
+
+        self::assertTrue($overview->connections[0]->hasSharedWorkouts);
+        self::assertFalse($overview->connections[1]->hasSharedWorkouts);
+    }
+
     public function testPendingRequestsAreNeverFlagged(): void
     {
         $me = $this->createSearchableUser('Me', 'M3M3M3');
         $received = $this->createConnection($this->createSearchableUser('Sender', 'S3ND3R'), $me, ProfileConnectionStatusEnum::PENDING);
 
-        $overview = $this->createService([$received], withNewWorkout: [$received])->forUser($me);
+        $overview = $this->createService([$received], withNewWorkout: [$received], withSharedWorkouts: [$received])->forUser($me);
 
         self::assertFalse($overview->receivedRequests[0]->hasNewWorkout);
+        self::assertFalse($overview->receivedRequests[0]->hasSharedWorkouts);
     }
 
     public function testOverviewIsEmptyWithoutAnyConnection(): void
@@ -109,8 +123,9 @@ final class ProfileConnectionOverviewServiceTest extends TestCase
     /**
      * @param list<ProfileConnection> $connections
      * @param list<ProfileConnection> $withNewWorkout
+     * @param list<ProfileConnection> $withSharedWorkouts
      */
-    private function createService(array $connections, array $withNewWorkout = []): ProfileConnectionOverviewService
+    private function createService(array $connections, array $withNewWorkout = [], array $withSharedWorkouts = []): ProfileConnectionOverviewService
     {
         $repository = $this->createStub(ProfileConnectionRepository::class);
         $repository->method('findActiveInvolving')->willReturn($connections);
@@ -123,7 +138,10 @@ final class ProfileConnectionOverviewServiceTest extends TestCase
             )),
         );
 
-        return new ProfileConnectionOverviewService($repository, $activityDetector);
+        $sharedWorkoutsDetector = $this->createStub(ProfileConnectionSharedWorkoutsDetector::class);
+        $sharedWorkoutsDetector->method('findWithSharedWorkouts')->willReturn($withSharedWorkouts);
+
+        return new ProfileConnectionOverviewService($repository, $activityDetector, $sharedWorkoutsDetector);
     }
 
     private function createConnection(User $requester, User $addressee, ProfileConnectionStatusEnum $status): ProfileConnection

@@ -1,11 +1,14 @@
-{# Affiché par workout--draft quand la saisie d'une séance en cours vient d'être restaurée. #}
+{#
+    Affiché par workout--draft quand la saisie d'une séance en cours vient d'être restaurée. Le
+    texte est remplacé par celui du brouillon s'il en apporte un (séance copiée d'une connexion).
+#}
 <div data-workout--draft-target="banner"
      role="status"
      hidden
      class="flex items-center justify-between gap-3 mb-4 pl-4 pr-2 py-2 bg-[rgba(6,182,212,0.08)] border border-[rgba(6,182,212,0.3)] rounded-[14px] text-[13px] text-[#f0f4ff]">
     <p class="flex items-center gap-2">
         {% include 'partials/_svg/_repeat.html.twig' with {'width': 3.5, 'height': 3.5, 'ariaHidden': true} only %}
-        {{ 'workout.draft.restored'|trans({}, 'navigation') }}
+        <span data-workout--draft-target="bannerMessage">{{ 'workout.draft.restored'|trans({}, 'navigation') }}</span>
     </p>
     <button type="button"
             data-action="click->workout--draft#discard"

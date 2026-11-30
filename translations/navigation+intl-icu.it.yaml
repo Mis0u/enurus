@@ -569,6 +569,8 @@ profile_connection:
             view: "Vedi il cruscotto"
             view_for: "Vedi il cruscotto di {nickname}"
             view_short: "Vedi"
+            view_workouts: "Vedi i suoi allenamenti"
+            view_workouts_for: "Vedi gli allenamenti di {nickname}"
         connections:
             empty: "Non hai ancora nessuna connessione."
             title: "Le mie connessioni"
@@ -622,6 +624,24 @@ profile_connection:
             title: Condividi il mio profilo
         title: "Le mie connessioni"
     workout:
+        copy:
+            bodyweight:
+                body: "Il tuo peso corporeo è obbligatorio per copiare questo allenamento, a causa di questi esercizi:"
+                close: "Chiudi"
+                go_to_settings: "Vai alle impostazioni"
+                title: "Peso corporeo richiesto"
+            button: "Copia questo allenamento"
+            error: "Non è stato possibile copiare l'allenamento. Riprova tra un attimo."
+            exercise_name: "{name} (Copia di {nickname})"
+            notice: "Allenamento copiato da {nickname}"
+            summary:
+                accept: "Copia l'allenamento"
+                cancel: "Annulla"
+                created: "Questi esercizi saranno aggiunti alla tua libreria:"
+                primary: "Principali"
+                restored: "Questi esercizi saranno ripristinati dai tuoi archivi:"
+                secondary: "Secondari"
+                title: "Copiare questo allenamento?"
         list:
             back_to_dashboard: "Torna alla dashboard di {nickname}"
             title: "Allenamenti di {nickname}"

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Security\ProfileConnection;
 
+use App\Entity\ProfileConnection;
 use App\Entity\User;
 use App\Enum\Entity\ProfileConnection\ProfileConnectionStatusEnum;
 use App\Tests\Functional\Security\Trait\FunctionalTestTrait;
@@ -235,6 +236,42 @@ final class ProfileConnectionListControllerTest extends WebTestCase
         ));
     }
 
+    public function testOffersAShortcutToTheWorkoutsOfAConnectionSharingAtLeastOne(): void
+    {
+        $client = $this->login(self::ACTOR);
+        $accepted = $this->connectWithWorkoutSharing(self::OTHER, shareWorkouts: true);
+
+        $client->request('GET', self::LIST_URL);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists(\sprintf(
+            'a[href$="/connexions/%s/seances"][data-profile-connection--dashboard-link-blocked-value="false"]',
+            $accepted->id,
+        ));
+    }
+
+    public function testNoWorkoutsShortcutForAConnectionWithoutAnyWorkout(): void
+    {
+        $client = $this->login(self::ACTOR);
+        $accepted = $this->connectWithWorkoutSharing(self::FOURTH, shareWorkouts: true);
+
+        $client->request('GET', self::LIST_URL);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists(\sprintf('a[href$="/connexions/%s/seances"]', $accepted->id));
+    }
+
+    public function testNoWorkoutsShortcutForAConnectionKeepingItsWorkoutsPrivate(): void
+    {
+        $client = $this->login(self::ACTOR);
+        $accepted = $this->connectWithWorkoutSharing(self::OTHER, shareWorkouts: false);
+
+        $client->request('GET', self::LIST_URL);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists(\sprintf('a[href$="/connexions/%s/seances"]', $accepted->id));
+    }
+
     public function testConnectionsListIsNotScrollableBelowFiveEntries(): void
     {
         $client = $this->login(self::ACTOR);
@@ -312,6 +349,18 @@ final class ProfileConnectionListControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('main', 'Add a connection');
+    }
+
+    private function connectWithWorkoutSharing(string $friendEmail, bool $shareWorkouts): ProfileConnection
+    {
+        $actor = $this->getUserByEmail(self::ACTOR);
+        $friend = $this->getUserByEmail($friendEmail);
+        $this->makeDiscoverable($actor, 'WKSHA1');
+        $this->makeDiscoverable($friend, 'WKSHA2');
+        $friend->shareWorkouts = $shareWorkouts;
+        $this->entityManager()->flush();
+
+        return $this->createConnection($friend, $actor, ProfileConnectionStatusEnum::ACCEPTED);
     }
 
     private function createExtraUser(string $email): User

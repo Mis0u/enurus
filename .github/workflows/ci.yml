@@ -54,7 +54,10 @@ jobs:
             - name: Install Symfony CLI
               run: |
                   curl -sS https://get.symfony.com/cli/installer | bash
-                  sudo mv "$HOME"/.symfony*/bin/symfony /usr/local/bin/symfony
+                  # L'installeur range le binaire dans ~/.config/symfony-cli depuis la v5.17,
+                  # dans ~/.symfony5 avant : on prend celui qui existe.
+                  SYMFONY_BIN=$(ls "$HOME"/.config/symfony-cli/bin/symfony "$HOME"/.symfony*/bin/symfony 2>/dev/null | head -n 1)
+                  sudo mv "$SYMFONY_BIN" /usr/local/bin/symfony
 
             - name: Composer audit
               run: vendor/bin/castor composer-audit --no-interaction

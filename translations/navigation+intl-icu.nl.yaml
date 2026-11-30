@@ -569,6 +569,8 @@ profile_connection:
             view: "Overzicht bekijken"
             view_for: "Overzicht van {nickname} bekijken"
             view_short: "Bekijken"
+            view_workouts: "Bekijk zijn/haar trainingen"
+            view_workouts_for: "Trainingen van {nickname} bekijken"
         connections:
             empty: "Je hebt nog geen verbindingen."
             title: "Mijn verbindingen"
@@ -622,6 +624,24 @@ profile_connection:
             title: Mijn profiel delen
         title: "Mijn verbindingen"
     workout:
+        copy:
+            bodyweight:
+                body: "Je lichaamsgewicht is verplicht om deze training te kopiëren, vanwege deze oefeningen:"
+                close: "Sluiten"
+                go_to_settings: "Naar de instellingen"
+                title: "Lichaamsgewicht vereist"
+            button: "Deze training kopiëren"
+            error: "De training kon niet worden gekopieerd. Probeer het zo opnieuw."
+            exercise_name: "{name} (Kopie van {nickname})"
+            notice: "Training gekopieerd van {nickname}"
+            summary:
+                accept: "Training kopiëren"
+                cancel: "Annuleren"
+                created: "Deze oefeningen worden aan je bibliotheek toegevoegd:"
+                primary: "Primair"
+                restored: "Deze oefeningen worden uit je archief hersteld:"
+                secondary: "Secundair"
+                title: "Deze training kopiëren?"
         list:
             back_to_dashboard: "Terug naar het dashboard van {nickname}"
             title: "Trainingen van {nickname}"

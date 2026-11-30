@@ -7,6 +7,7 @@ namespace App\Service\Entity;
 use App\Entity\User;
 use App\Enum\Translations\LocaleAllowedEnum;
 use App\Repository\ExerciseRepository;
+use App\Service\Exercise\ExerciseNameNormalizer;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 final readonly class ExerciseCheckDuplicateService
@@ -14,6 +15,7 @@ final readonly class ExerciseCheckDuplicateService
     public function __construct(
         private ExerciseRepository $exerciseRepository,
         private TranslatorInterface $translator,
+        private ExerciseNameNormalizer $normalizer,
     ) {
     }
 
@@ -24,7 +26,7 @@ final readonly class ExerciseCheckDuplicateService
      */
     public function check(string $submittedName, User $user, string $locale): array
     {
-        $normalized = $this->normalize($submittedName);
+        $normalized = $this->normalizer->normalize($submittedName);
         $dateFormat = $this->getDateFormat($locale);
 
         $customResult = $this->checkCustomDuplicate($normalized, $user, $dateFormat);
@@ -52,7 +54,7 @@ final readonly class ExerciseCheckDuplicateService
         $exercises = $this->exerciseRepository->findCustomExercisesByUser($user);
 
         foreach ($exercises as $exercise) {
-            if ($this->normalize($exercise->name) !== $normalized) {
+            if ($this->normalizer->normalize($exercise->name) !== $normalized) {
                 continue;
             }
 
@@ -80,7 +82,7 @@ final readonly class ExerciseCheckDuplicateService
                 locale: $locale,
             );
 
-            if ($this->normalize($translated) !== $normalized) {
+            if ($this->normalizer->normalize($translated) !== $normalized) {
                 continue;
             }
 
@@ -91,11 +93,6 @@ final readonly class ExerciseCheckDuplicateService
         }
 
         return null;
-    }
-
-    private function normalize(string $value): string
-    {
-        return mb_strtolower(trim($value));
     }
 
     private function getDateFormat(string $locale): string
