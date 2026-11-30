@@ -1,7 +1,7 @@
 {#
     Une connexion acceptée — partagée entre la page « Mes connexions » et le widget Connexions du
-    dashboard, pour que le lien protégé, le cas « a désactivé son partage » et le point de nouvelle
-    séance ne divergent jamais.
+    dashboard, pour que le lien protégé, le cas « a désactivé son partage », le raccourci vers ses
+    séances (s'il en partage au moins une) et le point de nouvelle séance ne divergent jamais.
     Variables attendues (toutes via `only`) :
     - entry              : ProfileConnectionEntry
     - viewerIsDiscoverable : bool — partage de profil de celui qui regarde (lien bloqué sinon)
@@ -28,6 +28,21 @@
                 <span class="md:hidden">{{ 'profile_connection.list.action.view_short'|trans({}, 'navigation') }}</span>
                 <span class="max-md:hidden">{{ 'profile_connection.list.action.view'|trans({}, 'navigation') }}</span>
             </a>
+            {# Même garde que le dashboard : bloqué en direct si celui qui regarde coupe son partage. #}
+            {% if entry.hasSharedWorkouts %}
+                <a href="{{ path('app_profile_connection_workout_list', {id: entry.connection.id}) }}"
+                   aria-label="{{ 'profile_connection.list.action.view_workouts_for'|trans({nickname: entry.counterpart.nickname}, 'navigation') }}"
+                   data-controller="profile-connection--dashboard-link"
+                   data-profile-connection--dashboard-link-blocked-value="{{ viewerIsDiscoverable ? 'false' : 'true' }}"
+                   data-profile-connection--dashboard-link-title-value="{{ 'profile_connection.dashboard.guard.title'|trans({}, 'navigation') }}"
+                   data-profile-connection--dashboard-link-body-value="{{ 'profile_connection.dashboard.guard.body'|trans({}, 'navigation') }}"
+                   data-profile-connection--dashboard-link-confirm-label-value="{{ 'profile_connection.dashboard.guard.confirm'|trans({}, 'navigation') }}"
+                   data-action="click->profile-connection--dashboard-link#guard"
+                   class="inline-flex items-center justify-center gap-2 px-4 py-2 max-md:px-3 max-md:min-h-11 max-md:min-w-11 rounded-[10px] text-[13px] font-medium text-[#f0f4ff] bg-white/[0.04] border border-white/[0.12] hover:bg-white/[0.08] transition-ft whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-ft">
+                    <span class="md:hidden" aria-hidden="true">{% include 'partials/_svg/_list.html.twig' with {'width': 4, 'height': 4} only %}</span>
+                    <span class="max-md:hidden">{{ 'profile_connection.list.action.view_workouts'|trans({}, 'navigation') }}</span>
+                </a>
+            {% endif %}
         {% else %}
             <p class="text-[12px] text-[#8b9bb4] italic max-w-[220px]">
                 {{ 'profile_connection.list.action.counterpart_not_sharing'|trans({nickname: entry.counterpart.nickname}, 'navigation') }}

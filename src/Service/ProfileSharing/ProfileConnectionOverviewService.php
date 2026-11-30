@@ -14,6 +14,7 @@ final readonly class ProfileConnectionOverviewService
     public function __construct(
         private ProfileConnectionRepository $connectionRepository,
         private ProfileConnectionActivityDetector $activityDetector,
+        private ProfileConnectionSharedWorkoutsDetector $sharedWorkoutsDetector,
     ) {
     }
 
@@ -37,7 +38,7 @@ final readonly class ProfileConnectionOverviewService
 
     /**
      * Connexions acceptées, triées par pseudo, chacune marquée si l'autre partie a créé une séance
-     * depuis la dernière visite.
+     * depuis la dernière visite, et si ses séances peuvent être ouvertes directement.
      *
      * @param list<ProfileConnection> $accepted
      * @return list<ProfileConnectionEntry>
@@ -45,9 +46,15 @@ final readonly class ProfileConnectionOverviewService
     private function createConnectionEntries(array $accepted, User $user): array
     {
         $withNewWorkout = $this->activityDetector->findWithNewWorkout($user, $accepted);
+        $withSharedWorkouts = $this->sharedWorkoutsDetector->findWithSharedWorkouts($user, $accepted);
 
         $entries = array_map(
-            fn (ProfileConnection $connection): ProfileConnectionEntry => $this->createEntry($connection, $user, \in_array($connection, $withNewWorkout, true)),
+            static fn (ProfileConnection $connection): ProfileConnectionEntry => new ProfileConnectionEntry(
+                $connection,
+                $connection->counterpartOf($user),
+                hasNewWorkout: \in_array($connection, $withNewWorkout, true),
+                hasSharedWorkouts: \in_array($connection, $withSharedWorkouts, true),
+            ),
             $accepted,
         );
 
@@ -62,8 +69,8 @@ final readonly class ProfileConnectionOverviewService
         return $entries;
     }
 
-    private function createEntry(ProfileConnection $connection, User $user, bool $hasNewWorkout = false): ProfileConnectionEntry
+    private function createEntry(ProfileConnection $connection, User $user): ProfileConnectionEntry
     {
-        return new ProfileConnectionEntry($connection, $connection->counterpartOf($user), $hasNewWorkout);
+        return new ProfileConnectionEntry($connection, $connection->counterpartOf($user));
     }
 }

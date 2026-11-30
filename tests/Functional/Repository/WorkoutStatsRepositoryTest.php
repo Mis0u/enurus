@@ -92,6 +92,38 @@ final class WorkoutStatsRepositoryTest extends KernelTestCase
         self::assertSame([], $workoutStatsRepository->findOwnerIdsWithWorkoutCreatedSince([]));
     }
 
+    public function testFindOwnerIdsWithAnyWorkoutKeepsOnlyTheOwnersWhoLoggedAWorkout(): void
+    {
+        self::bootKernel();
+
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        /** @var WorkoutStatsRepository $workoutStatsRepository */
+        $workoutStatsRepository = static::getContainer()->get(WorkoutStatsRepository::class);
+
+        $active = $this->createTestUser($em);
+        $withoutWorkout = $this->createTestUser($em);
+        $notAsked = $this->createTestUser($em);
+        $exercise = $this->createTestExercise($em);
+        $this->createTestWorkout($em, $active, $exercise, new \DateTimeImmutable('-3 days'), 1, 5);
+        $this->createTestWorkout($em, $active, $exercise, new \DateTimeImmutable('-1 day'), 1, 5);
+        $this->createTestWorkout($em, $notAsked, $exercise, new \DateTimeImmutable('-1 day'), 1, 5);
+
+        $ownerIds = $workoutStatsRepository->findOwnerIdsWithAnyWorkout([(string) $active->id, (string) $withoutWorkout->id]);
+
+        self::assertSame([(string) $active->id], $ownerIds);
+    }
+
+    public function testFindOwnerIdsWithAnyWorkoutWithoutOwnersRunsNoQuery(): void
+    {
+        self::bootKernel();
+
+        /** @var WorkoutStatsRepository $workoutStatsRepository */
+        $workoutStatsRepository = static::getContainer()->get(WorkoutStatsRepository::class);
+
+        self::assertSame([], $workoutStatsRepository->findOwnerIdsWithAnyWorkout([]));
+    }
+
     public function testFindAllPerformedDatesByUserReturnsOneEntryPerWorkout(): void
     {
         self::bootKernel();
