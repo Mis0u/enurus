@@ -1,0 +1,22 @@
+{#
+    Muscles d'un même type (principaux ou secondaires) d'un exercice du récapitulatif de copie.
+    Rien n'est affiché sans muscle.
+
+    Variables attendues (via `only`) :
+    - label : string — déjà traduit
+    - muscles : list<string> — clés du domaine `muscle`
+    - chipClass, dotClass : string — classes Tailwind complètes (jamais construites par interpolation)
+#}
+{% if muscles is not empty %}
+    <div class="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="text-[#8b9bb4]">{{ label }}</span>
+        <ul class="contents">
+            {% for muscle in muscles %}
+                <li class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full {{ chipClass }}">
+                    <span class="w-2 h-2 rounded-full {{ dotClass }}" aria-hidden="true"></span>
+                    {{ muscle|trans({}, 'muscle') }}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}

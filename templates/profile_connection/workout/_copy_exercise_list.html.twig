@@ -1,0 +1,29 @@
+{#
+    Une liste du récapitulatif de copie : exercices créés, ou désarchivés.
+
+    Variables attendues (via `only`) :
+    - intro : string — phrase déjà traduite
+    - exercises : list<{name, primaryMuscles, secondaryMuscles}> — muscles en clés du domaine `muscle`
+#}
+<section>
+    <p class="text-sm text-[#cbd5e1]">{{ intro }}</p>
+    <ul class="mt-3 flex flex-col gap-3">
+        {% for exercise in exercises %}
+            <li class="rounded-xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-3">
+                <p class="text-sm font-semibold text-[#f0f4ff]">{{ exercise.name }}</p>
+                {% include 'profile_connection/workout/_copy_muscle_line.html.twig' with {
+                    'label': 'profile_connection.workout.copy.summary.primary'|trans({}, 'navigation'),
+                    'muscles': exercise.primaryMuscles,
+                    'chipClass': 'bg-rose-ft/15 text-rose-300',
+                    'dotClass': 'bg-rose-ft',
+                } only %}
+                {% include 'profile_connection/workout/_copy_muscle_line.html.twig' with {
+                    'label': 'profile_connection.workout.copy.summary.secondary'|trans({}, 'navigation'),
+                    'muscles': exercise.secondaryMuscles,
+                    'chipClass': 'bg-cyan-ft/15 text-cyan-300',
+                    'dotClass': 'bg-cyan-ft',
+                } only %}
+            </li>
+        {% endfor %}
+    </ul>
+</section>

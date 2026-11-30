@@ -12,6 +12,7 @@ section:
         open: "Ver as minhas conexões"
         points:
             control: "Escolhes o que as tuas conexões veem: os teus treinos (opcional) e os blocos do teu painel. Podes remover uma conexão ou deixar de partilhar a qualquer momento."
+            copy: "Num treino de uma conexão, «Copiar este treino» preenche o teu próprio treino com os exercícios e as séries dele, que ajustas antes de guardar. Os exercícios personalizados dele que te faltam são adicionados à tua biblioteca (antes aparece um resumo). A partir de «As minhas conexões», «Ver os treinos dele/dela» leva-te diretamente lá."
             invite: "Um amigo ainda não tem conta? Envia-lhe o teu link a partir de « Convidar um amigo »: assim que confirmar o registo, ficam ligados, sem pedido para aceitar."
             principle: "Depois de conectados, cada um vê o painel do outro, só em leitura."
             request: "Introduz o código de um amigo em « Adicionar uma conexão »: ele recebe o teu pedido (e um email, que pode desativar) e pode aceitá-lo ou recusá-lo."

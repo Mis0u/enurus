@@ -15,7 +15,9 @@ function buildDom() {
         <div data-controller="workout--draft"
              data-workout--draft-user-id-value="${USER_ID}"
              data-workout--draft-block-url-value="/draft-block">
-            <div data-workout--draft-target="banner" hidden></div>
+            <div data-workout--draft-target="banner" hidden>
+                <span data-workout--draft-target="bannerMessage">Séance en cours restaurée</span>
+            </div>
             <input id="workout_performedAt" value="">
             <input id="workout_duration" value="">
             <div id="exercises-list"></div>
@@ -85,6 +87,29 @@ describe('workout--draft controller', () => {
         expect(selectedEvents).toEqual([[CARD_HTML]]);
         expect(document.getElementById('workout_duration').value).toBe('50');
         expect(document.querySelector('[data-workout--draft-target="banner"]').hidden).toBe(false);
+    });
+
+    it('keeps the usual banner text for a draft without notice', async () => {
+        saveDraft(USER_ID, { date: '', duration: '', routineId: '', exercises: [{ exerciseId: 'ex-1', sets: [] }] });
+
+        buildDom();
+        await nextTick();
+        await nextTick();
+
+        expect(document.querySelector('[data-workout--draft-target="bannerMessage"]').textContent).toBe('Séance en cours restaurée');
+    });
+
+    it('shows the notice brought by a copied workout in the banner', async () => {
+        saveDraft(USER_ID, { exercises: [{ exerciseId: 'ex-1', sets: [] }], notice: 'Séance copiée depuis <b>user1234</b>' });
+
+        buildDom();
+        await nextTick();
+        await nextTick();
+
+        const banner = document.querySelector('[data-workout--draft-target="banner"]');
+        expect(banner.hidden).toBe(false);
+        expect(banner.querySelector('b')).toBeNull();
+        expect(document.querySelector('[data-workout--draft-target="bannerMessage"]').textContent).toBe('Séance copiée depuis <b>user1234</b>');
     });
 
     it('adds the exercise just created at the end, then drops it from the URL', async () => {

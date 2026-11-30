@@ -12,6 +12,7 @@ section:
         open: "Vedi le mie connessioni"
         points:
             control: "Scegli tu cosa vedono le tue connessioni: i tuoi allenamenti (facoltativo) e i blocchi della tua dashboard. Puoi rimuovere una connessione o interrompere la condivisione in qualsiasi momento."
+            copy: "Su un allenamento di una connessione, «Copia questo allenamento» precompila il tuo allenamento con i suoi esercizi e le sue serie, che modifichi prima di salvare. I suoi esercizi personalizzati che ti mancano vengono aggiunti alla tua libreria (prima compare un riepilogo). Da «Le mie connessioni», «Vedi i suoi allenamenti» ti ci porta direttamente."
             invite: "Un amico non ha ancora un account? Inviagli il tuo link da « Invita un amico »: appena conferma l'iscrizione, siete connessi, senza richieste da accettare."
             principle: "Una volta connessi, ognuno vede la dashboard dell'altro, in sola lettura."
             request: "Inserisci il codice di un amico in « Aggiungi una connessione »: riceve la tua richiesta (e un'email, disattivabile) e può accettarla o rifiutarla."

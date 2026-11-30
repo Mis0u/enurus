@@ -1,0 +1,36 @@
+{#
+    Contenu des fenêtres du bouton « Copier cette séance », affichées par
+    `profile-connection--workout-copy` : poids de corps manquant (la copie est alors bloquée), sinon
+    récapitulatif des exercices ajoutés à la bibliothèque. Sans `<template>`, rien à montrer : la
+    copie part directement.
+
+    Variables attendues (via `only`) :
+    - copyPreview : WorkoutCopyPreview (WorkoutCopyPreviewBuilder)
+#}
+{% if copyPreview.bodyweightExerciseNames is not empty %}
+    <template data-profile-connection--workout-copy-target="bodyweight">
+        <p class="text-sm text-[#cbd5e1]">{{ 'profile_connection.workout.copy.bodyweight.body'|trans({}, 'navigation') }}</p>
+        <ul class="mt-3 flex flex-col gap-1.5 text-left text-sm font-semibold text-[#f0f4ff]">
+            {% for exercise_name in copyPreview.bodyweightExerciseNames %}
+                <li>{{ exercise_name }}</li>
+            {% endfor %}
+        </ul>
+    </template>
+{% elseif copyPreview.created is not empty or copyPreview.restored is not empty %}
+    <template data-profile-connection--workout-copy-target="summary">
+        <div class="flex flex-col gap-5 text-left">
+            {% if copyPreview.created is not empty %}
+                {% include 'profile_connection/workout/_copy_exercise_list.html.twig' with {
+                    'intro': 'profile_connection.workout.copy.summary.created'|trans({}, 'navigation'),
+                    'exercises': copyPreview.created,
+                } only %}
+            {% endif %}
+            {% if copyPreview.restored is not empty %}
+                {% include 'profile_connection/workout/_copy_exercise_list.html.twig' with {
+                    'intro': 'profile_connection.workout.copy.summary.restored'|trans({}, 'navigation'),
+                    'exercises': copyPreview.restored,
+                } only %}
+            {% endif %}
+        </div>
+    </template>
+{% endif %}

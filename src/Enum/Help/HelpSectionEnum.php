@@ -38,7 +38,7 @@ enum HelpSectionEnum: string
             self::DASHBOARD => ['progressive', 'blocks', 'customize'],
             self::BADGES => ['families', 'legend', 'where'],
             self::YEAR_IN_REVIEW => ['what', 'where', 'frozen', 'email'],
-            self::CONNECTIONS => ['principle', 'share', 'request', 'invite', 'control'],
+            self::CONNECTIONS => ['principle', 'share', 'request', 'invite', 'copy', 'control'],
             self::MESSAGING => ['contact', 'answer', 'email'],
             self::SETTINGS => ['profile', 'unit', 'bodyweight', 'export', 'account'],
         };
