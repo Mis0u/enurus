@@ -26,7 +26,7 @@
                     {% set day_classes = 'bg-rose-ft/[0.15] border border-rose-ft/35 text-rose-ft' %}
                 {% elseif day.isDeload %}
                     {# Jour de repos programmé sans séance : case légèrement bleutée, distincte du
-                       gris neutre d'un jour non planifié. #}
+                       gris neutre d'un jour sans séance. #}
                     {% set day_classes = 'bg-cyan-ft/[0.12] border border-cyan-ft/25 text-cyan-ft' %}
                 {% else %}
                     {% set day_classes = 'bg-white/[0.03] border border-white/[0.07] text-[#4a5568]' %}

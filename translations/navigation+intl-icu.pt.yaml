@@ -1044,7 +1044,7 @@ workout:
                 legend_intensity_intense: "Intenso"
                 legend_intensity_light: "Leve"
                 legend_intensity_medium: "Médio"
-                legend_rest: Descanso não planeado
+                legend_rest: Descanso
                 subtitle: "Intensidade = carga levantada nesse dia, comparada com os teus outros treinos do ano."
                 title: Calendário de atividade
             modal:

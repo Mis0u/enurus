@@ -1044,7 +1044,7 @@ workout:
                 legend_intensity_intense: "Intensief"
                 legend_intensity_light: "Licht"
                 legend_intensity_medium: "Gemiddeld"
-                legend_rest: Ongeplande rust
+                legend_rest: Rust
                 subtitle: "Intensiteit = gewicht getild die dag, vergeleken met je andere trainingen dit jaar."
                 title: Activiteitenkalender
             modal:
