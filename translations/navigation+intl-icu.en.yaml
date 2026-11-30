@@ -1044,7 +1044,7 @@ workout:
                 legend_intensity_intense: "Intense"
                 legend_intensity_light: "Light"
                 legend_intensity_medium: "Moderate"
-                legend_rest: Unplanned rest
+                legend_rest: Rest
                 subtitle: "Intensity = weight lifted that day, compared with your other workouts this year."
                 title: Activity calendar
             modal:

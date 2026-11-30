@@ -1058,7 +1058,7 @@ workout:
                 legend_intensity_intense: "Intensywny"
                 legend_intensity_light: "Lekki"
                 legend_intensity_medium: "Średni"
-                legend_rest: Niezaplanowany odpoczynek
+                legend_rest: Odpoczynek
                 subtitle: "Intensywność = ciężar podniesiony tego dnia w porównaniu z Twoimi innymi treningami w tym roku."
                 title: Kalendarz aktywności
             modal:

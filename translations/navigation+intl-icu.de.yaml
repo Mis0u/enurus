@@ -1044,7 +1044,7 @@ workout:
                 legend_intensity_intense: "Intensiv"
                 legend_intensity_light: "Leicht"
                 legend_intensity_medium: "Mittel"
-                legend_rest: Ungeplante Pause
+                legend_rest: Pause
                 subtitle: "Intensität = an diesem Tag bewegtes Gewicht, verglichen mit deinen anderen Trainings des Jahres."
                 title: Aktivitätskalender
             modal:

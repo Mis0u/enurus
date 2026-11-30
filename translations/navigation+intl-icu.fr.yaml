@@ -1044,7 +1044,7 @@ workout:
                 legend_intensity_intense: "Intense"
                 legend_intensity_light: "Légère"
                 legend_intensity_medium: "Moyenne"
-                legend_rest: Repos non planifié
+                legend_rest: Repos
                 subtitle: "Intensité = tonnage soulevé ce jour-là, comparé à tes autres séances de l'année."
                 title: Calendrier d'activité
             modal:
