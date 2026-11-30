@@ -12,6 +12,7 @@ section:
         open: "Zobacz moje połączenia"
         points:
             control: "To Ty decydujesz, co widzą Twoje połączenia: Twoje treningi (opcjonalnie) i bloki Twojego panelu. W każdej chwili możesz usunąć połączenie lub przestać udostępniać."
+            copy: "Na treningu połączenia przycisk „Skopiuj ten trening” wypełnia Twój własny trening jego ćwiczeniami i seriami, które dostosowujesz przed zapisaniem. Jego własne ćwiczenia, których nie masz, zostaną dodane do Twojej biblioteki (najpierw pojawi się podsumowanie). W „Moje połączenia” przycisk „Zobacz jego/jej treningi” prowadzi tam bezpośrednio."
             invite: "Znajomy nie ma jeszcze konta? Wyślij mu swój link z sekcji „Zaproś znajomego”: gdy tylko potwierdzi rejestrację, jesteście połączeni, bez prośby do zaakceptowania."
             principle: "Po połączeniu każde z was widzi panel drugiej osoby, tylko do odczytu."
             request: "Wpisz kod znajomego w „Dodaj połączenie”: otrzyma Twoją prośbę (i e-mail, który może wyłączyć) i może ją zaakceptować lub odrzucić."

@@ -569,6 +569,8 @@ profile_connection:
             view: "Voir le dashboard"
             view_for: "Voir le dashboard de {nickname}"
             view_short: "Voir"
+            view_workouts: "Voir ses séances"
+            view_workouts_for: "Voir les séances de {nickname}"
         connections:
             empty: "Tu n'as pas encore de connexion."
             title: "Mes connexions"
@@ -622,6 +624,24 @@ profile_connection:
             title: Partage de mon profil
         title: "Mes connexions"
     workout:
+        copy:
+            bodyweight:
+                body: "Ton poids de corps est obligatoire pour copier cette séance, à cause de ces exercices :"
+                close: "Fermer"
+                go_to_settings: "Aller aux réglages"
+                title: "Poids de corps requis"
+            button: "Copier cette séance"
+            error: "La séance n'a pas pu être copiée. Réessaie dans un instant."
+            exercise_name: "{name} (Copie de {nickname})"
+            notice: "Séance copiée depuis {nickname}"
+            summary:
+                accept: "Copier la séance"
+                cancel: "Annuler"
+                created: "Ces exercices seront ajoutés à ta bibliothèque :"
+                primary: "Principaux"
+                restored: "Ces exercices seront restaurés depuis tes archives :"
+                secondary: "Secondaires"
+                title: "Copier cette séance ?"
         list:
             back_to_dashboard: "Retour au tableau de bord de {nickname}"
             title: "Séances de {nickname}"

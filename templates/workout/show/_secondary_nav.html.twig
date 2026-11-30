@@ -2,8 +2,9 @@
     Variables attendues (toutes via `only`) :
     - workout, totalTonnage, unit
     - backUrl : string — destination du lien retour (propre liste ou liste d'une connexion)
-    - readOnly : bool — masque le lien d'édition et bascule le libellé du lien retour
-      ("ses séances" plutôt que "mes séances") quand vrai
+    - readOnly : bool — séance d'une connexion : masque le lien d'édition, bascule le libellé du
+      lien retour ("ses séances" plutôt que "mes séances") et propose de copier la séance
+      (contrôleur `profile-connection--workout-copy`, posé par la page)
 #}
 <div class="show-secondary-nav sticky top-0 z-[4] -mx-7 max-md:-mx-4 backdrop-blur-md border-b border-white/[0.07] px-7 py-3 max-md:px-4 flex items-center justify-between gap-4">
     <a href="{{ backUrl }}"
@@ -22,7 +23,18 @@
             {% include 'partials/_svg/_share.html.twig' only %}
             <span class="max-md:hidden">{{ 'workout.show.share.button'|trans({}, 'navigation') }}</span>
         </button>
-        {% if not readOnly %}
+        {% if readOnly %}
+            <button
+                type="button"
+                class="show-back-btn inline-flex items-center gap-2 px-4 py-2 max-md:px-2.5 rounded-lg border text-sm font-medium cursor-pointer"
+                data-action="click->profile-connection--workout-copy#copy"
+                data-profile-connection--workout-copy-target="button"
+                aria-label="{{ 'profile_connection.workout.copy.button'|trans({}, 'navigation') }}"
+            >
+                {% include 'partials/_svg/_copy.html.twig' with {'width': 4, 'height': 4, 'ariaHidden': true} only %}
+                <span class="max-md:hidden">{{ 'profile_connection.workout.copy.button'|trans({}, 'navigation') }}</span>
+            </button>
+        {% else %}
             <a href="{{ path('app_workout_edit', {'id': workout.id, '_locale': app.request.locale}) }}"
                class="show-back-btn inline-flex items-center gap-2 px-4 py-2 max-md:px-2.5 rounded-lg border text-sm font-medium">
                 {% include 'partials/_svg/_pencil.html.twig' only %}

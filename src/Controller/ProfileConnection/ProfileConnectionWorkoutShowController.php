@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Controller\ProfileConnection;
 
+use App\Controller\Trait\ResolvesConnectionWorkoutTrait;
 use App\Entity\ProfileConnection;
-use App\Entity\User;
 use App\Entity\Workout;
 use App\Security\Voter\ProfileConnectionVoter;
 use App\Service\Badge\BadgeViewBuilder;
 use App\Service\ProfileSharing\ProfileConnectionVisitRecorder;
+use App\Service\ProfileSharing\WorkoutCopy\WorkoutCopyPlanner;
+use App\Service\ProfileSharing\WorkoutCopy\WorkoutCopyPreviewBuilder;
 use App\Service\Workout\WorkoutShowDataService;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -35,10 +37,14 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('ROLE_USER')]
 final class ProfileConnectionWorkoutShowController extends AbstractController
 {
+    use ResolvesConnectionWorkoutTrait;
+
     public function __construct(
         private readonly WorkoutShowDataService $workoutShowDataService,
         private readonly BadgeViewBuilder $badgeViewBuilder,
         private readonly ProfileConnectionVisitRecorder $visitRecorder,
+        private readonly WorkoutCopyPlanner $workoutCopyPlanner,
+        private readonly WorkoutCopyPreviewBuilder $workoutCopyPreviewBuilder,
     ) {
     }
 
@@ -48,17 +54,8 @@ final class ProfileConnectionWorkoutShowController extends AbstractController
         #[MapEntity(id: 'workoutId')]
         Workout $workout,
     ): Response {
-        $viewer = $this->getUser();
-
-        if (! $viewer instanceof User) {
-            throw new \LogicException('User must be authenticated.');
-        }
-
-        $subject = $connection->counterpartOf($viewer);
-
-        if ($workout->owner !== $subject) {
-            throw $this->createNotFoundException();
-        }
+        $viewer = $this->authenticatedViewer();
+        $subject = $this->denyUnlessWorkoutOfCounterpart($connection, $viewer, $workout);
 
         $this->visitRecorder->record($connection, $viewer);
 
@@ -78,6 +75,8 @@ final class ProfileConnectionWorkoutShowController extends AbstractController
             'unlockedBadges' => $this->isGranted(ProfileConnectionVoter::VIEW_BADGES, $connection)
                 ? $this->badgeViewBuilder->buildForWorkout($workout, $viewer)
                 : [],
+            'copyPreview' => $this->workoutCopyPreviewBuilder->build($this->workoutCopyPlanner->plan($workout, $viewer)),
+            'copyCsrfTokenId' => ProfileConnectionWorkoutCopyController::CSRF_TOKEN_PREFIX . $workout->id,
         ]);
     }
 }

@@ -569,6 +569,8 @@ profile_connection:
             view: "View dashboard"
             view_for: "View {nickname}'s dashboard"
             view_short: "View"
+            view_workouts: "View their workouts"
+            view_workouts_for: "View {nickname}'s workouts"
         connections:
             empty: "You don't have any connection yet."
             title: "My connections"
@@ -622,6 +624,24 @@ profile_connection:
             title: Share my profile
         title: "My connections"
     workout:
+        copy:
+            bodyweight:
+                body: "Your bodyweight is required to copy this workout, because of these exercises:"
+                close: "Close"
+                go_to_settings: "Go to settings"
+                title: "Bodyweight required"
+            button: "Copy this workout"
+            error: "The workout couldn't be copied. Try again in a moment."
+            exercise_name: "{name} (Copy from {nickname})"
+            notice: "Workout copied from {nickname}"
+            summary:
+                accept: "Copy the workout"
+                cancel: "Cancel"
+                created: "These exercises will be added to your library:"
+                primary: "Primary"
+                restored: "These exercises will be restored from your archives:"
+                secondary: "Secondary"
+                title: "Copy this workout?"
         list:
             back_to_dashboard: "Back to {nickname}'s dashboard"
             title: "{nickname}'s workouts"

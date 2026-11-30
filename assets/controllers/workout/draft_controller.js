@@ -15,7 +15,7 @@ const ADDED_EXERCISE_PARAM = 'addedExercise';
 const STRUCTURE_EVENTS = ['exercise:selected', 'routine:exercises-loaded', 'workout:changed'];
 
 export default class extends Controller {
-    static targets = ['banner'];
+    static targets = ['banner', 'bannerMessage'];
 
     static values = {
         userId: String,
@@ -66,8 +66,19 @@ export default class extends Controller {
 
         if (draft) {
             restoreDraftFields(this.element, draft);
-            this.bannerTarget.hidden = false;
+            this.#showBanner(draft.notice);
         }
+    }
+
+    // `notice` : texte apporté par le brouillon lui-même (séance copiée d'une connexion), déjà
+    // traduit côté serveur. Perdu à la première sauvegarde : un rechargement ensuite restaure
+    // simplement une séance en cours.
+    #showBanner(notice) {
+        if (typeof notice === 'string' && notice !== '' && this.hasBannerMessageTarget) {
+            this.bannerMessageTarget.textContent = notice;
+        }
+
+        this.bannerTarget.hidden = false;
     }
 
     // Retiré de l'URL aussitôt lu : un rechargement ne doit pas ajouter l'exercice une 2e fois

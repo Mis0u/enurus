@@ -569,6 +569,8 @@ profile_connection:
             view: "Ver o painel"
             view_for: "Ver o painel de {nickname}"
             view_short: "Ver"
+            view_workouts: "Ver os treinos dele/dela"
+            view_workouts_for: "Ver os treinos de {nickname}"
         connections:
             empty: "Ainda não tens nenhuma conexão."
             title: "As minhas conexões"
@@ -622,6 +624,24 @@ profile_connection:
             title: Partilhar o meu perfil
         title: "As minhas conexões"
     workout:
+        copy:
+            bodyweight:
+                body: "O teu peso corporal é obrigatório para copiar este treino, por causa destes exercícios:"
+                close: "Fechar"
+                go_to_settings: "Ir para as definições"
+                title: "Peso corporal necessário"
+            button: "Copiar este treino"
+            error: "Não foi possível copiar o treino. Tenta novamente daqui a pouco."
+            exercise_name: "{name} (Cópia de {nickname})"
+            notice: "Treino copiado de {nickname}"
+            summary:
+                accept: "Copiar o treino"
+                cancel: "Cancelar"
+                created: "Estes exercícios serão adicionados à tua biblioteca:"
+                primary: "Principais"
+                restored: "Estes exercícios serão restaurados dos teus arquivos:"
+                secondary: "Secundários"
+                title: "Copiar este treino?"
         list:
             back_to_dashboard: "Voltar ao painel de {nickname}"
             title: "Treinos de {nickname}"

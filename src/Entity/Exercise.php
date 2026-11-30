@@ -21,6 +21,8 @@ class Exercise
 {
     use TimestampTrait;
 
+    public const int NAME_MAX_LENGTH = 150;
+
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME, unique: true)]
     #[ORM\GeneratedValue(strategy: 'CUSTOM')]
@@ -31,9 +33,9 @@ class Exercise
         }
     }
 
-    #[ORM\Column(length: 150)]
+    #[ORM\Column(length: self::NAME_MAX_LENGTH)]
     #[Assert\NotBlank(message: 'exercise.name_not_blank')]
-    #[Assert\Length(max: 150)]
+    #[Assert\Length(max: self::NAME_MAX_LENGTH)]
     public string $name {
         get {
             return $this->name;

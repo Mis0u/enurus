@@ -12,6 +12,7 @@ section:
         open: "Mijn verbindingen bekijken"
         points:
             control: "Jij kiest wat je verbindingen zien: je trainingen (optioneel) en de blokken van je dashboard. Je kunt een verbinding verwijderen of het delen op elk moment stoppen."
+            copy: "Bij een training van een verbinding vult \"Deze training kopiëren\" je eigen training vooraf in met de oefeningen en sets, die je aanpast voordat je opslaat. Eigen oefeningen die jij nog niet hebt, worden aan je bibliotheek toegevoegd (eerst verschijnt een overzicht). Vanuit \"Mijn verbindingen\" brengt \"Bekijk zijn/haar trainingen\" je er direct naartoe."
             invite: "Heeft een vriend nog geen account? Stuur hem je link via ‘Een vriend uitnodigen’: zodra hij zijn registratie bevestigt, zijn jullie verbonden, zonder verzoek om te accepteren."
             principle: "Eenmaal verbonden zien jullie elk het dashboard van de ander, alleen-lezen."
             request: "Voer de code van een vriend in bij ‘Verbinding toevoegen’: hij ontvangt je verzoek (en een e-mail, die hij kan uitzetten) en kan het accepteren of weigeren."

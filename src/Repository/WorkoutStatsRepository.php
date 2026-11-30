@@ -62,6 +62,29 @@ class WorkoutStatsRepository
     }
 
     /**
+     * Parmi les utilisateurs donnés, ceux qui ont enregistré au moins une séance, en une seule requête.
+     *
+     * @param list<string> $ownerIds
+     * @return list<string>
+     */
+    public function findOwnerIdsWithAnyWorkout(array $ownerIds): array
+    {
+        if ([] === $ownerIds) {
+            return [];
+        }
+
+        /** @var list<array{ownerId: string}> $rows */
+        $rows = $this->workoutRepository->createQueryBuilder('w')
+            ->select('DISTINCT IDENTITY(w.owner) AS ownerId')
+            ->where('w.owner IN (:owners)')
+            ->setParameter('owners', $ownerIds)
+            ->getQuery()
+            ->getScalarResult();
+
+        return array_map(static fn (array $row): string => $row['ownerId'], $rows);
+    }
+
+    /**
      * @return string[]
      */
     public function findIdsByUserAndDateRange(User $user, DateTimeImmutable $start, DateTimeImmutable $end): array

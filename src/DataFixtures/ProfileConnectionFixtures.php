@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\DataFixtures;
 
 use App\Entity\Exercise;
+use App\Entity\ExerciseMuscle;
 use App\Entity\ExerciseSet;
+use App\Entity\MuscleGroup;
 use App\Entity\ProfileConnection;
 use App\Entity\User;
 use App\Entity\Workout;
 use App\Entity\WorkoutExercise;
+use App\Enum\Entity\ExerciceMuscle\MuscleTypeEnum;
 use App\Enum\Entity\Exercise\MeasurementType;
 use App\Enum\Entity\ProfileConnection\ProfileConnectionStatusEnum;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -26,6 +29,10 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
  *
  * `user-connection-0` a une séance créée après la dernière visite du hub : point « nouvelle
  * séance » visible sur sa ligne quand on se connecte en hub.
+ *
+ * Copie de séance (connecté en hub, qui n'a pas de poids de corps) : `user-connection-0` partage
+ * aussi une séance faite de ses exercices perso (récapitulatif des exercices ajoutés), et
+ * `user-connection-1` une séance avec un exercice au poids de corps (copie bloquée).
  */
 class ProfileConnectionFixtures extends Fixture implements DependentFixtureInterface
 {
@@ -61,6 +68,11 @@ class ProfileConnectionFixtures extends Fixture implements DependentFixtureInter
             if (0 === $index) {
                 $connection->markSeenBy($hub, $now->modify('-1 day'));
                 $manager->persist($this->createWorkout($other));
+                $this->shareWorkoutWithCustomExercises($manager, $other);
+            }
+
+            if (1 === $index) {
+                $this->shareWorkoutWithBodyweightExercise($manager, $other);
             }
         }
 
@@ -69,7 +81,96 @@ class ProfileConnectionFixtures extends Fixture implements DependentFixtureInter
 
     public function getDependencies(): array
     {
-        return [UserFixtures::class, ExerciseFixtures::class, WorkoutFixtures::class];
+        return [UserFixtures::class, MuscleGroupFixtures::class, ExerciseFixtures::class, WorkoutFixtures::class];
+    }
+
+    private function shareWorkoutWithCustomExercises(ObjectManager $manager, User $owner): void
+    {
+        $owner->shareWorkouts = true;
+        $hipThrust = $this->createCustomExercise($owner, 'Hip thrust élastique', [
+            'name.glutes' => MuscleTypeEnum::PRIMARY,
+            'name.hamstrings' => MuscleTypeEnum::SECONDARY,
+        ]);
+        $pullover = $this->createCustomExercise($owner, 'Pull-over poulie haute', [
+            'name.lats' => MuscleTypeEnum::PRIMARY,
+            'name.triceps' => MuscleTypeEnum::SECONDARY,
+        ]);
+        $manager->persist($hipThrust);
+        $manager->persist($pullover);
+        $manager->persist($this->createWorkoutWith($owner, 'yesterday 18:00', [$hipThrust, $pullover]));
+    }
+
+    private function shareWorkoutWithBodyweightExercise(ObjectManager $manager, User $owner): void
+    {
+        $owner->shareWorkouts = true;
+        $manager->persist($this->createWorkoutWith($owner, 'yesterday 07:30', [$this->findBodyweightExercise()]));
+    }
+
+    /**
+     * @param array<string, MuscleTypeEnum> $muscleTypesByName
+     */
+    private function createCustomExercise(User $owner, string $name, array $muscleTypesByName): Exercise
+    {
+        $exercise = new Exercise();
+        $exercise->name = $name;
+        $exercise->owner = $owner;
+
+        foreach ($muscleTypesByName as $muscleName => $type) {
+            $muscle = new ExerciseMuscle();
+            $muscle->exercise = $exercise;
+            $muscle->muscleGroup = $this->getReference(MuscleGroupFixtures::REFERENCE_PREFIX . $muscleName, MuscleGroup::class);
+            $muscle->type = $type;
+            $exercise->exerciseMuscles->add($muscle);
+        }
+
+        return $exercise;
+    }
+
+    /**
+     * @param list<Exercise> $exercises trois séries chacun
+     */
+    private function createWorkoutWith(User $owner, string $performedAt, array $exercises): Workout
+    {
+        $workout = new Workout();
+        $workout->owner = $owner;
+        $workout->performedAt = new \DateTimeImmutable($performedAt);
+
+        foreach ($exercises as $position => $exercise) {
+            $workoutExercise = new WorkoutExercise();
+            $workoutExercise->exercise = $exercise;
+            $workoutExercise->position = $position;
+            $workout->addWorkoutExercise($workoutExercise);
+            $this->addSets($workoutExercise, [[40.0, 12], [50.0, 10], [55.0, 8]]);
+        }
+
+        return $workout;
+    }
+
+    /**
+     * @param list<array{float, int}> $weightRepsSets
+     */
+    private function addSets(WorkoutExercise $workoutExercise, array $weightRepsSets): void
+    {
+        foreach ($weightRepsSets as $position => [$weight, $reps]) {
+            $set = new ExerciseSet();
+            $set->position = $position;
+            $set->weight = $weight;
+            $set->reps = $reps;
+            $workoutExercise->addExerciseSet($set);
+        }
+    }
+
+    private function findBodyweightExercise(): Exercise
+    {
+        for ($index = 0; $this->hasReference(ExerciseFixtures::REFERENCE_PREFIX . $index, Exercise::class); ++$index) {
+            $exercise = $this->getReference(ExerciseFixtures::REFERENCE_PREFIX . $index, Exercise::class);
+
+            if (null !== $exercise->bodyweightPercent) {
+                return $exercise;
+            }
+        }
+
+        throw new \LogicException('No bodyweight exercise found in the fixtures.');
     }
 
     private function createUser(int $index): User
