@@ -1105,6 +1105,7 @@ workout:
         date_locked: "Date locked by the workout together: remove the mention to change it."
         flash:
             request_failed: "Your workout is saved, but the request to your partner could not be sent."
+            take_over_unavailable: "Your workout is saved, but the request was no longer available: it is not marked as done together."
         label: "Done with (optional)"
         label_readonly: "Done with"
         none: "Nobody"
@@ -1207,6 +1208,29 @@ workout_partnership:
             subject: "Workout together with {nickname}?"
             title: "Workout together"
             why: "You are receiving this email because one of your connections said they trained with you."
+    error:
+        different_day: "Both workouts must be on the same day."
+        invalid_transition: "This request is no longer available."
+        not_connected: "This person is not one of your connections."
+        not_partner_workout: "This workout is not yours."
+        partnership_locked: "This request has already been answered: remove the mention to change partner."
+        self_request: "You cannot choose yourself as a partner."
+        workout_already_linked: "This workout is already linked to a workout together."
+    flash:
+        declined: "Request from {nickname} declined."
+    inbox:
+        claim: "{nickname} says you did their “{workout}” workout of {date} together."
+        decline:
+            button: "Decline"
+            confirm_text: "{nickname} will not be able to suggest this workout to you again."
+            confirm_title: "Decline this workout together?"
+        save: "Save their workout"
+        summary: "{exercises, plural, =1 {1 exercise} other {# exercises}} · {sets, plural, =1 {1 set} other {# sets}}"
+        title: "Workouts to confirm"
+        unavailable: "This request is no longer available: it was cancelled, or you already answered it."
+    take_over:
+        date_locked: "Date of their workout: it cannot be changed."
+        notice: "Workout taken over from {nickname}: the date is the one of their workout."
 year_in_review:
     banner:
         cta: "Discover"

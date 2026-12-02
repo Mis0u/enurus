@@ -1,0 +1,19 @@
+{#
+    Valeurs du contrôleur `profile-connection--workout-copy`, à placer dans la balise qui le porte :
+    copie d'une séance partagée, ou reprise d'une séance à deux.
+    Variables attendues (via `only`) :
+    - url         : string — route qui renvoie le brouillon
+    - csrfTokenId : string — identifiant du jeton CSRF attendu par cette route
+#}
+data-profile-connection--workout-copy-url-value="{{ url }}"
+data-profile-connection--workout-copy-csrf-token-value="{{ csrf_token(csrfTokenId) }}"
+data-profile-connection--workout-copy-user-id-value="{{ app.user.id }}"
+data-profile-connection--workout-copy-summary-title-value="{{ 'profile_connection.workout.copy.summary.title'|trans({}, 'navigation') }}"
+data-profile-connection--workout-copy-accept-label-value="{{ 'profile_connection.workout.copy.summary.accept'|trans({}, 'navigation') }}"
+data-profile-connection--workout-copy-cancel-label-value="{{ 'profile_connection.workout.copy.summary.cancel'|trans({}, 'navigation') }}"
+data-profile-connection--workout-copy-bodyweight-title-value="{{ 'profile_connection.workout.copy.bodyweight.title'|trans({}, 'navigation') }}"
+data-profile-connection--workout-copy-bodyweight-error-value="{{ 'profile_connection.workout.copy.bodyweight.body'|trans({}, 'navigation') }}"
+data-profile-connection--workout-copy-settings-label-value="{{ 'profile_connection.workout.copy.bodyweight.go_to_settings'|trans({}, 'navigation') }}"
+data-profile-connection--workout-copy-settings-url-value="{{ path('app_settings') }}"
+data-profile-connection--workout-copy-close-label-value="{{ 'profile_connection.workout.copy.bodyweight.close'|trans({}, 'navigation') }}"
+data-profile-connection--workout-copy-error-value="{{ 'profile_connection.workout.copy.error'|trans({}, 'navigation') }}"

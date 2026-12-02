@@ -10,7 +10,10 @@ use App\Form\ProfileConnectionRequestType;
 use App\Service\Dashboard\DashboardUnlockService;
 use App\Service\Dashboard\DashboardWidgetUnlockResolver;
 use App\Service\ProfileSharing\ProfileConnectionOverviewService;
+use App\Service\WorkoutPartnership\WorkoutPartnershipInboxBuilder;
+use App\Service\WorkoutPartnership\WorkoutPartnershipInboxEntry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -30,6 +33,12 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[IsGranted('ROLE_USER')]
 final class ProfileConnectionListController extends AbstractController
 {
+    /**
+     * Demande visée par le lien de l'email de séance à deux : si elle n'attend plus de réponse, la
+     * page le dit au lieu de ne rien montrer.
+     */
+    public const string PARTNERSHIP_QUERY_PARAMETER = 'seance-a-deux';
+
     private const string INVITATION_CODE_PLACEHOLDER = '__CODE__';
 
     public function __construct(
@@ -37,10 +46,11 @@ final class ProfileConnectionListController extends AbstractController
         private readonly DashboardUnlockService $dashboardUnlockService,
         private readonly DashboardWidgetUnlockResolver $widgetUnlockResolver,
         private readonly TranslatorInterface $translator,
+        private readonly WorkoutPartnershipInboxBuilder $partnershipInboxBuilder,
     ) {
     }
 
-    public function __invoke(): Response
+    public function __invoke(Request $request): Response
     {
         $user = $this->getUser();
 
@@ -58,7 +68,26 @@ final class ProfileConnectionListController extends AbstractController
             'sharedWidgets' => $this->buildSharedWidgetRows($user),
             'emailOnConnectionRequest' => $user->emailOnConnectionRequest,
             ...$this->buildInvitationViewData($user),
+            ...$this->buildPartnershipViewData($user, $request),
         ]);
+    }
+
+    /**
+     * @return array{partnershipRequests: list<WorkoutPartnershipInboxEntry>, partnershipUnavailable: bool}
+     */
+    private function buildPartnershipViewData(User $user, Request $request): array
+    {
+        $partnershipRequests = $this->partnershipInboxBuilder->build($user);
+        $targetedId = $request->query->getString(self::PARTNERSHIP_QUERY_PARAMETER);
+        $pendingIds = array_map(
+            static fn (WorkoutPartnershipInboxEntry $entry): string => (string) $entry->partnership->id,
+            $partnershipRequests,
+        );
+
+        return [
+            'partnershipRequests' => $partnershipRequests,
+            'partnershipUnavailable' => '' !== $targetedId && ! \in_array($targetedId, $pendingIds, true),
+        ];
     }
 
     /**

@@ -10,6 +10,7 @@ use App\Controller\Trait\NotifiesGoalAchievementTrait;
 use App\Controller\Trait\NotifiesRegularityGoalAchievementTrait;
 use App\Entity\User;
 use App\Entity\Workout;
+use App\Entity\WorkoutPartnership;
 use App\Enum\Entity\Workout\WorkoutMoodEnum;
 use App\Form\WorkoutType;
 use App\Repository\FeatureSettingRepository;
@@ -108,7 +109,10 @@ final class WorkoutController extends AbstractController
         /** @var Workout $workout */
         $workout = $form->getData();
         $workout->owner = $user;
-        $workout->performedAt = $this->stampCurrentTime($workout->performedAt);
+        $takeOver = $this->partnerSubmissionHandler->findTakeOver($form);
+        // Séance reprise d'une demande : même jour que celle du demandeur, quoi qu'ait saisi le
+        // formulaire (les deux séances d'une séance à deux sont toujours du même jour).
+        $workout->performedAt = $this->stampCurrentTime($takeOver?->requesterWorkout->performedAt ?? $workout->performedAt);
         $this->weightConverterService->convertWorkoutSetsToKg($workout, $user->unitOfMeasure);
         $this->bodyweightSnapshotService->apply($workout, $user);
 
@@ -116,7 +120,7 @@ final class WorkoutController extends AbstractController
         $this->em->flush();
 
         $this->addFlash('success', $this->translator->trans('workout.flash.created', [], 'navigation'));
-        $this->savePartner($form, $workout);
+        $this->savePartner($form, $workout, $takeOver);
         $this->notifyGoalAchievements($user, $workout, $this->goalAchievementDetector, $this->goalCardFormatter);
         $this->notifyRegularityGoalAchievements($user, $this->regularityGoalAchievementDetector);
         $this->notifyBadgeUnlocks($this->badgeSyncService->sync($user, $workout), $user, $this->badgeLabelFormatter);
@@ -131,10 +135,12 @@ final class WorkoutController extends AbstractController
     /**
      * @param FormInterface<Workout|null> $form
      */
-    private function savePartner(FormInterface $form, Workout $workout): void
+    private function savePartner(FormInterface $form, Workout $workout, ?WorkoutPartnership $takeOver): void
     {
-        if (! $this->partnerSubmissionHandler->apply($form, $workout)) {
-            $this->addFlash('error', $this->translator->trans('workout.partner.flash.request_failed', [], 'navigation'));
+        $warningKey = $this->partnerSubmissionHandler->apply($form, $workout, $takeOver);
+
+        if (null !== $warningKey) {
+            $this->addFlash('error', $this->translator->trans($warningKey, [], 'navigation'));
         }
     }
 

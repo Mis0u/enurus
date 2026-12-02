@@ -3218,6 +3218,9 @@
   .text-\[\#22c55e\] {
     color: #22c55e;
   }
+  .text-\[\#67e8f9\] {
+    color: #67e8f9;
+  }
   .text-\[\#64748b\] {
     color: #64748b;
   }
@@ -4938,6 +4941,11 @@
       opacity: 50%;
     }
   }
+  .disabled\:opacity-60 {
+    &:disabled {
+      opacity: 60%;
+    }
+  }
   .disabled\:shadow-none {
     &:disabled {
       --tw-shadow: 0 0 #0000;
@@ -5048,6 +5056,11 @@
   .max-lg\:order-first {
     @media (width < 64rem) {
       order: -9999;
+    }
+  }
+  .max-lg\:grid-cols-2 {
+    @media (width < 64rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   .max-md\:sr-only {

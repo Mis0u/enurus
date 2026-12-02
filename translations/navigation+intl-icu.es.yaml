@@ -1105,6 +1105,7 @@ workout:
         date_locked: "Fecha bloqueada por el entrenamiento en pareja: quita la mención para cambiarla."
         flash:
             request_failed: "Tu entrenamiento está guardado, pero no se pudo enviar la solicitud a tu compañero."
+            take_over_unavailable: "Tu entrenamiento está guardado, pero la solicitud ya no estaba disponible: no se marca como hecho en pareja."
         label: "Hecho con (opcional)"
         label_readonly: "Hecho con"
         none: "Nadie"
@@ -1207,6 +1208,29 @@ workout_partnership:
             subject: "¿Entrenamiento en pareja con {nickname}?"
             title: "Entrenamiento en pareja"
             why: "Recibes este email porque una de tus conexiones indicó que entrenó contigo."
+    error:
+        different_day: "Los dos entrenamientos deben ser del mismo día."
+        invalid_transition: "Esta solicitud ya no está disponible."
+        not_connected: "Esta persona no forma parte de tus conexiones."
+        not_partner_workout: "Este entrenamiento no es tuyo."
+        partnership_locked: "Esta solicitud ya tiene respuesta: quita la mención para cambiar de compañero."
+        self_request: "No puedes elegirte como compañero."
+        workout_already_linked: "Este entrenamiento ya está vinculado a un entrenamiento en pareja."
+    flash:
+        declined: "Solicitud de {nickname} rechazada."
+    inbox:
+        claim: "{nickname} indica que hizo contigo su entrenamiento «{workout}» del {date}."
+        decline:
+            button: "Rechazar"
+            confirm_text: "{nickname} ya no podrá proponerte este entrenamiento."
+            confirm_title: "¿Rechazar este entrenamiento en pareja?"
+        save: "Guardar su entrenamiento"
+        summary: "{exercises, plural, =1 {1 ejercicio} other {# ejercicios}} · {sets, plural, =1 {1 serie} other {# series}}"
+        title: "Entrenamientos por confirmar"
+        unavailable: "Esta solicitud ya no está disponible: se canceló o ya respondiste."
+    take_over:
+        date_locked: "Fecha de su entrenamiento: no se puede cambiar."
+        notice: "Entrenamiento retomado de {nickname}: la fecha es la de su entrenamiento."
 year_in_review:
     banner:
         cta: "Descubrir"

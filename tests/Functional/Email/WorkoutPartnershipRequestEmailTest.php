@@ -35,6 +35,7 @@ final class WorkoutPartnershipRequestEmailTest extends KernelTestCase
         $html = $twig->render('emails/workout_partnership_request.html.twig', [
             'requesterNickname' => 'MaxPower',
             'performedAt' => new \DateTimeImmutable('2026-12-02 18:00:00'),
+            'partnershipId' => '01938a6e-0000-7000-8000-000000000000',
             'locale' => $locale,
         ]);
 
@@ -43,5 +44,6 @@ final class WorkoutPartnershipRequestEmailTest extends KernelTestCase
         self::assertStringNotContainsString('{nickname}', $html);
         self::assertStringNotContainsString('{date}', $html);
         self::assertStringNotContainsString('workout_partnership.email', $html);
+        self::assertStringContainsString('seance-a-deux=01938a6e-0000-7000-8000-000000000000#seances-a-confirmer', $html);
     }
 }

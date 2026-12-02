@@ -1105,6 +1105,7 @@ workout:
         date_locked: "Date verrouillée par la séance à deux : retire la mention pour la modifier."
         flash:
             request_failed: "Ta séance est enregistrée, mais la demande à ton partenaire n'a pas pu être envoyée."
+            take_over_unavailable: "Ta séance est enregistrée, mais la demande n'était plus disponible : elle n'est pas marquée comme faite à deux."
         label: "Faite avec (facultatif)"
         label_readonly: "Faite avec"
         none: "Personne"
@@ -1207,6 +1208,29 @@ workout_partnership:
             subject: "Séance à deux avec {nickname} ?"
             title: "Séance à deux"
             why: "Tu reçois cet email car une de tes connexions a indiqué s'être entraînée avec toi."
+    error:
+        different_day: "Les deux séances doivent être du même jour."
+        invalid_transition: "Cette demande n'est plus disponible."
+        not_connected: "Cette personne ne fait pas partie de tes connexions."
+        not_partner_workout: "Cette séance n'est pas la tienne."
+        partnership_locked: "Cette demande a déjà reçu une réponse : retire la mention pour changer de partenaire."
+        self_request: "Tu ne peux pas te choisir comme partenaire."
+        workout_already_linked: "Cette séance est déjà liée à une séance à deux."
+    flash:
+        declined: "Demande de {nickname} refusée."
+    inbox:
+        claim: "{nickname} indique avoir fait sa séance « {workout} » du {date} avec toi."
+        decline:
+            button: "Refuser"
+            confirm_text: "{nickname} ne pourra plus te proposer cette séance."
+            confirm_title: "Refuser cette séance à deux ?"
+        save: "Enregistrer sa séance"
+        summary: "{exercises, plural, =1 {1 exercice} other {# exercices}} · {sets, plural, =1 {1 série} other {# séries}}"
+        title: "Séances à confirmer"
+        unavailable: "Cette demande n'est plus disponible : elle a été annulée, ou tu y as déjà répondu."
+    take_over:
+        date_locked: "Date de sa séance : elle ne peut pas être changée."
+        notice: "Séance reprise de {nickname} : la date est celle de sa séance."
 year_in_review:
     banner:
         cta: "Découvrir"

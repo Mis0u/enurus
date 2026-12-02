@@ -1105,6 +1105,7 @@ workout:
         date_locked: "Data bloccata dall'allenamento in coppia: rimuovi la menzione per modificarla."
         flash:
             request_failed: "Il tuo allenamento è stato salvato, ma non è stato possibile inviare la richiesta al tuo partner."
+            take_over_unavailable: "Il tuo allenamento è stato salvato, ma la richiesta non era più disponibile: non è segnato come fatto in coppia."
         label: "Fatto con (facoltativo)"
         label_readonly: "Fatto con"
         none: "Nessuno"
@@ -1207,6 +1208,29 @@ workout_partnership:
             subject: "Allenamento insieme a {nickname}?"
             title: "Allenamento in coppia"
             why: "Ricevi questa email perché una delle tue connessioni ha indicato di essersi allenata con te."
+    error:
+        different_day: "I due allenamenti devono essere dello stesso giorno."
+        invalid_transition: "Questa richiesta non è più disponibile."
+        not_connected: "Questa persona non è tra le tue connessioni."
+        not_partner_workout: "Questo allenamento non è tuo."
+        partnership_locked: "Questa richiesta ha già ricevuto una risposta: rimuovi la menzione per cambiare partner."
+        self_request: "Non puoi scegliere te stesso come partner."
+        workout_already_linked: "Questo allenamento è già collegato a un allenamento in coppia."
+    flash:
+        declined: "Richiesta di {nickname} rifiutata."
+    inbox:
+        claim: "{nickname} indica di aver fatto con te l''allenamento «{workout}» di {date}."
+        decline:
+            button: "Rifiuta"
+            confirm_text: "{nickname} non potrà più proporti questo allenamento."
+            confirm_title: "Rifiutare questo allenamento in coppia?"
+        save: "Registra il suo allenamento"
+        summary: "{exercises, plural, =1 {1 esercizio} other {# esercizi}} · {sets, plural, =1 {1 serie} other {# serie}}"
+        title: "Allenamenti da confermare"
+        unavailable: "Questa richiesta non è più disponibile: è stata annullata, oppure hai già risposto."
+    take_over:
+        date_locked: "Data del suo allenamento: non può essere modificata."
+        notice: "Allenamento ripreso da {nickname}: la data è quella del suo allenamento."
 year_in_review:
     banner:
         cta: "Scopri"

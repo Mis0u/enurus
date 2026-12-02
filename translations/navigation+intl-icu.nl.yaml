@@ -1105,6 +1105,7 @@ workout:
         date_locked: "Datum vergrendeld door de gezamenlijke training: verwijder de vermelding om hem te wijzigen."
         flash:
             request_failed: "Je training is opgeslagen, maar het verzoek aan je trainingspartner kon niet worden verstuurd."
+            take_over_unavailable: "Je training is opgeslagen, maar het verzoek was niet meer beschikbaar: hij staat niet als samen gedaan."
         label: "Gedaan met (optioneel)"
         label_readonly: "Gedaan met"
         none: "Niemand"
@@ -1207,6 +1208,29 @@ workout_partnership:
             subject: "Samen getraind met {nickname}?"
             title: "Samen trainen"
             why: "Je ontvangt deze e-mail omdat een van je verbindingen heeft aangegeven met je te hebben getraind."
+    error:
+        different_day: "Beide trainingen moeten op dezelfde dag zijn."
+        invalid_transition: "Dit verzoek is niet meer beschikbaar."
+        not_connected: "Deze persoon hoort niet bij je verbindingen."
+        not_partner_workout: "Deze training is niet van jou."
+        partnership_locked: "Dit verzoek is al beantwoord: verwijder de vermelding om van trainingspartner te wisselen."
+        self_request: "Je kunt jezelf niet als trainingspartner kiezen."
+        workout_already_linked: "Deze training is al gekoppeld aan een gezamenlijke training."
+    flash:
+        declined: "Verzoek van {nickname} geweigerd."
+    inbox:
+        claim: "{nickname} geeft aan de training ‘{workout}’ van {date} samen met je te hebben gedaan."
+        decline:
+            button: "Weigeren"
+            confirm_text: "{nickname} kan je deze training niet opnieuw voorstellen."
+            confirm_title: "Deze gezamenlijke training weigeren?"
+        save: "Training opslaan"
+        summary: "{exercises, plural, =1 {1 oefening} other {# oefeningen}} · {sets, plural, =1 {1 set} other {# sets}}"
+        title: "Te bevestigen trainingen"
+        unavailable: "Dit verzoek is niet meer beschikbaar: het is ingetrokken of je hebt al geantwoord."
+    take_over:
+        date_locked: "Datum van de oorspronkelijke training: deze kan niet worden gewijzigd."
+        notice: "Training overgenomen van {nickname}: de datum is die van de oorspronkelijke training."
 year_in_review:
     banner:
         cta: "Ontdekken"

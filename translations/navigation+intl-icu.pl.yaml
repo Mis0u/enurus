@@ -1121,6 +1121,7 @@ workout:
         date_locked: "Data zablokowana przez wspólny trening: usuń wzmiankę, aby ją zmienić."
         flash:
             request_failed: "Twój trening został zapisany, ale nie udało się wysłać prośby do partnera."
+            take_over_unavailable: "Twój trening został zapisany, ale prośba nie była już dostępna: nie jest oznaczony jako wspólny."
         label: "Z kim (opcjonalnie)"
         label_readonly: "Z kim"
         none: "Nikt"
@@ -1223,6 +1224,29 @@ workout_partnership:
             subject: "Wspólny trening z {nickname}?"
             title: "Wspólny trening"
             why: "Otrzymujesz tę wiadomość, ponieważ jedno z Twoich połączeń podało, że trenowało z Tobą."
+    error:
+        different_day: "Oba treningi muszą być z tego samego dnia."
+        invalid_transition: "Ta prośba nie jest już dostępna."
+        not_connected: "Ta osoba nie należy do Twoich połączeń."
+        not_partner_workout: "Ten trening nie jest Twój."
+        partnership_locked: "Na tę prośbę już odpowiedziano: usuń wzmiankę, aby zmienić partnera."
+        self_request: "Nie możesz wybrać siebie jako partnera."
+        workout_already_linked: "Ten trening jest już powiązany ze wspólnym treningiem."
+    flash:
+        declined: "Prośba od {nickname} odrzucona."
+    inbox:
+        claim: "{nickname} zaznacza, że trening „{workout}” z {date} był wspólny z Tobą."
+        decline:
+            button: "Odrzuć"
+            confirm_text: "{nickname} nie będzie mógł ponownie zaproponować Ci tego treningu."
+            confirm_title: "Odrzucić ten wspólny trening?"
+        save: "Zapisz trening"
+        summary: "{exercises, plural, one {# ćwiczenie} few {# ćwiczenia} many {# ćwiczeń} other {# ćwiczenia}} · {sets, plural, one {# seria} few {# serie} many {# serii} other {# serii}}"
+        title: "Treningi do potwierdzenia"
+        unavailable: "Ta prośba nie jest już dostępna: została anulowana lub już na nią odpowiedziano."
+    take_over:
+        date_locked: "Data oryginalnego treningu: nie można jej zmienić."
+        notice: "Trening przejęty od {nickname}: data jest taka sama jak w oryginalnym treningu."
 year_in_review:
     banner:
         cta: "Odkryj"

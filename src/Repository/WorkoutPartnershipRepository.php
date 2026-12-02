@@ -72,4 +72,43 @@ class WorkoutPartnershipRepository extends ServiceEntityRepository
 
         return $partnerships;
     }
+
+    /**
+     * Demandes en attente reçues, avec de quoi décrire la séance du demandeur sans requête de
+     * plus (exercices et séries pour les compteurs).
+     *
+     * @return list<WorkoutPartnership>
+     */
+    public function findPendingForPartner(User $partner): array
+    {
+        /** @var list<WorkoutPartnership> $partnerships */
+        $partnerships = $this->createQueryBuilder('p')
+            ->addSelect('requester', 'workout', 'routine', 'workoutExercise', 'exerciseSet')
+            ->join('p.requester', 'requester')
+            ->join('p.requesterWorkout', 'workout')
+            ->leftJoin('workout.routine', 'routine')
+            ->leftJoin('workout.workoutExercises', 'workoutExercise')
+            ->leftJoin('workoutExercise.exerciseSets', 'exerciseSet')
+            ->where('p.partner = :partner')
+            ->andWhere('p.status = :pending')
+            ->setParameter('partner', $partner)
+            ->setParameter('pending', WorkoutPartnershipStatusEnum::PENDING)
+            ->orderBy('p.requestedAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+
+        return $partnerships;
+    }
+
+    public function countPendingForPartner(User $partner): int
+    {
+        return (int) $this->createQueryBuilder('p')
+            ->select('COUNT(p.id)')
+            ->where('p.partner = :partner')
+            ->andWhere('p.status = :pending')
+            ->setParameter('partner', $partner)
+            ->setParameter('pending', WorkoutPartnershipStatusEnum::PENDING)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }

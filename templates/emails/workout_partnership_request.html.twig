@@ -1,7 +1,8 @@
 {#
     Email envoyé au partenaire désigné sur une séance (WorkoutPartnershipRequestNotifier).
     Variables : requesterNickname (string), performedAt (\DateTimeImmutable — date de la séance du
-    demandeur), locale (string — langue du partenaire).
+    demandeur), partnershipId (string — la page Connexions signale une demande qui n'est plus en
+    attente), locale (string — langue du partenaire).
 #}
 {% extends 'emails/_base.html.twig' %}
 
@@ -26,7 +27,7 @@
     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
         <tr>
             <td align="center">
-                <a href="{{ url('app_profile_connection_list', {_locale: locale}) }}" style="display: inline-block; padding: 16px 32px; background: linear-gradient(135deg, #f43f5e 0%, #dc2626 100%); color: #ffffff; text-decoration: none; font-size: 16px; font-weight: bold; border-radius: 12px; box-shadow: 0 8px 20px rgba(244, 63, 94, 0.3);">
+                <a href="{{ url('app_profile_connection_list', {_locale: locale, 'seance-a-deux': partnershipId}) }}#seances-a-confirmer" style="display: inline-block; padding: 16px 32px; background: linear-gradient(135deg, #f43f5e 0%, #dc2626 100%); color: #ffffff; text-decoration: none; font-size: 16px; font-weight: bold; border-radius: 12px; box-shadow: 0 8px 20px rgba(244, 63, 94, 0.3);">
                     {{ 'workout_partnership.email.request.cta'|trans({}, 'navigation', locale) }}
                 </a>
             </td>

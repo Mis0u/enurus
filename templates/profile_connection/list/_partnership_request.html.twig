@@ -1,0 +1,66 @@
+{#
+    Une demande de séance à deux reçue. « Enregistrer sa séance » copie la séance du demandeur
+    (contrôleur `profile-connection--workout-copy`, comme la copie d'une séance partagée) vers
+    « Enregistrer une séance », à sa date, et ouvre aussitôt la fenêtre de fin (note, humeur) :
+    la fermer laisse ajuster les séries avant de valider. « Refuser » demande confirmation : c'est
+    définitif pour cette séance.
+    Variables attendues (via `only`) :
+    - entry : WorkoutPartnershipInboxEntry
+#}
+{% set partnership_id = entry.partnership.id %}
+{% set requester_alias = entry.requester.nickname %}
+{% set workout_title = entry.requesterWorkout.routine ? entry.requesterWorkout.routine.name : 'workout.type.free'|trans({}, 'navigation') %}
+{% set secondary_button = 'inline-flex items-center justify-center px-4 py-2 min-h-11 rounded-[10px] text-[13px] font-medium text-[#f0f4ff] bg-white/[0.04] border border-white/[0.12] hover:bg-white/[0.08] transition-ft whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-ft' %}
+
+<article
+    class="bg-bg-card border border-cyan-ft/40 rounded-2xl p-4 flex flex-col gap-4"
+    data-test="partnership-request"
+    data-controller="profile-connection--workout-copy"
+    {% include 'profile_connection/workout/_copy_controller_values.html.twig' with {
+        url: path('app_workout_partnership_take_over', {id: partnership_id}),
+        csrfTokenId: 'workout_partnership_take_over_' ~ partnership_id,
+    } only %}
+>
+    <div class="flex flex-col gap-2">
+        {% include 'profile_connection/list/_person.html.twig' with {person: entry.requester, hasNewWorkout: false} only %}
+        <p class="text-[14px] text-[#cbd5e1]">
+            {{ 'workout_partnership.inbox.claim'|trans({
+                nickname: requester_alias,
+                workout: workout_title,
+                date: entry.requesterWorkout.performedAt|format_date('full', locale: app.request.locale),
+            }, 'navigation') }}
+        </p>
+        <p class="text-[12px] text-slate-500">
+            {{ 'workout_partnership.inbox.summary'|trans({exercises: entry.exerciseCount, sets: entry.setCount}, 'navigation') }}
+        </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+        <button
+            type="button"
+            class="inline-flex items-center justify-center px-4 py-2 min-h-11 rounded-[10px] text-[13px] font-semibold text-white bg-gradient-to-br from-rose-ft to-red-600 shadow-[0_4px_15px_rgba(244,63,94,0.3)] hover:-translate-y-px transition-all duration-200 whitespace-nowrap disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-ft"
+            data-action="click->profile-connection--workout-copy#copy"
+            data-profile-connection--workout-copy-auto-submit-param="true"
+            data-profile-connection--workout-copy-target="button"
+        >
+            {{ 'workout_partnership.inbox.save'|trans({}, 'navigation') }}
+        </button>
+        <form
+            method="post"
+            action="{{ path('app_workout_partnership_decline', {id: partnership_id}) }}"
+            data-controller="profile-connection--confirm-submit"
+            data-action="submit->profile-connection--confirm-submit#submit"
+            data-profile-connection--confirm-submit-title-value="{{ 'workout_partnership.inbox.decline.confirm_title'|trans({}, 'navigation') }}"
+            data-profile-connection--confirm-submit-text-value="{{ 'workout_partnership.inbox.decline.confirm_text'|trans({nickname: requester_alias}, 'navigation') }}"
+            data-profile-connection--confirm-submit-confirm-label-value="{{ 'workout_partnership.inbox.decline.button'|trans({}, 'navigation') }}"
+            data-profile-connection--confirm-submit-cancel-label-value="{{ 'field.form.button.cancel'|trans({}, 'common') }}"
+        >
+            <input type="hidden" name="_token" value="{{ csrf_token('workout_partnership_decline_' ~ partnership_id) }}">
+            <button type="submit" class="{{ secondary_button }}">
+                {{ 'workout_partnership.inbox.decline.button'|trans({}, 'navigation') }}
+            </button>
+        </form>
+    </div>
+
+    {% include 'profile_connection/workout/_copy_dialogs.html.twig' with {copyPreview: entry.copyPreview} only %}
+</article>

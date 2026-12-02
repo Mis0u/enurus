@@ -24,6 +24,8 @@ function buildForm({ cards = '', routineVisible = false } = {}) {
         <div id="root">
             <input id="workout_performedAt" value="2026-09-26">
             <input id="workout_duration" value="75">
+            <p id="workout-date-locked" hidden></p>
+            <input type="hidden" id="workout_partnership" value="">
             <select id="workout_partner">
                 <option value=""></option>
                 <option value="partner-1" selected>Lina</option>
@@ -150,5 +152,37 @@ describe('workout draft form', () => {
         root.querySelector('#workout_partner').remove();
 
         expect(readDraftFromForm(root).partnerId).toBe('');
+    });
+
+    it('keeps the workout together being taken over', () => {
+        const root = buildForm();
+
+        restoreDraftFields(root, { date: '', duration: '', routineId: '', partnershipId: 'partnership-1' });
+
+        expect(readDraftFromForm(root).partnershipId).toBe('partnership-1');
+    });
+
+    it('locks the date of a workout together being taken over', () => {
+        const root = buildForm();
+        const dateInput = root.querySelector('#workout_performedAt');
+        const set = vi.fn();
+        dateInput._flatpickr = { setDate: vi.fn(), set, mobileInput: document.createElement('input') };
+
+        restoreDraftFields(root, { date: '2026-12-02', duration: '', routineId: '', partnershipId: 'partnership-1' });
+
+        expect(dateInput.readOnly).toBe(true);
+        expect(dateInput.dataset.dateLocked).toBe('true');
+        expect(set).toHaveBeenCalledWith('clickOpens', false);
+        expect(dateInput._flatpickr.mobileInput.hasAttribute('readonly')).toBe(true);
+        expect(root.querySelector('#workout-date-locked').hidden).toBe(false);
+    });
+
+    it('leaves the date free for an ordinary draft', () => {
+        const root = buildForm();
+
+        restoreDraftFields(root, { date: '', duration: '', routineId: '' });
+
+        expect(root.querySelector('#workout_performedAt').readOnly).toBe(false);
+        expect(root.querySelector('#workout-date-locked').hidden).toBe(true);
     });
 });

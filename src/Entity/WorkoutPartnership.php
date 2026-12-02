@@ -160,7 +160,12 @@ class WorkoutPartnership
     {
         return $this->requesterWorkout === $workout
             ? $this->partner->nickname ?? $this->partnerAlias
-            : $this->requester->nickname ?? $this->requesterAlias;
+            : $this->currentRequesterAlias();
+    }
+
+    public function currentRequesterAlias(): string
+    {
+        return $this->requester->nickname ?? $this->requesterAlias;
     }
 
     public function refreshAliases(): void
