@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace App\DataFixtures;
 
 use App\Entity\Exercise;
+use App\Entity\ExerciseMuscle;
 use App\Entity\ExerciseSet;
+use App\Entity\MuscleGroup;
 use App\Entity\User;
 use App\Entity\Workout;
 use App\Entity\WorkoutExercise;
 use App\Entity\WorkoutPartnership;
+use App\Enum\Entity\ExerciceMuscle\MuscleTypeEnum;
 use App\Enum\Entity\Exercise\MeasurementType;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
@@ -21,6 +24,10 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * aujourd'hui et désigne le hub (`user-fixture-26-workout`, connecté en ACCEPTED) comme
  * partenaire. Connecté en hub, la demande attend sa réponse.
  *
+ * La séance mêle un exercice public et deux exercices perso de `user-connection-2` que le hub n'a
+ * pas : « Enregistrer » ou « Reprendre » sa séance affiche le récapitulatif des exercices ajoutés
+ * à sa bibliothèque.
+ *
  * Dev seulement : la base de test recharge les mêmes fixtures, et une séance de plus chez une
  * connexion du hub pourrait fausser des tests existants.
  */
@@ -28,7 +35,23 @@ final class WorkoutPartnershipFixtures extends Fixture implements DependentFixtu
 {
     private const int REQUESTER_CONNECTION_INDEX = 2;
 
-    private const int EXERCISE_COUNT = 3;
+    private const int PUBLIC_EXERCISE_COUNT = 1;
+
+    /**
+     * Exercices perso du demandeur, absents de la bibliothèque du hub.
+     *
+     * @var array<string, array<string, MuscleTypeEnum>>
+     */
+    private const array CUSTOM_EXERCISES = [
+        'Rowing landmine unilatéral' => [
+            'name.lats' => MuscleTypeEnum::PRIMARY,
+            'name.biceps' => MuscleTypeEnum::SECONDARY,
+        ],
+        'Écarté poulie vis-à-vis' => [
+            'name.chest' => MuscleTypeEnum::PRIMARY,
+            'name.anterior_deltoid' => MuscleTypeEnum::SECONDARY,
+        ],
+    ];
 
     /**
      * @var list<array{float, int}>
@@ -53,7 +76,10 @@ final class WorkoutPartnershipFixtures extends Fixture implements DependentFixtu
         );
         $hub = $this->getReference(UserFixtures::REFERENCE_PREFIX . ProfileConnectionFixtures::HUB_USER_EMAIL, User::class);
 
-        $workout = $this->createWorkout($requester);
+        $workout = $this->createWorkout($requester, [
+            ...$this->findWeightRepsExercises(),
+            ...$this->createCustomExercises($manager, $requester),
+        ]);
         $manager->persist($workout);
         $manager->persist(new WorkoutPartnership($workout, $hub, new \DateTimeImmutable('-1 hour')));
         $manager->flush();
@@ -61,16 +87,19 @@ final class WorkoutPartnershipFixtures extends Fixture implements DependentFixtu
 
     public function getDependencies(): array
     {
-        return [ProfileConnectionFixtures::class];
+        return [ProfileConnectionFixtures::class, MuscleGroupFixtures::class];
     }
 
-    private function createWorkout(User $owner): Workout
+    /**
+     * @param list<Exercise> $exercises
+     */
+    private function createWorkout(User $owner, array $exercises): Workout
     {
         $workout = new Workout();
         $workout->owner = $owner;
         $workout->performedAt = new \DateTimeImmutable('today 07:00');
 
-        foreach ($this->findWeightRepsExercises() as $position => $exercise) {
+        foreach ($exercises as $position => $exercise) {
             $workoutExercise = new WorkoutExercise();
             $workoutExercise->exercise = $exercise;
             $workoutExercise->position = $position;
@@ -99,7 +128,7 @@ final class WorkoutPartnershipFixtures extends Fixture implements DependentFixtu
     {
         $exercises = [];
 
-        for ($index = 0; self::EXERCISE_COUNT > \count($exercises) && $this->hasReference(ExerciseFixtures::REFERENCE_PREFIX . $index, Exercise::class); ++$index) {
+        for ($index = 0; self::PUBLIC_EXERCISE_COUNT > \count($exercises) && $this->hasReference(ExerciseFixtures::REFERENCE_PREFIX . $index, Exercise::class); ++$index) {
             $exercise = $this->getReference(ExerciseFixtures::REFERENCE_PREFIX . $index, Exercise::class);
 
             if (MeasurementType::WEIGHT_REPS === $exercise->measurementType) {
@@ -108,5 +137,38 @@ final class WorkoutPartnershipFixtures extends Fixture implements DependentFixtu
         }
 
         return $exercises;
+    }
+
+    /**
+     * @return list<Exercise>
+     */
+    private function createCustomExercises(ObjectManager $manager, User $owner): array
+    {
+        $exercises = [];
+
+        foreach (self::CUSTOM_EXERCISES as $name => $muscleTypesByName) {
+            $exercise = new Exercise();
+            $exercise->name = $name;
+            $exercise->owner = $owner;
+            $this->addMuscles($exercise, $muscleTypesByName);
+            $manager->persist($exercise);
+            $exercises[] = $exercise;
+        }
+
+        return $exercises;
+    }
+
+    /**
+     * @param array<string, MuscleTypeEnum> $muscleTypesByName
+     */
+    private function addMuscles(Exercise $exercise, array $muscleTypesByName): void
+    {
+        foreach ($muscleTypesByName as $muscleName => $type) {
+            $muscle = new ExerciseMuscle();
+            $muscle->exercise = $exercise;
+            $muscle->muscleGroup = $this->getReference(MuscleGroupFixtures::REFERENCE_PREFIX . $muscleName, MuscleGroup::class);
+            $muscle->type = $type;
+            $exercise->exerciseMuscles->add($muscle);
+        }
     }
 }
