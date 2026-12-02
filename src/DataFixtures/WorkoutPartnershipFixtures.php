@@ -25,8 +25,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * partenaire. Connecté en hub, la demande attend sa réponse.
  *
  * La séance mêle un exercice public et deux exercices perso de `user-connection-2` que le hub n'a
- * pas : « Enregistrer » ou « Reprendre » sa séance affiche le récapitulatif des exercices ajoutés
- * à sa bibliothèque.
+ * pas : « Enregistrer sa séance » affiche le récapitulatif des exercices ajoutés à sa
+ * bibliothèque.
  *
  * Dev seulement : la base de test recharge les mêmes fixtures, et une séance de plus chez une
  * connexion du hub pourrait fausser des tests existants.

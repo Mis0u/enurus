@@ -17,7 +17,7 @@ section:
             principle: "Una vez conectados, cada uno ve el panel del otro, en modo solo lectura."
             request: "Introduce el código de un amigo en « Añadir una conexión »: recibe tu solicitud (y un email, desactivable) y puede aceptarla o rechazarla."
             share: "Activa primero « Compartir mi perfil »: obtienes un código para dar a tus amigos, con la forma Alias#CÓDIGO."
-            together: "¿Entrenamiento con una conexión? Elígela en «Hecho con» al registrar tu entrenamiento. Recibe una solicitud (y un email, desactivable) en «Mis conexiones»: vincula uno de sus entrenamientos del mismo día, retoma el tuyo o lo rechaza. Una vez confirmado, «Entrenamiento hecho con…» aparece en los dos entrenamientos y cuenta para las insignias «Entrenamientos en pareja»; cualquiera puede quitar la mención."
+            together: "¿Entrenamiento con una conexión? Elígela en «Hecho con» al registrar tu entrenamiento. Recibe una solicitud (y un email, desactivable) en «Mis conexiones»: «Guardar su entrenamiento» copia tu entrenamiento para ella, en la misma fecha, y abre la ventana final (ciérrala para ajustar las series antes de guardar). También puede rechazarla. Una vez guardado, «Entrenamiento hecho con…» aparece en los dos entrenamientos y cuenta para las insignias «Entrenamientos en pareja»; cualquiera puede quitar la mención."
         title: "Conexiones"
     dashboard:
         intro: "Tu panel resume tu actividad y se enriquece con cada entrenamiento."

@@ -17,7 +17,7 @@ section:
             principle: "Depois de conectados, cada um vê o painel do outro, só em leitura."
             request: "Introduz o código de um amigo em « Adicionar uma conexão »: ele recebe o teu pedido (e um email, que pode desativar) e pode aceitá-lo ou recusá-lo."
             share: "Ativa primeiro « Partilhar o meu perfil »: obténs um código para dares aos teus amigos, no formato Alias#CÓDIGO."
-            together: "Treino com uma conexão? Escolhe-a em «Feito com» ao registar o treino. Recebe um pedido (e um email, que pode desativar) em «As minhas conexões»: liga um dos seus treinos do mesmo dia, retoma o teu ou recusa. Depois de confirmado, «Treino feito com…» aparece nos dois treinos e conta para as insígnias «Treinos a dois»; qualquer um pode retirar a menção."
+            together: "Treino com uma conexão? Escolhe-a em «Feito com» ao registar o treino. Recebe um pedido (e um email, que pode desativar) em «As minhas conexões»: «Guardar o treino» copia o teu treino para ela, na mesma data, e abre a janela final (fecha-a para ajustar as séries antes de guardar). Também pode recusar. Depois de guardado, «Treino feito com…» aparece nos dois treinos e conta para as insígnias «Treinos a dois»; qualquer um pode retirar a menção."
         title: "Conexões"
     dashboard:
         intro: "O teu painel resume a tua atividade e enriquece-se a cada treino."

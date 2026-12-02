@@ -17,7 +17,7 @@ section:
             principle: "Eenmaal verbonden zien jullie elk het dashboard van de ander, alleen-lezen."
             request: "Voer de code van een vriend in bij ‘Verbinding toevoegen’: hij ontvangt je verzoek (en een e-mail, die hij kan uitzetten) en kan het accepteren of weigeren."
             share: "Zet eerst ‘Mijn profiel delen’ aan: je krijgt een code om aan je vrienden te geven, in de vorm Alias#CODE."
-            together: "Getraind met een verbinding? Kies die bij \"Gedaan met\" wanneer je je training vastlegt. Die krijgt een verzoek (en een e-mail, uit te zetten) in \"Mijn verbindingen\": koppelt een eigen training van dezelfde dag, neemt de jouwe over of weigert. Na bevestiging staat \"Training gedaan met…\" bij beide trainingen en telt die mee voor de badges \"Samen trainen\"; ieder van jullie kan de vermelding verwijderen."
+            together: "Getraind met een verbinding? Kies die bij \"Gedaan met\" wanneer je je training vastlegt. Die krijgt een verzoek (en een e-mail, uit te zetten) in \"Mijn verbindingen\": \"Training opslaan\" kopieert jouw training voor die persoon, op dezelfde datum, en opent het afsluitvenster (sluit het om de sets aan te passen voordat je opslaat). Weigeren kan ook. Eenmaal opgeslagen staat \"Training gedaan met…\" bij beide trainingen en telt die mee voor de badges \"Samen trainen\"; ieder van jullie kan de vermelding verwijderen."
         title: "Verbindingen"
     dashboard:
         intro: "Je dashboard vat je activiteit samen en wordt met elke training rijker."

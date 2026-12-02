@@ -17,7 +17,7 @@ section:
             principle: "Once connected, you can each see the other's dashboard, read-only."
             request: "Enter a friend's code in “Add a connection”: they receive your request (and an email, which they can turn off) and can accept or decline it."
             share: "First turn on “Share my profile”: you get a code to give to your friends, in the form Alias#CODE."
-            together: "Trained with a connection? Pick them in “Done with” when logging your workout. They get a request (and an email, which can be turned off) in “My connections”: they link one of their workouts of the same day, take yours over or decline. Once confirmed, “Workout done with…” shows on both workouts and counts towards the “Workouts together” badges; either of you can remove the mention."
+            together: "Trained with a connection? Pick them in “Done with” when logging your workout. They get a request (and an email, which can be turned off) in “My connections”: “Save their workout” copies your workout for them, at the same date, and opens the end-of-workout window (close it to adjust the sets before saving). They can also decline. Once saved, “Workout done with…” shows on both workouts and counts towards the “Workouts together” badges; either of you can remove the mention."
         title: "Connections"
     dashboard:
         intro: "Your dashboard sums up your activity and grows richer with each workout."

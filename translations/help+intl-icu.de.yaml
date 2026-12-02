@@ -17,7 +17,7 @@ section:
             principle: "Sobald ihr verbunden seid, seht ihr jeweils das Dashboard des anderen, nur zum Lesen."
             request: "Gib den Code eines Freundes unter „Verbindung hinzufügen“ ein: Er erhält deine Anfrage (und eine E-Mail, die er abschalten kann) und kann sie annehmen oder ablehnen."
             share: "Aktiviere zuerst „Mein Profil teilen“: Du erhältst einen Code für deine Freunde, in der Form Alias#CODE."
-            together: "Mit einer Verbindung trainiert? Wähle sie beim Erfassen deines Trainings unter „Gemacht mit“. Sie erhält eine Anfrage (und eine E-Mail, abschaltbar) unter „Meine Verbindungen“: Sie verknüpft eines ihrer Trainings vom selben Tag, übernimmt deins oder lehnt ab. Nach der Bestätigung erscheint „Training mit…“ bei beiden Trainings und zählt für die Abzeichen „Gemeinsame Trainings“; jeder von euch kann den Hinweis entfernen."
+            together: "Mit einer Verbindung trainiert? Wähle sie beim Erfassen deines Trainings unter „Gemacht mit“. Sie erhält eine Anfrage (und eine E-Mail, abschaltbar) unter „Meine Verbindungen“: „Training speichern“ kopiert dein Training für sie, mit demselben Datum, und öffnet das Abschlussfenster (schließe es, um die Sätze vor dem Speichern anzupassen). Sie kann auch ablehnen. Nach dem Speichern erscheint „Training mit…“ bei beiden Trainings und zählt für die Abzeichen „Gemeinsame Trainings“; jeder von euch kann den Hinweis entfernen."
         title: "Verbindungen"
     dashboard:
         intro: "Dein Dashboard fasst deine Aktivität zusammen und wird mit jedem Training reichhaltiger."
