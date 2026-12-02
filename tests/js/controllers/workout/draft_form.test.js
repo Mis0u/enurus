@@ -24,6 +24,10 @@ function buildForm({ cards = '', routineVisible = false } = {}) {
         <div id="root">
             <input id="workout_performedAt" value="2026-09-26">
             <input id="workout_duration" value="75">
+            <select id="workout_partner">
+                <option value=""></option>
+                <option value="partner-1" selected>Lina</option>
+            </select>
             <button type="button" data-session-type-target="routine"></button>
             <div id="routine-selector" class="${routineVisible ? '' : 'hidden'}">
                 <select id="workout_routine">
@@ -115,5 +119,36 @@ describe('workout draft form', () => {
         restoreDraftFields(root, { date: '', duration: '', routineId: 'deleted-routine' });
 
         expect(click).not.toHaveBeenCalled();
+    });
+
+    it('reads the chosen partner', () => {
+        const root = buildForm();
+
+        expect(readDraftFromForm(root).partnerId).toBe('partner-1');
+    });
+
+    it('restores the partner when they are still a connection', () => {
+        const root = buildForm();
+        root.querySelector('#workout_partner').value = '';
+
+        restoreDraftFields(root, { date: '', duration: '', routineId: '', partnerId: 'partner-1' });
+
+        expect(root.querySelector('#workout_partner').value).toBe('partner-1');
+    });
+
+    it('ignores a partner who is no longer a connection', () => {
+        const root = buildForm();
+        root.querySelector('#workout_partner').value = '';
+
+        restoreDraftFields(root, { date: '', duration: '', routineId: '', partnerId: 'former-connection' });
+
+        expect(root.querySelector('#workout_partner').value).toBe('');
+    });
+
+    it('reads no partner when the field is absent', () => {
+        const root = buildForm();
+        root.querySelector('#workout_partner').remove();
+
+        expect(readDraftFromForm(root).partnerId).toBe('');
     });
 });

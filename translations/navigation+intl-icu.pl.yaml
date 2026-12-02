@@ -1117,6 +1117,18 @@ workout:
         submit: Zatwierdź
         subtitle: Dodaj swoje odczucia, obserwacje lub cokolwiek, co Cię zaskoczyło podczas tego treningu. Ta notatka jest opcjonalna.
         title: Jak poszedł Twój trening?
+    partner:
+        date_locked: "Data zablokowana przez wspólny trening: usuń wzmiankę, aby ją zmienić."
+        flash:
+            request_failed: "Twój trening został zapisany, ale nie udało się wysłać prośby do partnera."
+        label: "Z kim (opcjonalnie)"
+        label_readonly: "Z kim"
+        none: "Nikt"
+        status:
+            confirmed: "Potwierdzono"
+            declined: "Odrzucono"
+            pending: "Oczekuje na odpowiedź"
+            withdrawn: "Wzmianka usunięta"
     photo:
         alt: Zdjęcie treningu
         click_to_preview: Kliknij, aby powiększyć

@@ -24,6 +24,8 @@ use App\Service\Goal\GoalCardFormatter;
 use App\Service\RegularityGoal\RegularityGoalAchievementDetector;
 use App\Service\Utils\WeightConverterService;
 use App\Service\Workout\BodyweightSnapshotService;
+use App\Service\WorkoutPartnership\WorkoutPartnershipEditStateResolver;
+use App\Service\WorkoutPartnership\WorkoutPartnerSubmissionHandler;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -71,6 +73,8 @@ class WorkoutEditController extends AbstractController
         BadgeLabelFormatter $badgeLabelFormatter,
         TranslatorInterface $translator,
         FeatureSettingRepository $featureSettingRepository,
+        WorkoutPartnershipEditStateResolver $partnershipEditStateResolver,
+        WorkoutPartnerSubmissionHandler $partnerSubmissionHandler,
     ): Response {
         $this->denyAccessUnlessGranted(WorkoutVoter::EDIT, $workout);
 
@@ -80,8 +84,12 @@ class WorkoutEditController extends AbstractController
         $originalPerformedAt = $workout->performedAt;
         $previousWeightsById = $this->snapshotWeightsById($workout);
 
+        $partnershipState = $partnershipEditStateResolver->resolve($workout);
         $form = $this->createForm(WorkoutType::class, $workout, [
             'is_edit' => true,
+            'partner_editable' => $partnershipState->partnerEditable,
+            'current_partner' => $partnershipState->currentPartner,
+            'date_locked' => $partnershipState->dateLocked,
         ]);
         $form->handleRequest($request);
 
@@ -107,6 +115,11 @@ class WorkoutEditController extends AbstractController
             $weightConverter->convertWorkoutSetsToKg($workout, $user->unitOfMeasure, $previousWeightsById);
             $bodyweightSnapshotService->apply($workout, $user);
             $em->flush();
+
+            if (! $partnerSubmissionHandler->apply($form, $workout)) {
+                $this->addFlash('error', $translator->trans('workout.partner.flash.request_failed', [], 'navigation'));
+            }
+
             $this->notifyGoalAchievements($user, $workout, $goalAchievementDetector, $goalCardFormatter);
             $this->notifyRegularityGoalAchievements($user, $regularityGoalAchievementDetector);
             $this->notifyBadgeUnlocks($badgeSyncService->sync($user, $workout), $user, $badgeLabelFormatter);
@@ -141,6 +154,7 @@ class WorkoutEditController extends AbstractController
             'imageAllowedMimeTypes' => ImageConstraints::ALLOWED_MIME_TYPES,
             'photoUploadEnabled' => $featureSettingRepository->isWorkoutPhotoUploadEnabled(),
             'moods' => WorkoutMoodEnum::cases(),
+            'partnershipState' => $partnershipState,
         ]);
     }
 

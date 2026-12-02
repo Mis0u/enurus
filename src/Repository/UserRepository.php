@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Entity\ProfileConnection;
 use App\Entity\User;
 use App\Entity\YearInReview;
+use App\Enum\Entity\ProfileConnection\ProfileConnectionStatusEnum;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
@@ -43,6 +45,22 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $user->password = $newHashedPassword;
         $this->getEntityManager()->persist($user);
         $this->getEntityManager()->flush();
+    }
+
+    /**
+     * Les connexions acceptées de l'utilisateur, dans les deux sens, par alias : choix du
+     * partenaire d'une séance.
+     */
+    public function createAcceptedConnectionsQueryBuilder(User $user): QueryBuilder
+    {
+        return $this->createQueryBuilder('u')
+            ->where(\sprintf(
+                'EXISTS (SELECT c.id FROM %s c WHERE c.status = :accepted AND ((c.requester = :user AND c.addressee = u) OR (c.addressee = :user AND c.requester = u)))',
+                ProfileConnection::class,
+            ))
+            ->setParameter('accepted', ProfileConnectionStatusEnum::ACCEPTED)
+            ->setParameter('user', $user)
+            ->orderBy('u.nickname', 'ASC');
     }
 
     public function findOneByEmail(string $email): ?User

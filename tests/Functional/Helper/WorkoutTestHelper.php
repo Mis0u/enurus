@@ -134,4 +134,40 @@ final class WorkoutTestHelper
 
         return $workout;
     }
+
+    /**
+     * Requête d'édition valide reprenant la séance telle quelle (exercices et séries compris :
+     * absents, ils seraient supprimés).
+     *
+     * @return array{workout: array{_token: string, performedAt: non-empty-string, duration: int|null, workoutExercises: array<int, array{exercise: string, position: int, exerciseSets: array<int, array{weight: float, reps: int, position: int}>}>}}
+     */
+    public static function buildEditPayload(Workout $workout, string $csrfToken): array
+    {
+        $workoutExercises = [];
+
+        foreach ($workout->workoutExercises->toArray() as $index => $workoutExercise) {
+            $sets = [];
+            foreach ($workoutExercise->exerciseSets->toArray() as $setIndex => $set) {
+                $sets[$setIndex] = [
+                    'weight' => $set->weight,
+                    'reps' => $set->reps,
+                    'position' => $setIndex,
+                ];
+            }
+            $workoutExercises[$index] = [
+                'exercise' => (string) $workoutExercise->exercise->id,
+                'position' => $index,
+                'exerciseSets' => $sets,
+            ];
+        }
+
+        return [
+            'workout' => [
+                '_token' => $csrfToken,
+                'performedAt' => $workout->performedAt->format('Y-m-d\TH:i'),
+                'duration' => $workout->duration,
+                'workoutExercises' => $workoutExercises,
+            ],
+        ];
+    }
 }

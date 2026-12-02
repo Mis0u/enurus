@@ -1101,6 +1101,18 @@ workout:
         submit: Bestätigen
         subtitle: Füge dein Gefühl, Beobachtungen oder alles hinzu, was dir während dieses Trainings aufgefallen ist. Diese Notiz ist optional.
         title: Wie lief dein Training?
+    partner:
+        date_locked: "Datum durch das gemeinsame Training gesperrt: Entferne den Hinweis, um es zu ändern."
+        flash:
+            request_failed: "Dein Training ist gespeichert, aber die Anfrage an deinen Trainingspartner konnte nicht gesendet werden."
+        label: "Gemacht mit (optional)"
+        label_readonly: "Gemacht mit"
+        none: "Niemand"
+        status:
+            confirmed: "Bestätigt"
+            declined: "Abgelehnt"
+            pending: "Wartet auf Antwort"
+            withdrawn: "Hinweis entfernt"
     photo:
         alt: Trainingsfoto
         click_to_preview: Klicken zum Vergrößern

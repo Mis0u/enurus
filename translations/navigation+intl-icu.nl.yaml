@@ -1101,6 +1101,18 @@ workout:
         submit: Bevestigen
         subtitle: Voeg je gevoel, observaties of alles wat je is opgevallen tijdens deze training toe. Deze notitie is optioneel.
         title: Hoe ging je training?
+    partner:
+        date_locked: "Datum vergrendeld door de gezamenlijke training: verwijder de vermelding om hem te wijzigen."
+        flash:
+            request_failed: "Je training is opgeslagen, maar het verzoek aan je trainingspartner kon niet worden verstuurd."
+        label: "Gedaan met (optioneel)"
+        label_readonly: "Gedaan met"
+        none: "Niemand"
+        status:
+            confirmed: "Bevestigd"
+            declined: "Geweigerd"
+            pending: "Wacht op antwoord"
+            withdrawn: "Vermelding verwijderd"
     photo:
         alt: Trainingsfoto
         click_to_preview: Klik om te vergroten

@@ -5,6 +5,11 @@
     {{ form_row(form.performedAt) }}
     {{ form_row(form.duration) }}
 
+    {# Absent sans connexion acceptée (décidé par WorkoutType). #}
+    {% if form.partner is defined %}
+        {{ form_row(form.partner) }}
+    {% endif %}
+
     {% include 'workout/create/_toggle_routine.html.twig' with {'user': user} only %}
 
 

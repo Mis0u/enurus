@@ -27,7 +27,7 @@
 
         {{ form_start(form, {'attr': {'id': 'workout-edit-form'}}) }}
 
-        {% include 'workout/edit/_config_bar.html.twig' with {'form': form, 'workout': workout} only %}
+        {% include 'workout/edit/_config_bar.html.twig' with {'form': form, 'workout': workout, 'partnershipState': partnershipState} only %}
 
         {% include 'workout/edit/_mood.html.twig' with {'form': form, 'moods': moods} only %}
 

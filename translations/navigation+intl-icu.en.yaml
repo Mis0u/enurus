@@ -1101,6 +1101,18 @@ workout:
         submit: Validate
         subtitle: Add your thoughts, observations or anything that stood out during this workout. This note is optional.
         title: How did your workout go?
+    partner:
+        date_locked: "Date locked by the workout together: remove the mention to change it."
+        flash:
+            request_failed: "Your workout is saved, but the request to your partner could not be sent."
+        label: "Done with (optional)"
+        label_readonly: "Done with"
+        none: "Nobody"
+        status:
+            confirmed: "Confirmed"
+            declined: "Declined"
+            pending: "Awaiting reply"
+            withdrawn: "Mention removed"
     photo:
         alt: Workout photo
         click_to_preview: Click to enlarge
