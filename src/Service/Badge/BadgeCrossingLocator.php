@@ -35,6 +35,7 @@ final readonly class BadgeCrossingLocator
             BadgeFamilyEnum::TONNAGE => $this->atWorkout($this->tonnageCrossing($timeline, $key->family->thresholdOf($key->tier))),
             BadgeFamilyEnum::REGULARITY => $this->atWorkout($this->regularityCrossing($timeline, $deloadWeekSet, $key->family->thresholdOf($key->tier), $now)),
             BadgeFamilyEnum::SENIORITY => $this->seniorityCrossing($registeredAt, $key->family->thresholdOf($key->tier), $now),
+            BadgeFamilyEnum::DUO => $this->atWorkout($this->workoutsTogether($timeline)[$key->family->thresholdOf($key->tier) - 1] ?? null),
             BadgeFamilyEnum::LEGEND => $this->legendCrossing($timeline, $deloadWeekSet, $registeredAt, $now),
         };
     }
@@ -42,6 +43,16 @@ final readonly class BadgeCrossingLocator
     private function atWorkout(?WorkoutTimelineEntry $entry): ?BadgeCrossing
     {
         return null !== $entry ? new BadgeCrossing($entry->performedAt, $entry->workoutId) : null;
+    }
+
+    /**
+     * @param list<WorkoutTimelineEntry> $timeline
+     *
+     * @return list<WorkoutTimelineEntry>
+     */
+    private function workoutsTogether(array $timeline): array
+    {
+        return array_values(array_filter($timeline, static fn (WorkoutTimelineEntry $entry): bool => $entry->doneTogether));
     }
 
     /**
@@ -94,7 +105,7 @@ final readonly class BadgeCrossingLocator
     }
 
     /**
-     * La Légende tombe au moment où le dernier des quatre rubis est décroché.
+     * La Légende tombe au moment où le dernier des rubis est décroché.
      *
      * @param list<WorkoutTimelineEntry> $timeline
      * @param array<string, true>        $deloadWeekSet

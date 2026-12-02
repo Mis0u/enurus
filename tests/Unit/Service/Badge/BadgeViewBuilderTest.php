@@ -23,11 +23,11 @@ final class BadgeViewBuilderTest extends TestCase
     {
         $view = $this->build(new BadgeProgress(0, 0, 0, 0.0), owned: []);
 
-        self::assertCount(4, $view->families);
+        self::assertCount(5, $view->families);
         foreach ($view->families as $family) {
             self::assertCount(6, $family->tiles);
         }
-        self::assertSame(25, $view->totalCount);
+        self::assertSame(31, $view->totalCount);
         self::assertSame(0, $view->earnedCount);
     }
 

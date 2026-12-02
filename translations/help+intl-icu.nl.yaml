@@ -3,8 +3,8 @@ section:
         intro: "Badges belonen je volharding en je vooruitgang, van brons tot robijn."
         open: "Mijn badges bekijken"
         points:
-            families: "4 families: aantal trainingen, anciënniteit, regelmaat (trainingsweken op rij) en totale tonnage. Elk heeft 6 niveaus: brons, zilver, goud, platina, smaragd en robijn."
-            legend: "Behaal de robijn in alle 4 families voor de ultieme badge: ‘Enurus-legende’."
+            families: "5 families: aantal trainingen, anciënniteit, regelmaat (trainingsweken op rij), totale tonnage en samen trainen (bevestigd door je trainingspartner). Elk heeft 6 niveaus: brons, zilver, goud, platina, smaragd en robijn."
+            legend: "Behaal de robijn in alle 5 families voor de ultieme badge: ‘Enurus-legende’."
             where: "Je vindt ze allemaal in ‘Mijn badges’, met je voortgang naar het volgende niveau. Een nieuwe badge wordt aangekondigd zodra je hem behaalt."
         title: "Badges"
     connections:
@@ -17,6 +17,7 @@ section:
             principle: "Eenmaal verbonden zien jullie elk het dashboard van de ander, alleen-lezen."
             request: "Voer de code van een vriend in bij ‘Verbinding toevoegen’: hij ontvangt je verzoek (en een e-mail, die hij kan uitzetten) en kan het accepteren of weigeren."
             share: "Zet eerst ‘Mijn profiel delen’ aan: je krijgt een code om aan je vrienden te geven, in de vorm Alias#CODE."
+            together: "Getraind met een verbinding? Kies die bij \"Gedaan met\" wanneer je je training vastlegt. Die krijgt een verzoek (en een e-mail, uit te zetten) in \"Mijn verbindingen\": koppelt een eigen training van dezelfde dag, neemt de jouwe over of weigert. Na bevestiging staat \"Training gedaan met…\" bij beide trainingen en telt die mee voor de badges \"Samen trainen\"; ieder van jullie kan de vermelding verwijderen."
         title: "Verbindingen"
     dashboard:
         intro: "Je dashboard vat je activiteit samen en wordt met elke training rijker."

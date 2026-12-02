@@ -3,8 +3,8 @@ section:
         intro: "I badge premiano la tua costanza e i tuoi progressi, dal bronzo al rubino."
         open: "Vedi i miei badge"
         points:
-            families: "4 famiglie: numero di allenamenti, anzianità, regolarità (settimane di allenamento di fila) e tonnellaggio totale. Ognuna ha 6 livelli: bronzo, argento, oro, platino, smeraldo e rubino."
-            legend: "Conquista il rubino in tutte e 4 le famiglie per ottenere il badge supremo: « Leggenda Enurus »."
+            families: "5 famiglie: numero di allenamenti, anzianità, regolarità (settimane di allenamento di fila), tonnellaggio totale e allenamenti in coppia (confermati dal tuo partner). Ognuna ha 6 livelli: bronzo, argento, oro, platino, smeraldo e rubino."
+            legend: "Conquista il rubino in tutte e 5 le famiglie per ottenere il badge supremo: « Leggenda Enurus »."
             where: "Li trovi tutti in « I miei badge », con i tuoi progressi verso il livello successivo. Un nuovo badge ti viene annunciato appena lo ottieni."
         title: "Badge"
     connections:
@@ -17,6 +17,7 @@ section:
             principle: "Una volta connessi, ognuno vede la dashboard dell'altro, in sola lettura."
             request: "Inserisci il codice di un amico in « Aggiungi una connessione »: riceve la tua richiesta (e un'email, disattivabile) e può accettarla o rifiutarla."
             share: "Attiva prima « Condividi il mio profilo »: ottieni un codice da dare ai tuoi amici, nella forma Alias#CODICE."
+            together: "Allenamento con una connessione? Sceglila in «Fatto con» quando registri l'allenamento. Riceve una richiesta (e un'email, disattivabile) in «Le mie connessioni»: collega uno dei suoi allenamenti dello stesso giorno, riprende il tuo o rifiuta. Una volta confermato, «Allenamento fatto con…» compare su entrambi gli allenamenti e conta per i badge «Allenamenti in coppia»; ognuno può rimuovere la menzione."
         title: "Connessioni"
     dashboard:
         intro: "La tua dashboard riassume la tua attività e si arricchisce allenamento dopo allenamento."

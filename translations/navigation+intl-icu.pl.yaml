@@ -23,6 +23,9 @@ badge:
         assiduity:
             description: "Łączna liczba treningów"
             title: "Wytrwałość"
+        duo:
+            description: "Treningi z partnerem, potwierdzone przez niego"
+            title: "Wspólne treningi"
         regularity:
             description: "Kolejne tygodnie z co najmniej jednym treningiem · zaplanowane tygodnie odpoczynku nie przerywają serii"
             title: "Regularność"
@@ -33,7 +36,7 @@ badge:
             description: "Łącznie podniesiony ciężar od początku"
             title: "Łączna objętość"
     legend:
-        description: "Zdobądź rubin we wszystkich 4 kategoriach. Tracisz tę odznakę, jeśli któryś rubin przepadnie – poza rubinem za staż, który zostaje na zawsze."
+        description: "Zdobądź rubin we wszystkich 5 kategoriach. Tracisz tę odznakę, jeśli któryś rubin przepadnie – poza rubinem za staż, który zostaje na zawsze."
         kicker: "Meta-odznaka"
         mystery_label: "Tajemnicza odznaka (zablokowana)"
         rubies_label: "Zdobyte rubiny według kategorii"
@@ -43,6 +46,7 @@ badge:
     max_reached: "Osiągnięto najwyższy poziom"
     name:
         assiduity: "{count, plural, =1 {# trening} few {# treningi} many {# treningów} other {# treningu}}"
+        duo: "{count, plural, =1 {# wspólny trening} few {# wspólne treningi} many {# wspólnych treningów} other {# wspólnego treningu}}"
         legend: "Legenda Enurus"
         regularity: "{count, plural, =1 {# tydzień} few {# tygodnie} many {# tygodni} other {# tygodnia}}"
         seniority_months: "{count, plural, =1 {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}"
@@ -52,7 +56,7 @@ badge:
     popup:
         close: "Dalej"
         legend:
-            text: "Rubin we wszystkich 4 kategoriach: jesteś na szczycie."
+            text: "Rubin we wszystkich 5 kategoriach: jesteś na szczycie."
             title: "Legenda Enurus!"
         retroactive:
             text: "{count, plural, =1 {Dzięki dotychczasowym treningom masz już # odznakę.} few {Dzięki dotychczasowym treningom masz już # odznaki.} many {Dzięki dotychczasowym treningom masz już # odznak.} other {Dzięki dotychczasowym treningom masz już # odznaki.}}"
@@ -63,12 +67,14 @@ badge:
         title: "{count, plural, =1 {Nowa odznaka!} few {# nowe odznaki!} many {# nowych odznak!} other {# nowej odznaki!}}"
     progress:
         assiduity: "{current, number} / {target, number} treningów"
+        duo: "{current, number} / {target, number} wspólnych treningów"
         regularity: "{current, number} / {target, number} tyg."
         seniority: "{current, number} / {target, number} mies."
         tonnage: "{current, number} / {target, number} t"
         tonnage_lbs: "{current, number} / {target, number} lb"
     ribbon:
         assiduity: "{count, number}"
+        duo: "{count, number}"
         legend: "LEGENDA"
         regularity: "{count, number} TYG"
         seniority_months: "{count, number} MIES"

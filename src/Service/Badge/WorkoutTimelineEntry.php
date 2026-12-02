@@ -13,6 +13,7 @@ final readonly class WorkoutTimelineEntry
         public string $workoutId,
         public \DateTimeImmutable $performedAt,
         public float $tonnageKg,
+        public bool $doneTogether = false,
     ) {
     }
 }

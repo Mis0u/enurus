@@ -3,8 +3,8 @@ section:
         intro: "Abzeichen belohnen deine Beständigkeit und deine Fortschritte, von Bronze bis Rubin."
         open: "Meine Abzeichen ansehen"
         points:
-            families: "4 Familien: Anzahl der Trainings, Mitgliedsdauer, Regelmäßigkeit (Trainingswochen am Stück) und Gesamttonnage. Jede hat 6 Stufen: Bronze, Silber, Gold, Platin, Smaragd und Rubin."
-            legend: "Hol dir den Rubin in allen 4 Familien, um das ultimative Abzeichen zu bekommen: „Enurus-Legende“."
+            families: "5 Familien: Anzahl der Trainings, Mitgliedsdauer, Regelmäßigkeit (Trainingswochen am Stück), Gesamttonnage und gemeinsame Trainings (von deinem Trainingspartner bestätigt). Jede hat 6 Stufen: Bronze, Silber, Gold, Platin, Smaragd und Rubin."
+            legend: "Hol dir den Rubin in allen 5 Familien, um das ultimative Abzeichen zu bekommen: „Enurus-Legende“."
             where: "Du findest sie alle unter „Meine Abzeichen“, mit deinem Fortschritt zur nächsten Stufe. Ein neues Abzeichen wird dir angekündigt, sobald du es erhältst."
         title: "Abzeichen"
     connections:
@@ -17,6 +17,7 @@ section:
             principle: "Sobald ihr verbunden seid, seht ihr jeweils das Dashboard des anderen, nur zum Lesen."
             request: "Gib den Code eines Freundes unter „Verbindung hinzufügen“ ein: Er erhält deine Anfrage (und eine E-Mail, die er abschalten kann) und kann sie annehmen oder ablehnen."
             share: "Aktiviere zuerst „Mein Profil teilen“: Du erhältst einen Code für deine Freunde, in der Form Alias#CODE."
+            together: "Mit einer Verbindung trainiert? Wähle sie beim Erfassen deines Trainings unter „Gemacht mit“. Sie erhält eine Anfrage (und eine E-Mail, abschaltbar) unter „Meine Verbindungen“: Sie verknüpft eines ihrer Trainings vom selben Tag, übernimmt deins oder lehnt ab. Nach der Bestätigung erscheint „Training mit…“ bei beiden Trainings und zählt für die Abzeichen „Gemeinsame Trainings“; jeder von euch kann den Hinweis entfernen."
         title: "Verbindungen"
     dashboard:
         intro: "Dein Dashboard fasst deine Aktivität zusammen und wird mit jedem Training reichhaltiger."

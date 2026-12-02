@@ -165,8 +165,8 @@ final class BadgeFlowTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('title', 'Mes badges');
-        // 4 familles × 6 paliers + la Légende.
-        self::assertCount(25, $crawler->filter('main section svg.badge-svg'));
+        // 5 familles × 6 paliers + la Légende.
+        self::assertCount(31, $crawler->filter('main section svg.badge-svg'));
     }
 
     public function testBadgesPageStaysReachableWhenTheWidgetIsHidden(): void

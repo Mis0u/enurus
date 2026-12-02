@@ -3,8 +3,8 @@ section:
         intro: "As insígnias recompensam a tua constância e os teus progressos, do bronze ao rubi."
         open: "Ver as minhas insígnias"
         points:
-            families: "4 famílias: número de treinos, antiguidade, regularidade (semanas de treino seguidas) e tonelagem acumulada. Cada uma tem 6 níveis: bronze, prata, ouro, platina, esmeralda e rubi."
-            legend: "Conquista o rubi nas 4 famílias para obteres a insígnia suprema: « Lenda Enurus »."
+            families: "5 famílias: número de treinos, antiguidade, regularidade (semanas de treino seguidas), tonelagem acumulada e treinos a dois (confirmados pelo teu parceiro). Cada uma tem 6 níveis: bronze, prata, ouro, platina, esmeralda e rubi."
+            legend: "Conquista o rubi nas 5 famílias para obteres a insígnia suprema: « Lenda Enurus »."
             where: "Encontra-as todas em « As minhas insígnias », com o teu progresso até ao próximo nível. Uma nova insígnia é anunciada assim que a obténs."
         title: "Insígnias"
     connections:
@@ -17,6 +17,7 @@ section:
             principle: "Depois de conectados, cada um vê o painel do outro, só em leitura."
             request: "Introduz o código de um amigo em « Adicionar uma conexão »: ele recebe o teu pedido (e um email, que pode desativar) e pode aceitá-lo ou recusá-lo."
             share: "Ativa primeiro « Partilhar o meu perfil »: obténs um código para dares aos teus amigos, no formato Alias#CÓDIGO."
+            together: "Treino com uma conexão? Escolhe-a em «Feito com» ao registar o treino. Recebe um pedido (e um email, que pode desativar) em «As minhas conexões»: liga um dos seus treinos do mesmo dia, retoma o teu ou recusa. Depois de confirmado, «Treino feito com…» aparece nos dois treinos e conta para as insígnias «Treinos a dois»; qualquer um pode retirar a menção."
         title: "Conexões"
     dashboard:
         intro: "O teu painel resume a tua atividade e enriquece-se a cada treino."

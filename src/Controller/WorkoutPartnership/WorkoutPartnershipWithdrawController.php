@@ -10,6 +10,7 @@ use App\Entity\Workout;
 use App\Entity\WorkoutPartnership;
 use App\Exception\WorkoutPartnership\WorkoutPartnershipException;
 use App\Security\Voter\WorkoutPartnershipVoter;
+use App\Service\Badge\BadgeSyncService;
 use App\Service\WorkoutPartnership\WorkoutPartnershipFailureMessageResolver;
 use App\Service\WorkoutPartnership\WorkoutPartnershipResponseService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -44,6 +45,7 @@ final class WorkoutPartnershipWithdrawController extends AbstractController
         private readonly WorkoutPartnershipResponseService $responseService,
         private readonly WorkoutPartnershipFailureMessageResolver $messageResolver,
         private readonly TranslatorInterface $translator,
+        private readonly BadgeSyncService $badgeSyncService,
     ) {
     }
 
@@ -51,10 +53,14 @@ final class WorkoutPartnershipWithdrawController extends AbstractController
     public function __invoke(Request $request, WorkoutPartnership $partnership): Response
     {
         $this->denyUnlessValidFormCsrfToken($request, self::CSRF_TOKEN_PREFIX . $partnership->id);
-        $ownWorkout = $this->ownWorkoutIn($partnership);
+        $user = $this->authenticatedUser();
+        $ownWorkout = $this->ownWorkoutIn($partnership, $user);
 
         try {
             $this->responseService->withdraw($partnership);
+            // Retrait silencieux : un badge Duo redevenu immérité disparaît sans popup. Celui de
+            // l'autre partie suit à son prochain passage sur le tableau de bord.
+            $this->badgeSyncService->sync($user);
             $this->addFlash('success', $this->translator->trans('workout_partnership.flash.withdrawn', [], 'navigation'));
         } catch (WorkoutPartnershipException $exception) {
             $this->addFlash('error', $this->messageResolver->forFailure($exception));
@@ -67,7 +73,12 @@ final class WorkoutPartnershipWithdrawController extends AbstractController
             ]);
     }
 
-    private function ownWorkoutIn(WorkoutPartnership $partnership): ?Workout
+    private function ownWorkoutIn(WorkoutPartnership $partnership, User $user): ?Workout
+    {
+        return $partnership->requester === $user ? $partnership->requesterWorkout : $partnership->partnerWorkout;
+    }
+
+    private function authenticatedUser(): User
     {
         $user = $this->getUser();
 
@@ -75,6 +86,6 @@ final class WorkoutPartnershipWithdrawController extends AbstractController
             throw new \LogicException('User must be authenticated.');
         }
 
-        return $partnership->requester === $user ? $partnership->requesterWorkout : $partnership->partnerWorkout;
+        return $user;
     }
 }

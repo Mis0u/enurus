@@ -3,8 +3,8 @@ section:
         intro: "Badges reward your consistency and progress, from bronze to ruby."
         open: "See my badges"
         points:
-            families: "4 families: number of workouts, seniority, regularity (training weeks in a row) and total tonnage. Each has 6 levels: bronze, silver, gold, platinum, emerald and ruby."
-            legend: "Earn the ruby in all 4 families to get the ultimate badge: “Enurus Legend”."
+            families: "5 families: number of workouts, seniority, regularity (training weeks in a row), total tonnage and workouts together (confirmed by your partner). Each has 6 levels: bronze, silver, gold, platinum, emerald and ruby."
+            legend: "Earn the ruby in all 5 families to get the ultimate badge: “Enurus Legend”."
             where: "Find them all in “My badges”, with your progress towards the next level. A new badge is announced as soon as you earn it."
         title: "Badges"
     connections:
@@ -17,6 +17,7 @@ section:
             principle: "Once connected, you can each see the other's dashboard, read-only."
             request: "Enter a friend's code in “Add a connection”: they receive your request (and an email, which they can turn off) and can accept or decline it."
             share: "First turn on “Share my profile”: you get a code to give to your friends, in the form Alias#CODE."
+            together: "Trained with a connection? Pick them in “Done with” when logging your workout. They get a request (and an email, which can be turned off) in “My connections”: they link one of their workouts of the same day, take yours over or decline. Once confirmed, “Workout done with…” shows on both workouts and counts towards the “Workouts together” badges; either of you can remove the mention."
         title: "Connections"
     dashboard:
         intro: "Your dashboard sums up your activity and grows richer with each workout."

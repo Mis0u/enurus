@@ -30,7 +30,7 @@ readonly class BadgeCrossingResolver
     public function resolve(User $user, array $keys): array
     {
         $timeline = array_map(
-            static fn (array $row): WorkoutTimelineEntry => new WorkoutTimelineEntry($row['id'], $row['performedAt'], $row['tonnage']),
+            static fn (array $row): WorkoutTimelineEntry => new WorkoutTimelineEntry($row['id'], $row['performedAt'], $row['tonnage'], $row['doneTogether']),
             $this->workoutTonnageRepository->findTimelineByUser($user),
         );
         $deloadWeekSet = $this->deloadPeriodSetService->weekKeySet($user);

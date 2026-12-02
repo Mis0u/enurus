@@ -9,6 +9,7 @@ use App\Entity\Workout;
 use App\Entity\WorkoutPartnership;
 use App\Enum\Entity\WorkoutPartnership\WorkoutPartnershipStatusEnum;
 use App\Repository\WorkoutPartnershipRepository;
+use App\Repository\WorkoutTonnageRepository;
 use App\Tests\Functional\Helper\ProfileSharingTestHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -109,6 +110,36 @@ final class WorkoutPartnershipRepositoryTest extends KernelTestCase
         self::assertCount(2, $found);
         self::assertContains($sent, $found);
         self::assertContains($received, $found);
+    }
+
+    public function testCountConfirmedWorkoutsOfCountsBothSidesButNotPendingOrDeletedWorkouts(): void
+    {
+        $confirmedAsRequester = $this->createPartnership('count-requester', WorkoutPartnershipStatusEnum::CONFIRMED);
+        $me = $confirmedAsRequester->requester ?? throw new \LogicException('No requester.');
+        $confirmedAsPartner = $this->persistPartnership($this->createWorkout($this->createUser('count-other')), $me);
+        $confirmedAsPartner->status = WorkoutPartnershipStatusEnum::CONFIRMED;
+        $confirmedAsPartner->partnerWorkout = $this->createWorkout($me);
+        $this->persistPartnership($this->createWorkout($me), $this->createUser('count-pending'));
+        $withMyWorkoutDeleted = $this->persistPartnership($this->createWorkout($me), $this->createUser('count-deleted'));
+        $withMyWorkoutDeleted->status = WorkoutPartnershipStatusEnum::CONFIRMED;
+        $withMyWorkoutDeleted->requesterWorkout = null;
+        $this->entityManager->flush();
+
+        self::assertSame(2, $this->repository->countConfirmedWorkoutsOf($me));
+    }
+
+    public function testTheBadgeTimelineFlagsTheWorkoutsDoneTogether(): void
+    {
+        $partnership = $this->createPartnership('timeline', WorkoutPartnershipStatusEnum::CONFIRMED);
+        $requester = $partnership->requester ?? throw new \LogicException('No requester.');
+        $soloWorkout = $this->createWorkout($requester);
+
+        /** @var WorkoutTonnageRepository $tonnageRepository */
+        $tonnageRepository = static::getContainer()->get(WorkoutTonnageRepository::class);
+        $doneTogetherById = array_column($tonnageRepository->findTimelineByUser($requester), 'doneTogether', 'id');
+
+        self::assertTrue($doneTogetherById[(string) $this->requesterWorkoutOf($partnership)->id]);
+        self::assertFalse($doneTogetherById[(string) $soloWorkout->id]);
     }
 
     private function createPartnership(
