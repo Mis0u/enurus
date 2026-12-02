@@ -592,7 +592,7 @@ profile_connection:
             title: "Invite a friend"
         new_workout: "New workout since your last visit"
         notifications:
-            email_on_request: "Email me when I receive a connection request or an invited friend joins"
+            email_on_request: "Email me when I receive a connection or workout-together request, or an invited friend joins"
             feedback:
                 success: "Preference updated"
             title: "Notifications"
@@ -1209,7 +1209,7 @@ workout:
 workout_partnership:
     email:
         request:
-            body: "{nickname} says you trained together on {date}. Confirm it from your Connections page so the mention shows on both of your workouts."
+            body: "{nickname} says you trained together on {date}. Save it in one click from your Connections page: the mention will show on both of your workouts."
             cta: "View the request"
             subject: "Workout together with {nickname}?"
             title: "Workout together"

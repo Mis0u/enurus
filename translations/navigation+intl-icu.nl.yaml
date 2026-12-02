@@ -592,7 +592,7 @@ profile_connection:
             title: "Een vriend uitnodigen"
         new_workout: "Nieuwe training sinds je laatste bezoek"
         notifications:
-            email_on_request: "Stuur me een e-mail als ik een verbindingsverzoek ontvang of als een uitgenodigde vriend zich aanmeldt"
+            email_on_request: "Stuur me een e-mail als ik een verbindingsverzoek of een verzoek voor een gezamenlijke training ontvang, of als een uitgenodigde vriend zich aanmeldt"
             feedback:
                 success: "Voorkeur bijgewerkt"
             title: "Meldingen"
@@ -1209,7 +1209,7 @@ workout:
 workout_partnership:
     email:
         request:
-            body: "{nickname} geeft aan dat jullie op {date} samen hebben getraind. Bevestig het op je pagina Verbindingen zodat de vermelding bij jullie beide trainingen verschijnt."
+            body: "{nickname} geeft aan dat jullie op {date} samen hebben getraind. Sla het met één klik op via je pagina Verbindingen: de vermelding verschijnt bij jullie beide trainingen."
             cta: "Verzoek bekijken"
             subject: "Samen getraind met {nickname}?"
             title: "Samen trainen"

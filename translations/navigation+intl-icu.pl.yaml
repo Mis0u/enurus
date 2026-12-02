@@ -596,7 +596,7 @@ profile_connection:
             title: "Zaproś znajomego"
         new_workout: "Nowy trening od Twojej ostatniej wizyty"
         notifications:
-            email_on_request: "Wyślij mi e-mail, gdy otrzymam prośbę o połączenie lub gdy dołączy zaproszony znajomy"
+            email_on_request: "Wyślij mi e-mail, gdy otrzymam prośbę o połączenie lub o wspólny trening albo gdy dołączy zaproszony znajomy"
             feedback:
                 success: "Preferencja zaktualizowana"
             title: "Powiadomienia"
@@ -1225,7 +1225,7 @@ workout:
 workout_partnership:
     email:
         request:
-            body: "{nickname} zaznacza, że {date} trenowaliście razem. Potwierdź to na stronie Połączenia, aby wzmianka pojawiła się przy treningach was obojga."
+            body: "{nickname} zaznacza, że {date} trenowaliście razem. Zapisz trening jednym kliknięciem na stronie Połączenia: wzmianka pojawi się przy treningach was obojga."
             cta: "Zobacz prośbę"
             subject: "Wspólny trening z {nickname}?"
             title: "Wspólny trening"

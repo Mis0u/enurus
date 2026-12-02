@@ -592,7 +592,7 @@ profile_connection:
             title: "Invitar a un amigo"
         new_workout: "Nuevo entrenamiento desde tu última visita"
         notifications:
-            email_on_request: "Enviarme un email cuando reciba una solicitud de conexión o cuando se una un amigo invitado"
+            email_on_request: "Enviarme un email cuando reciba una solicitud de conexión o de entrenamiento en pareja, o cuando se una un amigo invitado"
             feedback:
                 success: "Preferencia actualizada"
             title: "Notificaciones"
@@ -1209,7 +1209,7 @@ workout:
 workout_partnership:
     email:
         request:
-            body: "{nickname} indica que hizo contigo su entrenamiento del {date}. Confírmalo desde tu página Conexiones para que la mención aparezca en los entrenamientos de ambos."
+            body: "{nickname} indica que hizo contigo su entrenamiento del {date}. Guárdalo con un clic desde tu página Conexiones: la mención aparecerá en los entrenamientos de ambos."
             cta: "Ver la solicitud"
             subject: "¿Entrenamiento en pareja con {nickname}?"
             title: "Entrenamiento en pareja"

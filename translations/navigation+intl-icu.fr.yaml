@@ -592,7 +592,7 @@ profile_connection:
             title: "Inviter un ami"
         new_workout: "Nouvelle séance depuis ta dernière visite"
         notifications:
-            email_on_request: "M'envoyer un email quand je reçois une demande de connexion ou qu'un ami invité me rejoint"
+            email_on_request: "M'envoyer un email quand je reçois une demande de connexion ou de séance à deux, ou qu'un ami invité me rejoint"
             feedback:
                 success: "Préférence mise à jour"
             title: "Notifications"
@@ -1209,7 +1209,7 @@ workout:
 workout_partnership:
     email:
         request:
-            body: "{nickname} indique avoir fait sa séance du {date} avec toi. Confirme-la depuis ta page Connexions pour que la mention apparaisse sur vos deux séances."
+            body: "{nickname} indique avoir fait sa séance du {date} avec toi. Enregistre-la en un clic depuis ta page Connexions : la mention apparaîtra sur vos deux séances."
             cta: "Voir la demande"
             subject: "Séance à deux avec {nickname} ?"
             title: "Séance à deux"
