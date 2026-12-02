@@ -25,7 +25,7 @@ badge:
             title: "Assiduité"
         duo:
             description: "Séances faites avec un partenaire et confirmées par lui"
-            title: "Séances à deux"
+            title: "Binôme"
         regularity:
             description: "Semaines d'affilée avec au moins une séance · les semaines de repos programmées ne cassent pas la série"
             title: "Régularité"

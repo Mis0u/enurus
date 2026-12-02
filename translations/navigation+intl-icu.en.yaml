@@ -25,7 +25,7 @@ badge:
             title: "Consistency"
         duo:
             description: "Workouts done with a partner who confirmed them"
-            title: "Workouts together"
+            title: "Workout buddies"
         regularity:
             description: "Consecutive weeks with at least one workout · scheduled rest weeks don't break the streak"
             title: "Regularity"

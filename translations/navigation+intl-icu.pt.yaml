@@ -25,7 +25,7 @@ badge:
             title: "Constância"
         duo:
             description: "Treinos feitos com um parceiro que os confirmou"
-            title: "Treinos a dois"
+            title: "Dupla"
         regularity:
             description: "Semanas seguidas com pelo menos um treino · as semanas de descanso programadas não quebram a sequência"
             title: "Regularidade"

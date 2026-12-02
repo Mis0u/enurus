@@ -25,7 +25,7 @@ badge:
             title: "Beständigkeit"
         duo:
             description: "Trainings mit einem Trainingspartner, von ihm bestätigt"
-            title: "Gemeinsame Trainings"
+            title: "Trainingspartner"
         regularity:
             description: "Aufeinanderfolgende Wochen mit mindestens einem Training · geplante Erholungswochen unterbrechen die Serie nicht"
             title: "Regelmäßigkeit"

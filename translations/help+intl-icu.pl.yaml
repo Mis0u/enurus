@@ -3,7 +3,7 @@ section:
         intro: "Odznaki nagradzają Twoją systematyczność i postępy, od brązu po rubin."
         open: "Zobacz moje odznaki"
         points:
-            families: "5 rodzin: liczba treningów, staż, regularność (tygodnie treningowe z rzędu), łączny tonaż i wspólne treningi (potwierdzone przez partnera). Każda ma 6 poziomów: brąz, srebro, złoto, platyna, szmaragd i rubin."
+            families: "5 rodzin: liczba treningów, staż, regularność (tygodnie treningowe z rzędu), łączny tonaż i para treningowa (wspólne treningi, potwierdzone przez partnera). Każda ma 6 poziomów: brąz, srebro, złoto, platyna, szmaragd i rubin."
             legend: "Zdobądź rubin we wszystkich 5 rodzinach, aby otrzymać najwyższą odznakę: „Legenda Enurus”."
             where: "Znajdziesz je wszystkie w „Moje odznaki”, razem z postępem do następnego poziomu. Nowa odznaka jest ogłaszana, gdy tylko ją zdobędziesz."
         title: "Odznaki"
@@ -17,7 +17,7 @@ section:
             principle: "Po połączeniu każde z was widzi panel drugiej osoby, tylko do odczytu."
             request: "Wpisz kod znajomego w „Dodaj połączenie”: otrzyma Twoją prośbę (i e-mail, który może wyłączyć) i może ją zaakceptować lub odrzucić."
             share: "Najpierw włącz „Udostępnij mój profil”: otrzymasz kod do przekazania znajomym, w formacie Alias#KOD."
-            together: "Trening z kimś z połączeń? Wybierz tę osobę w polu „Z kim” przy zapisywaniu treningu. Dostanie prośbę (i e-mail, który można wyłączyć) w „Moje połączenia”: „Zapisz trening” kopiuje u niej Twój trening z tą samą datą i otwiera okno końcowe (zamknij je, aby przed zapisaniem dostosować serie). Może też odrzucić. Po zapisaniu przy obu treningach pojawi się „Trening z…”, który liczy się do odznak „Wspólne treningi”; każde z was może usunąć wzmiankę."
+            together: "Trening z kimś z połączeń? Wybierz tę osobę w polu „Z kim” przy zapisywaniu treningu. Dostanie prośbę (i e-mail, który można wyłączyć) w „Moje połączenia”: „Zapisz trening” kopiuje u niej Twój trening z tą samą datą i otwiera okno końcowe (zamknij je, aby przed zapisaniem dostosować serie). Może też odrzucić. Po zapisaniu przy obu treningach pojawi się „Trening z…”, który liczy się do odznak „Para treningowa”; każde z was może usunąć wzmiankę."
         title: "Połączenia"
     dashboard:
         intro: "Twój panel podsumowuje Twoją aktywność i wzbogaca się z każdym treningiem."
