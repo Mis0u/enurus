@@ -11,6 +11,7 @@ export function readDraftFromForm(root) {
         duration: root.querySelector('#workout_duration')?.value ?? '',
         routineId: readRoutineId(root),
         partnerId: root.querySelector('#workout_partner')?.value ?? '',
+        partnershipId: root.querySelector('#workout_partnership')?.value ?? '',
         exercises: [...root.querySelectorAll('#exercises-list > [data-exercise-index]')].map(readExercise),
     };
 }
@@ -20,6 +21,7 @@ export function restoreDraftFields(root, draft) {
     restoreValue(root.querySelector('#workout_duration'), draft.duration);
     restoreRoutine(root, draft.routineId);
     restorePartner(root.querySelector('#workout_partner'), draft.partnerId);
+    restoreValue(root.querySelector('#workout_partnership'), draft.partnershipId);
 }
 
 function readRoutineId(root) {

@@ -16,6 +16,8 @@
       - emailOnConnectionRequest : bool (email reçu à chaque demande de connexion)
       - canInvite      : bool (partage de profil actif et code de partage existant)
       - invitationUrlTemplate / invitationCodePlaceholder : string (lien d'invitation, cf. _invitation_card)
+      - partnershipRequests : list<WorkoutPartnershipInboxEntry> (séances à deux à confirmer)
+      - partnershipUnavailable : bool (la demande visée par le lien de l'email n'attend plus de réponse)
 #}
 {% extends 'dashboard/_dashboard_template/_base_dashboard.html.twig' %}
 
@@ -35,6 +37,11 @@
             <p class="text-[13px] text-[#8b9bb4]">
                 {{ 'profile_connection.list.intro'|trans({}, 'navigation') }}
             </p>
+
+            {% include 'profile_connection/list/_partnership_requests.html.twig' with {
+                partnershipRequests: partnershipRequests,
+                partnershipUnavailable: partnershipUnavailable,
+            } only %}
 
             {% include 'profile_connection/list/_sharing_card.html.twig' with {
                 isDiscoverable: isDiscoverable,

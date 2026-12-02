@@ -24,6 +24,7 @@ function buildForm({ cards = '', routineVisible = false } = {}) {
         <div id="root">
             <input id="workout_performedAt" value="2026-09-26">
             <input id="workout_duration" value="75">
+            <input type="hidden" id="workout_partnership" value="">
             <select id="workout_partner">
                 <option value=""></option>
                 <option value="partner-1" selected>Lina</option>
@@ -150,5 +151,13 @@ describe('workout draft form', () => {
         root.querySelector('#workout_partner').remove();
 
         expect(readDraftFromForm(root).partnerId).toBe('');
+    });
+
+    it('keeps the workout together being taken over', () => {
+        const root = buildForm();
+
+        restoreDraftFields(root, { date: '', duration: '', routineId: '', partnershipId: 'partnership-1' });
+
+        expect(readDraftFromForm(root).partnershipId).toBe('partnership-1');
     });
 });

@@ -116,8 +116,10 @@ class WorkoutEditController extends AbstractController
             $bodyweightSnapshotService->apply($workout, $user);
             $em->flush();
 
-            if (! $partnerSubmissionHandler->apply($form, $workout)) {
-                $this->addFlash('error', $translator->trans('workout.partner.flash.request_failed', [], 'navigation'));
+            $partnerWarningKey = $partnerSubmissionHandler->apply($form, $workout);
+
+            if (null !== $partnerWarningKey) {
+                $this->addFlash('error', $translator->trans($partnerWarningKey, [], 'navigation'));
             }
 
             $this->notifyGoalAchievements($user, $workout, $goalAchievementDetector, $goalCardFormatter);

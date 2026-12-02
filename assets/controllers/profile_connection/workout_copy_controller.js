@@ -1,5 +1,6 @@
 /* stimulusFetch: 'lazy' */
-// Bouton « Copier cette séance » sur le détail d'une séance d'une connexion. Le contenu des
+// Bouton « Copier cette séance » sur le détail d'une séance d'une connexion, et « Reprendre sa
+// séance » d'une séance à deux reçue (le brouillon porte alors sa date et la demande à relier). Le contenu des
 // fenêtres est préparé côté serveur dans des <template> : poids de corps manquant (copie bloquée),
 // sinon récapitulatif des exercices ajoutés à la bibliothèque. Sans <template>, la copie part
 // directement. Le brouillon renvoyé remplace toute saisie en cours, puis la page d'enregistrement
@@ -76,7 +77,8 @@ export default class extends Controller {
             return;
         }
 
-        saveDraft(this.userIdValue, { exercises: result.data.draft, notice: result.data.notice });
+        const { draft, notice, date, partnershipId } = result.data;
+        saveDraft(this.userIdValue, { exercises: draft, notice, date, partnershipId });
         window.location.assign(result.data.redirectUrl);
     }
 }

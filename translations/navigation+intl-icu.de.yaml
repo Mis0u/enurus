@@ -1105,6 +1105,7 @@ workout:
         date_locked: "Datum durch das gemeinsame Training gesperrt: Entferne den Hinweis, um es zu ändern."
         flash:
             request_failed: "Dein Training ist gespeichert, aber die Anfrage an deinen Trainingspartner konnte nicht gesendet werden."
+            take_over_unavailable: "Dein Training ist gespeichert, aber die Anfrage war nicht mehr verfügbar: Es ist nicht als gemeinsames Training markiert."
         label: "Gemacht mit (optional)"
         label_readonly: "Gemacht mit"
         none: "Niemand"
@@ -1207,6 +1208,33 @@ workout_partnership:
             subject: "Gemeinsames Training mit {nickname}?"
             title: "Gemeinsames Training"
             why: "Du erhältst diese E-Mail, weil eine deiner Verbindungen angegeben hat, mit dir trainiert zu haben."
+    error:
+        different_day: "Beide Trainings müssen am selben Tag stattfinden."
+        invalid_transition: "Diese Anfrage ist nicht mehr verfügbar."
+        not_connected: "Diese Person gehört nicht zu deinen Verbindungen."
+        not_partner_workout: "Dieses Training gehört nicht dir."
+        partnership_locked: "Diese Anfrage wurde bereits beantwortet: Entferne den Hinweis, um den Trainingspartner zu ändern."
+        self_request: "Du kannst dich nicht selbst als Trainingspartner wählen."
+        workout_already_linked: "Dieses Training ist bereits mit einem gemeinsamen Training verknüpft."
+    flash:
+        declined: "Anfrage von {nickname} abgelehnt."
+        linked: "Notiert: Training mit {nickname} absolviert."
+    inbox:
+        claim: "{nickname} gibt an, das Training „{workout}“ vom {date} mit dir gemacht zu haben."
+        decline:
+            button: "Ablehnen"
+            confirm_text: "{nickname} kann dir dieses Training nicht erneut vorschlagen."
+            confirm_title: "Dieses gemeinsame Training ablehnen?"
+        link:
+            label: "Mit meinem Training vom selben Tag verknüpfen"
+            none: "An diesem Tag ist kein Training erfasst: Du kannst das andere übernehmen."
+            submit: "Verknüpfen"
+        summary: "{exercises, plural, =1 {1 Übung} other {# Übungen}} · {sets, plural, =1 {1 Satz} other {# Sätze}}"
+        take_over: "Training übernehmen"
+        title: "Zu bestätigende Trainings"
+        unavailable: "Diese Anfrage ist nicht mehr verfügbar: Sie wurde zurückgezogen oder du hast bereits geantwortet."
+    take_over:
+        notice: "Training von {nickname} übernommen: Das Datum ist das des Originaltrainings."
 year_in_review:
     banner:
         cta: "Entdecken"

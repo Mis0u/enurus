@@ -33,6 +33,7 @@ final class WorkoutPartnershipRequestNotifierTest extends TestCase
                 [
                     'requesterNickname' => 'Max',
                     'performedAt' => $this->requesterWorkoutOf($partnership)->performedAt,
+                    'partnershipId' => '',
                     'locale' => 'de',
                 ],
                 self::TEMPLATE,

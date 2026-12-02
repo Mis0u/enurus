@@ -72,4 +72,74 @@ class WorkoutPartnershipRepository extends ServiceEntityRepository
 
         return $partnerships;
     }
+
+    /**
+     * Demandes en attente reçues, avec de quoi décrire la séance du demandeur sans requête de
+     * plus (exercices et séries pour les compteurs).
+     *
+     * @return list<WorkoutPartnership>
+     */
+    public function findPendingForPartner(User $partner): array
+    {
+        /** @var list<WorkoutPartnership> $partnerships */
+        $partnerships = $this->createQueryBuilder('p')
+            ->addSelect('requester', 'workout', 'routine', 'workoutExercise', 'exerciseSet')
+            ->join('p.requester', 'requester')
+            ->join('p.requesterWorkout', 'workout')
+            ->leftJoin('workout.routine', 'routine')
+            ->leftJoin('workout.workoutExercises', 'workoutExercise')
+            ->leftJoin('workoutExercise.exerciseSets', 'exerciseSet')
+            ->where('p.partner = :partner')
+            ->andWhere('p.status = :pending')
+            ->setParameter('partner', $partner)
+            ->setParameter('pending', WorkoutPartnershipStatusEnum::PENDING)
+            ->orderBy('p.requestedAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+
+        return $partnerships;
+    }
+
+    public function countPendingForPartner(User $partner): int
+    {
+        return (int) $this->createQueryBuilder('p')
+            ->select('COUNT(p.id)')
+            ->where('p.partner = :partner')
+            ->andWhere('p.status = :pending')
+            ->setParameter('partner', $partner)
+            ->setParameter('pending', WorkoutPartnershipStatusEnum::PENDING)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
+     * Séances de l'utilisateur ce jour-là (date murale, sans fuseau) qui ne figurent dans aucune
+     * séance à deux : celles qu'il peut relier à une demande.
+     *
+     * @return list<Workout>
+     */
+    public function findUnlinkedWorkoutsOfDay(User $owner, \DateTimeImmutable $day): array
+    {
+        $start = $day->setTime(0, 0);
+
+        /** @var list<Workout> $workouts */
+        $workouts = $this->getEntityManager()->createQueryBuilder()
+            ->select('w', 'routine')
+            ->from(Workout::class, 'w')
+            ->leftJoin('w.routine', 'routine')
+            ->where('w.owner = :owner')
+            ->andWhere('w.performedAt >= :start AND w.performedAt < :end')
+            ->andWhere(\sprintf(
+                'NOT EXISTS (SELECT p.id FROM %s p WHERE p.requesterWorkout = w OR p.partnerWorkout = w)',
+                WorkoutPartnership::class,
+            ))
+            ->setParameter('owner', $owner)
+            ->setParameter('start', $start)
+            ->setParameter('end', $start->modify('+1 day'))
+            ->orderBy('w.performedAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+
+        return $workouts;
+    }
 }

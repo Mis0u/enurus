@@ -85,6 +85,30 @@ describe('profile-connection--workout-copy controller', () => {
         expect(assign).toHaveBeenCalledWith('/fr/enregistre-seance');
     });
 
+    it('keeps the date and the request of a workout together taken over', async () => {
+        sendActionRequest.mockResolvedValue({
+            ok: true,
+            data: {
+                draft: DRAFT,
+                notice: 'Séance reprise de Max',
+                date: '2026-12-02',
+                partnershipId: 'partnership-1',
+                redirectUrl: '/fr/enregistre-seance',
+            },
+        });
+        render();
+        await start();
+
+        await clickCopy();
+
+        expect(saveDraft).toHaveBeenCalledWith('user-42', {
+            exercises: DRAFT,
+            notice: 'Séance reprise de Max',
+            date: '2026-12-02',
+            partnershipId: 'partnership-1',
+        });
+    });
+
     it('shows the summary first and copies once accepted', async () => {
         render('<template data-profile-connection--workout-copy-target="summary"><p>Hip thrust</p></template>');
         await start();

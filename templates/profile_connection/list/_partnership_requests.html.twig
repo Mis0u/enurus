@@ -1,0 +1,27 @@
+{#
+    « Séances à confirmer » : les séances à deux en attente de la réponse de l'utilisateur, en tête
+    de la page Connexions. Ancre `seances-a-confirmer` visée par le lien de l'email.
+    Variables attendues (toutes via `only`) :
+    - partnershipRequests    : list<WorkoutPartnershipInboxEntry>
+    - partnershipUnavailable : bool — la demande visée par le lien de l'email n'attend plus de réponse
+#}
+{% if partnershipUnavailable %}
+    <p role="status" class="rounded-2xl border border-white/[0.07] bg-bg-card p-4 text-[13px] text-[#cbd5e1]" data-test="partnership-unavailable">
+        {{ 'workout_partnership.inbox.unavailable'|trans({}, 'navigation') }}
+    </p>
+{% endif %}
+
+{% if partnershipRequests is not empty %}
+    <section id="seances-a-confirmer" class="flex flex-col gap-3 scroll-mt-4" aria-labelledby="workout-partnership-inbox-title">
+        <h2 id="workout-partnership-inbox-title" class="font-rajdhani text-[15px] font-semibold tracking-[0.5px] uppercase text-[#8b9bb4]">
+            {{ 'workout_partnership.inbox.title'|trans({}, 'navigation') }}
+        </h2>
+        <ul class="flex flex-col gap-3">
+            {% for entry in partnershipRequests %}
+                <li>
+                    {% include 'profile_connection/list/_partnership_request.html.twig' with {entry: entry} only %}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}

@@ -73,6 +73,11 @@ final class WorkoutType extends AbstractType
         // comme soumis vide par Symfony et écraserait silencieusement Workout::$routine à null.
         if (! $isEdit) {
             $builder->add('routine', EntityType::class, $this->routineOptions());
+            // Identifiant de la demande dont la séance est la reprise, posé par le brouillon.
+            $builder->add(WorkoutPartnerSubmissionHandler::TAKE_OVER_FIELD, HiddenType::class, [
+                'mapped' => false,
+                'required' => false,
+            ]);
         }
 
         $builder
@@ -113,7 +118,7 @@ final class WorkoutType extends AbstractType
             return;
         }
 
-        $builder->add(WorkoutPartnerSubmissionHandler::FIELD, EntityType::class, [
+        $builder->add(WorkoutPartnerSubmissionHandler::PARTNER_FIELD, EntityType::class, [
             'class' => User::class,
             'mapped' => false,
             'required' => false,

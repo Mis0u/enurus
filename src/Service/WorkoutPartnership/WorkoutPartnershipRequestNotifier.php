@@ -59,6 +59,7 @@ readonly class WorkoutPartnershipRequestNotifier
             [
                 'requesterNickname' => $partnership->requesterAlias,
                 'performedAt' => $requesterWorkout->performedAt,
+                'partnershipId' => (string) $partnership->id,
                 'locale' => $partner->locale,
             ],
             self::TEMPLATE,

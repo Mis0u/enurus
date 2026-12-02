@@ -1105,6 +1105,7 @@ workout:
         date_locked: "Data bloqueada pelo treino a dois: retira a menção para a alterar."
         flash:
             request_failed: "O teu treino foi guardado, mas não foi possível enviar o pedido ao teu parceiro."
+            take_over_unavailable: "O teu treino foi guardado, mas o pedido já não estava disponível: não fica marcado como feito a dois."
         label: "Feito com (opcional)"
         label_readonly: "Feito com"
         none: "Ninguém"
@@ -1207,6 +1208,33 @@ workout_partnership:
             subject: "Treino a dois com {nickname}?"
             title: "Treino a dois"
             why: "Recebes este email porque uma das tuas conexões indicou que treinou contigo."
+    error:
+        different_day: "Os dois treinos têm de ser do mesmo dia."
+        invalid_transition: "Este pedido já não está disponível."
+        not_connected: "Esta pessoa não faz parte das tuas conexões."
+        not_partner_workout: "Este treino não é teu."
+        partnership_locked: "Este pedido já teve resposta: retira a menção para mudar de parceiro."
+        self_request: "Não te podes escolher como parceiro."
+        workout_already_linked: "Este treino já está ligado a um treino a dois."
+    flash:
+        declined: "Pedido de {nickname} recusado."
+        linked: "Registado: treino feito com {nickname}."
+    inbox:
+        claim: "{nickname} indica que fez contigo o treino «{workout}» de {date}."
+        decline:
+            button: "Recusar"
+            confirm_text: "{nickname} deixará de poder propor-te este treino."
+            confirm_title: "Recusar este treino a dois?"
+        link:
+            label: "Ligar ao meu treino do mesmo dia"
+            none: "Nenhum treino registado nesse dia: podes retomar o dele."
+            submit: "Ligar"
+        summary: "{exercises, plural, =1 {1 exercício} other {# exercícios}} · {sets, plural, =1 {1 série} other {# séries}}"
+        take_over: "Retomar o treino"
+        title: "Treinos por confirmar"
+        unavailable: "Este pedido já não está disponível: foi cancelado ou já respondeste."
+    take_over:
+        notice: "Treino retomado de {nickname}: a data é a do treino original."
 year_in_review:
     banner:
         cta: "Descobrir"
