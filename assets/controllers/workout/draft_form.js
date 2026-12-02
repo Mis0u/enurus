@@ -10,6 +10,7 @@ export function readDraftFromForm(root) {
         date: root.querySelector('#workout_performedAt')?.value ?? '',
         duration: root.querySelector('#workout_duration')?.value ?? '',
         routineId: readRoutineId(root),
+        partnerId: root.querySelector('#workout_partner')?.value ?? '',
         exercises: [...root.querySelectorAll('#exercises-list > [data-exercise-index]')].map(readExercise),
     };
 }
@@ -18,6 +19,7 @@ export function restoreDraftFields(root, draft) {
     restoreDate(root.querySelector('#workout_performedAt'), draft.date);
     restoreValue(root.querySelector('#workout_duration'), draft.duration);
     restoreRoutine(root, draft.routineId);
+    restorePartner(root.querySelector('#workout_partner'), draft.partnerId);
 }
 
 function readRoutineId(root) {
@@ -82,4 +84,13 @@ function restoreRoutine(root, routineId) {
 
     root.querySelector('[data-session-type-target="routine"]')?.click();
     select.value = routineId;
+}
+
+// Champ absent sans connexion ; un partenaire qui n'est plus une connexion n'a plus d'option.
+function restorePartner(select, partnerId) {
+    const partnerExists = select && [...select.options].some((option) => option.value === partnerId);
+
+    if (partnerId && partnerExists) {
+        select.value = partnerId;
+    }
 }

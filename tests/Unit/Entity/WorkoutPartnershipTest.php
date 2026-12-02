@@ -50,6 +50,26 @@ final class WorkoutPartnershipTest extends TestCase
         self::assertSame($partnership->requester, $partnership->counterpartOf($partnerWorkout));
     }
 
+    public function testTheCounterpartAliasFollowsTheCurrentNickname(): void
+    {
+        $partnership = $this->createPartnership();
+        $partnerWorkout = $this->createWorkout($this->partnerOf($partnership));
+        $partnership->partnerWorkout = $partnerWorkout;
+        $this->partnerOf($partnership)->nickname = 'LinaFit';
+
+        self::assertSame('LinaFit', $partnership->counterpartAliasOf($this->requesterWorkoutOf($partnership)));
+        self::assertSame('Max', $partnership->counterpartAliasOf($partnerWorkout));
+    }
+
+    public function testTheCounterpartAliasFallsBackToTheLastKnownOneOnceTheAccountIsGone(): void
+    {
+        $partnership = $this->createPartnership(WorkoutPartnershipStatusEnum::CONFIRMED);
+        $workout = $this->requesterWorkoutOf($partnership);
+        $partnership->detachUser($this->partnerOf($partnership));
+
+        self::assertSame('Lina', $partnership->counterpartAliasOf($workout));
+    }
+
     public function testRefreshingAliasesFollowsTheCurrentNicknames(): void
     {
         $partnership = $this->createPartnership();

@@ -1101,6 +1101,18 @@ workout:
         submit: Conferma
         subtitle: Añade tus sensaciones, observaciones o cualquier cosa que te haya llamado la atención durante este entrenamiento. Esta nota es opcional.
         title: ¿Cómo fue tu entrenamiento?
+    partner:
+        date_locked: "Fecha bloqueada por el entrenamiento en pareja: quita la mención para cambiarla."
+        flash:
+            request_failed: "Tu entrenamiento está guardado, pero no se pudo enviar la solicitud a tu compañero."
+        label: "Hecho con (opcional)"
+        label_readonly: "Hecho con"
+        none: "Nadie"
+        status:
+            confirmed: "Confirmado"
+            declined: "Rechazado"
+            pending: "Esperando respuesta"
+            withdrawn: "Mención retirada"
     photo:
         alt: Foto del entrenamiento
         click_to_preview: Haz clic para ampliar

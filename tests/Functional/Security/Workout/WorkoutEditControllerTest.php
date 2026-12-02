@@ -203,7 +203,7 @@ class WorkoutEditControllerTest extends WebTestCase
         $csrfToken = $crawler->filter('input[name="workout[_token]"]')->attr('value');
         $this->assertNotNull($csrfToken);
 
-        $payload = $this->buildValidPayload($workout, $csrfToken);
+        $payload = WorkoutTestHelper::buildEditPayload($workout, $csrfToken);
         $payload['workout']['duration'] = 99;
 
         $client->request(Request::METHOD_POST, $url, $payload);
@@ -619,7 +619,7 @@ class WorkoutEditControllerTest extends WebTestCase
 
     /**
      * Prépare un client logué, le workout, l'URL et le payload valide en une seule étape.
-     * Evite la répétition login → getFirstWorkout → getEditUrl → GET → csrfToken → buildValidPayload.
+     * Evite la répétition login → getFirstWorkout → getEditUrl → GET → csrfToken → buildEditPayload.
      *
      * @return array{0: KernelBrowser, 1: Workout, 2: string, 3: array{workout: array{_token: string, performedAt: non-empty-string, duration: int|null, workoutExercises: array<int, array{exercise: string, position: int, exerciseSets: array<int, array{weight: float, reps: int, position: int}>}>}}}
      */
@@ -633,7 +633,7 @@ class WorkoutEditControllerTest extends WebTestCase
         $csrfToken = $crawler->filter('input[name="workout[_token]"]')->attr('value');
         $this->assertNotNull($csrfToken);
 
-        return [$client, $workout, $url, $this->buildValidPayload($workout, $csrfToken)];
+        return [$client, $workout, $url, WorkoutTestHelper::buildEditPayload($workout, $csrfToken)];
     }
 
     private function attachRoutineToWorkout(EntityManagerInterface $em, Workout $workout): Routine
@@ -856,38 +856,5 @@ class WorkoutEditControllerTest extends WebTestCase
         $firstExercise = $workout->workoutExercises->first();
 
         return $firstExercise;
-    }
-
-    /**
-     * @return array{workout: array{_token: string, performedAt: non-empty-string, duration: int|null, workoutExercises: array<int, array{exercise: string, position: int, exerciseSets: array<int, array{weight: float, reps: int, position: int}>}>}}
-     */
-    private function buildValidPayload(Workout $workout, string $csrfToken): array
-    {
-        $workoutExercises = [];
-
-        foreach ($workout->workoutExercises->toArray() as $index => $workoutExercise) {
-            $sets = [];
-            foreach ($workoutExercise->exerciseSets->toArray() as $setIndex => $set) {
-                $sets[$setIndex] = [
-                    'weight' => $set->weight,
-                    'reps' => $set->reps,
-                    'position' => $setIndex,
-                ];
-            }
-            $workoutExercises[$index] = [
-                'exercise' => (string) $workoutExercise->exercise->id,
-                'position' => $index,
-                'exerciseSets' => $sets,
-            ];
-        }
-
-        return [
-            'workout' => [
-                '_token' => $csrfToken,
-                'performedAt' => $workout->performedAt->format('Y-m-d\TH:i'),
-                'duration' => $workout->duration,
-                'workoutExercises' => $workoutExercises,
-            ],
-        ];
     }
 }

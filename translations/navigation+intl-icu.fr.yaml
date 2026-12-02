@@ -1101,6 +1101,18 @@ workout:
         submit: Valider
         subtitle: Ajoute un ressenti, des observations ou tout ce qui t'a marqué pendant cette séance. Cette note est facultative.
         title: Comment s'est déroulé ta séance ?
+    partner:
+        date_locked: "Date verrouillée par la séance à deux : retire la mention pour la modifier."
+        flash:
+            request_failed: "Ta séance est enregistrée, mais la demande à ton partenaire n'a pas pu être envoyée."
+        label: "Faite avec (facultatif)"
+        label_readonly: "Faite avec"
+        none: "Personne"
+        status:
+            confirmed: "Confirmée"
+            declined: "Refusée"
+            pending: "En attente de réponse"
+            withdrawn: "Mention retirée"
     photo:
         alt: Photo de la séance
         click_to_preview: Cliquer pour agrandir

@@ -152,6 +152,17 @@ class WorkoutPartnership
         };
     }
 
+    /**
+     * Alias de l'autre partie, vu depuis cette séance : l'alias actuel tant que son compte existe,
+     * le dernier connu ensuite.
+     */
+    public function counterpartAliasOf(Workout $workout): string
+    {
+        return $this->requesterWorkout === $workout
+            ? $this->partner->nickname ?? $this->partnerAlias
+            : $this->requester->nickname ?? $this->requesterAlias;
+    }
+
     public function refreshAliases(): void
     {
         $this->requesterAlias = $this->requester->nickname ?? $this->requesterAlias;

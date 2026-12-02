@@ -1101,6 +1101,18 @@ workout:
         submit: Validar
         subtitle: Adiciona as tuas sensações, observações ou qualquer coisa que te tenha marcado durante este treino. Esta nota é facultativa.
         title: Como correu o teu treino?
+    partner:
+        date_locked: "Data bloqueada pelo treino a dois: retira a menção para a alterar."
+        flash:
+            request_failed: "O teu treino foi guardado, mas não foi possível enviar o pedido ao teu parceiro."
+        label: "Feito com (opcional)"
+        label_readonly: "Feito com"
+        none: "Ninguém"
+        status:
+            confirmed: "Confirmado"
+            declined: "Recusado"
+            pending: "A aguardar resposta"
+            withdrawn: "Menção retirada"
     photo:
         alt: Foto do treino
         click_to_preview: Clica para ampliar

@@ -20,8 +20,10 @@ use App\Service\Goal\GoalCardFormatter;
 use App\Service\RegularityGoal\RegularityGoalAchievementDetector;
 use App\Service\Utils\WeightConverterService;
 use App\Service\Workout\BodyweightSnapshotService;
+use App\Service\WorkoutPartnership\WorkoutPartnerSubmissionHandler;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -47,6 +49,7 @@ final class WorkoutController extends AbstractController
         private readonly EntityManagerInterface $em,
         private readonly FeatureSettingRepository $featureSettingRepository,
         private readonly TranslatorInterface $translator,
+        private readonly WorkoutPartnerSubmissionHandler $partnerSubmissionHandler,
     ) {
     }
 
@@ -77,7 +80,7 @@ final class WorkoutController extends AbstractController
                 return $this->handleInvalidForm($request, 'workout.search_exercise.bodyweight_required');
             }
 
-            return $this->handleValidForm($workout, $user, $request);
+            return $this->handleValidForm($form, $user, $request);
         }
 
         if ($form->isSubmitted() && ! $form->isValid()) {
@@ -94,11 +97,16 @@ final class WorkoutController extends AbstractController
         ]);
     }
 
+    /**
+     * @param FormInterface<Workout|null> $form
+     */
     private function handleValidForm(
-        Workout $workout,
+        FormInterface $form,
         User $user,
         Request $request,
     ): Response {
+        /** @var Workout $workout */
+        $workout = $form->getData();
         $workout->owner = $user;
         $workout->performedAt = $this->stampCurrentTime($workout->performedAt);
         $this->weightConverterService->convertWorkoutSetsToKg($workout, $user->unitOfMeasure);
@@ -108,6 +116,7 @@ final class WorkoutController extends AbstractController
         $this->em->flush();
 
         $this->addFlash('success', $this->translator->trans('workout.flash.created', [], 'navigation'));
+        $this->savePartner($form, $workout);
         $this->notifyGoalAchievements($user, $workout, $this->goalAchievementDetector, $this->goalCardFormatter);
         $this->notifyRegularityGoalAchievements($user, $this->regularityGoalAchievementDetector);
         $this->notifyBadgeUnlocks($this->badgeSyncService->sync($user, $workout), $user, $this->badgeLabelFormatter);
@@ -117,6 +126,16 @@ final class WorkoutController extends AbstractController
         }
 
         return $this->redirectToRoute('app_dashboard');
+    }
+
+    /**
+     * @param FormInterface<Workout|null> $form
+     */
+    private function savePartner(FormInterface $form, Workout $workout): void
+    {
+        if (! $this->partnerSubmissionHandler->apply($form, $workout)) {
+            $this->addFlash('error', $this->translator->trans('workout.partner.flash.request_failed', [], 'navigation'));
+        }
     }
 
     /**

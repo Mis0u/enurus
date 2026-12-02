@@ -1,0 +1,19 @@
+{#
+    Partenaire de la séance : choix encore possible (demande sans réponse, ou aucune demande),
+    sinon rappel en lecture seule de l'autre partie et du statut. Rien sans connexion ni demande.
+    Variables : form (FormView), partnershipState (WorkoutPartnershipEditState).
+#}
+{% if form.partner is defined %}
+    {{ form_row(form.partner) }}
+{% elseif partnershipState.status is not null %}
+    <div class="flex flex-col" data-test="partner-summary">
+        <span class="block text-xs font-semibold text-slate-500 mb-2">
+            {{ 'workout.partner.label_readonly'|trans({}, 'navigation') }}
+        </span>
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-3 bg-white/[0.04] border border-white/[0.07] rounded-xl text-[13px] font-medium text-slate-300 w-fit max-w-full">
+            <span class="font-semibold text-[#67e8f9] truncate">{{ partnershipState.counterpartAlias }}</span>
+            <span class="text-slate-500" aria-hidden="true">·</span>
+            <span>{{ ('workout.partner.status.' ~ partnershipState.status.value)|trans({}, 'navigation') }}</span>
+        </div>
+    </div>
+{% endif %}

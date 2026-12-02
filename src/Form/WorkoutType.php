@@ -9,7 +9,10 @@ use App\Entity\User;
 use App\Entity\Workout;
 use App\Enum\Entity\Workout\WorkoutMoodEnum;
 use App\EventListener\Form\WorkoutFormListener;
+use App\Repository\ProfileConnectionRepository;
 use App\Repository\RoutineRepository;
+use App\Repository\UserRepository;
+use App\Service\WorkoutPartnership\WorkoutPartnerSubmissionHandler;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -36,7 +39,7 @@ final class WorkoutType extends AbstractType
 
     private const int STEP_DURATION = 1;
 
-    private const string FIELD_CLASS = 'w-full bg-white/[0.04] border border-white/[0.07] rounded-xl px-3.5 py-3 text-[#f0f4ff] font-dm-sans text-sm outline-none focus:border-[#f43f5e] focus:bg-white/[0.06] transition-all';
+    private const string FIELD_CLASS = 'w-full bg-white/[0.04] border border-white/[0.07] rounded-xl px-3.5 py-3 text-[#f0f4ff] font-dm-sans text-sm outline-none focus:border-[#f43f5e] focus:bg-white/[0.06] transition-all disabled:opacity-60 disabled:cursor-not-allowed';
 
     private const string LABEL_CLASS = 'block text-xs font-semibold text-slate-500 mb-2';
 
@@ -47,6 +50,7 @@ final class WorkoutType extends AbstractType
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly Security $security,
         private readonly RequestStack $requestStack,
+        private readonly ProfileConnectionRepository $connectionRepository,
     ) {
     }
 
@@ -56,8 +60,13 @@ final class WorkoutType extends AbstractType
         $workout = $builder->getData();
 
         $builder
-            ->add('performedAt', DateType::class, $this->performedAtOptions($isEdit, $isEdit && $workout instanceof Workout ? $workout : null))
+            ->add('performedAt', DateType::class, [
+                ...$this->performedAtOptions($isEdit, $isEdit && $workout instanceof Workout ? $workout : null),
+                'disabled' => (bool) $options['date_locked'],
+            ])
             ->add('duration', IntegerType::class, $this->durationOptions());
+
+        $this->addPartnerField($builder, $options);
 
         // Aucune UI pour changer la routine d'une séance déjà enregistrée — absent du formulaire
         // d'édition, sinon un champ mappé jamais rendu dans les templates d'édition serait traité
@@ -80,7 +89,60 @@ final class WorkoutType extends AbstractType
             'data_class' => Workout::class,
             'is_edit' => false,
             'csrf_token_id' => 'workout',
+            'partner_editable' => true,
+            'current_partner' => null,
+            'date_locked' => false,
         ]);
+        $resolver->setAllowedTypes('partner_editable', 'bool');
+        $resolver->setAllowedTypes('current_partner', ['null', User::class]);
+        $resolver->setAllowedTypes('date_locked', 'bool');
+    }
+
+    /**
+     * Champ absent quand le partenaire ne se choisit plus (demande déjà répondue, séance du
+     * partenaire) ou quand l'utilisateur n'a aucune connexion acceptée à proposer.
+     *
+     * @param FormBuilderInterface<Workout|null> $builder
+     * @param array<string, mixed>               $options
+     */
+    private function addPartnerField(FormBuilderInterface $builder, array $options): void
+    {
+        $user = $this->currentUser();
+
+        if (! $options['partner_editable'] || 0 === $this->connectionRepository->countAcceptedInvolving($user)) {
+            return;
+        }
+
+        $builder->add(WorkoutPartnerSubmissionHandler::FIELD, EntityType::class, [
+            'class' => User::class,
+            'mapped' => false,
+            'required' => false,
+            'data' => $options['current_partner'],
+            'choice_label' => 'nickname',
+            'query_builder' => static fn (UserRepository $repository): QueryBuilder => $repository->createAcceptedConnectionsQueryBuilder($user),
+            'label' => $this->translator->trans('workout.partner.label', [], 'navigation'),
+            'placeholder' => $this->translator->trans('workout.partner.none', [], 'navigation'),
+            'attr' => [
+                'class' => self::FIELD_CLASS,
+            ],
+            'label_attr' => [
+                'class' => self::LABEL_CLASS,
+            ],
+            'row_attr' => [
+                'class' => self::ROW_CLASS,
+            ],
+        ]);
+    }
+
+    private function currentUser(): User
+    {
+        $user = $this->security->getUser();
+
+        if (! $user instanceof User) {
+            throw new \LogicException('Building the workout form requires an authenticated user.');
+        }
+
+        return $user;
     }
 
     /**
@@ -227,8 +289,7 @@ final class WorkoutType extends AbstractType
 
     private function routinesForCurrentUserQueryBuilder(RoutineRepository $repository): QueryBuilder
     {
-        /** @var User $user */
-        $user = $this->security->getUser();
+        $user = $this->currentUser();
 
         return $repository->createQueryBuilder('r')
             ->where('r.owner = :user')
