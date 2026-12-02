@@ -53,20 +53,6 @@ final class WorkoutPartnershipInboxBuilderTest extends KernelTestCase
         self::assertSame([], $entry->copyPreview['bodyweightExerciseNames']);
     }
 
-    public function testOffersOnlyTheFreeWorkoutsOfTheSameDay(): void
-    {
-        $this->createPendingRequest();
-        $sameDay = $this->persistWorkout(self::PARTNER, '-400 days 18:00');
-        $this->persistWorkout(self::PARTNER, '-399 days 18:00');
-        $alreadyLinked = $this->persistWorkout(self::PARTNER, '-400 days 20:00');
-        $this->entityManager->persist(new WorkoutPartnership($alreadyLinked, $this->user(self::REQUESTER), new \DateTimeImmutable()));
-        $this->entityManager->flush();
-
-        $entry = $this->buildFor(self::PARTNER)[0] ?? throw new \LogicException('No entry.');
-
-        self::assertSame([$sameDay], $entry->linkableWorkouts);
-    }
-
     public function testListsNothingForTheRequester(): void
     {
         $this->createPendingRequest();

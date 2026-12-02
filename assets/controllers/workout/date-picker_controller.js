@@ -42,7 +42,13 @@ export default class extends Controller {
             ...this.#boundsOption(),
             locale: LOCALES[this.localeValue] ?? 'default',
             ...this.#defaultDateOption(),
+            // Date imposée (séance reprise d'une séance à deux, cf. draft_form.js) : plus de calendrier.
+            clickOpens: this.element.dataset.dateLocked !== 'true',
         });
+
+        if (this.element.dataset.dateLocked === 'true') {
+            this.#flatpickr.mobileInput?.setAttribute('readonly', '');
+        }
     }
 
     disconnect() {

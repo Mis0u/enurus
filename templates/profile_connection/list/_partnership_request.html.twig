@@ -1,14 +1,15 @@
 {#
-    Une demande de séance à deux reçue : relier l'une de ses séances du même jour, reprendre celle
-    du demandeur (contrôleur `profile-connection--workout-copy`, comme la copie d'une séance
-    partagée) ou refuser (confirmation, c'est définitif pour cette séance).
+    Une demande de séance à deux reçue. « Enregistrer sa séance » et « Reprendre sa séance » copient
+    toutes deux la séance du demandeur (contrôleur `profile-connection--workout-copy`, comme la copie
+    d'une séance partagée) vers « Enregistrer une séance », à sa date : la première ouvre aussitôt
+    la fenêtre de fin (note, humeur) pour l'enregistrer telle quelle, la seconde laisse l'ajuster.
+    « Refuser » demande confirmation : c'est définitif pour cette séance.
     Variables attendues (via `only`) :
     - entry : WorkoutPartnershipInboxEntry
 #}
 {% set partnership_id = entry.partnership.id %}
 {% set requester_alias = entry.requester.nickname %}
 {% set workout_title = entry.requesterWorkout.routine ? entry.requesterWorkout.routine.name : 'workout.type.free'|trans({}, 'navigation') %}
-{% set has_linkable_workout = entry.linkableWorkouts is not empty %}
 {% set secondary_button = 'inline-flex items-center justify-center px-4 py-2 min-h-11 rounded-[10px] text-[13px] font-medium text-[#f0f4ff] bg-white/[0.04] border border-white/[0.12] hover:bg-white/[0.08] transition-ft whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-ft' %}
 
 <article
@@ -34,37 +35,19 @@
         </p>
     </div>
 
-    <form method="post" action="{{ path('app_workout_partnership_link', {id: partnership_id}) }}" class="flex flex-col gap-1.5">
-        <input type="hidden" name="_token" value="{{ csrf_token('workout_partnership_link_' ~ partnership_id) }}">
-        <label for="partnership-link-{{ partnership_id }}" class="text-[11px] font-semibold uppercase tracking-[0.5px] text-[#8b9bb4]">
-            {{ 'workout_partnership.inbox.link.label'|trans({}, 'navigation') }}
-        </label>
-        <div class="flex flex-wrap gap-2">
-            <select
-                id="partnership-link-{{ partnership_id }}"
-                name="workoutId"
-                class="min-h-11 flex-1 min-w-0 px-3.5 py-2 bg-white/[0.03] border border-white/[0.07] rounded-[10px] text-[#f0f4ff] text-[13.5px] outline-none focus:border-[rgba(244,63,94,0.4)] disabled:opacity-50"
-                {% if not has_linkable_workout %}disabled aria-describedby="partnership-link-none-{{ partnership_id }}"{% endif %}
-            >
-                {% for workout in entry.linkableWorkouts %}
-                    <option value="{{ workout.id }}">{{ workout.routine ? workout.routine.name : 'workout.type.free'|trans({}, 'navigation') }} · {{ workout.performedAt|date('H:i') }}</option>
-                {% endfor %}
-            </select>
-            <button type="submit" class="{{ secondary_button }}" {% if not has_linkable_workout %}disabled{% endif %}>
-                {{ 'workout_partnership.inbox.link.submit'|trans({}, 'navigation') }}
-            </button>
-        </div>
-        {% if not has_linkable_workout %}
-            <p id="partnership-link-none-{{ partnership_id }}" class="text-[12px] text-slate-500">
-                {{ 'workout_partnership.inbox.link.none'|trans({}, 'navigation') }}
-            </p>
-        {% endif %}
-    </form>
-
     <div class="flex flex-wrap items-center gap-2">
         <button
             type="button"
             class="inline-flex items-center justify-center px-4 py-2 min-h-11 rounded-[10px] text-[13px] font-semibold text-white bg-gradient-to-br from-rose-ft to-red-600 shadow-[0_4px_15px_rgba(244,63,94,0.3)] hover:-translate-y-px transition-all duration-200 whitespace-nowrap disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-ft"
+            data-action="click->profile-connection--workout-copy#copy"
+            data-profile-connection--workout-copy-auto-submit-param="true"
+            data-profile-connection--workout-copy-target="button"
+        >
+            {{ 'workout_partnership.inbox.save'|trans({}, 'navigation') }}
+        </button>
+        <button
+            type="button"
+            class="{{ secondary_button }}"
             data-action="click->profile-connection--workout-copy#copy"
             data-profile-connection--workout-copy-target="button"
         >

@@ -1218,22 +1218,19 @@ workout_partnership:
         workout_already_linked: "Deze training is al gekoppeld aan een gezamenlijke training."
     flash:
         declined: "Verzoek van {nickname} geweigerd."
-        linked: "Genoteerd: training gedaan met {nickname}."
     inbox:
         claim: "{nickname} geeft aan de training ‘{workout}’ van {date} samen met je te hebben gedaan."
         decline:
             button: "Weigeren"
             confirm_text: "{nickname} kan je deze training niet opnieuw voorstellen."
             confirm_title: "Deze gezamenlijke training weigeren?"
-        link:
-            label: "Koppelen aan mijn training van dezelfde dag"
-            none: "Geen training vastgelegd op die dag: je kunt de andere overnemen."
-            submit: "Koppelen"
+        save: "Training opslaan"
         summary: "{exercises, plural, =1 {1 oefening} other {# oefeningen}} · {sets, plural, =1 {1 set} other {# sets}}"
         take_over: "Training overnemen"
         title: "Te bevestigen trainingen"
         unavailable: "Dit verzoek is niet meer beschikbaar: het is ingetrokken of je hebt al geantwoord."
     take_over:
+        date_locked: "Datum van de oorspronkelijke training: deze kan niet worden gewijzigd."
         notice: "Training overgenomen van {nickname}: de datum is die van de oorspronkelijke training."
 year_in_review:
     banner:

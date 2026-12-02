@@ -1218,22 +1218,19 @@ workout_partnership:
         workout_already_linked: "Cette séance est déjà liée à une séance à deux."
     flash:
         declined: "Demande de {nickname} refusée."
-        linked: "C'est noté : séance faite avec {nickname}."
     inbox:
         claim: "{nickname} indique avoir fait sa séance « {workout} » du {date} avec toi."
         decline:
             button: "Refuser"
             confirm_text: "{nickname} ne pourra plus te proposer cette séance."
             confirm_title: "Refuser cette séance à deux ?"
-        link:
-            label: "Relier à ma séance du même jour"
-            none: "Aucune séance enregistrée ce jour-là : tu peux reprendre la sienne."
-            submit: "Relier"
+        save: "Enregistrer sa séance"
         summary: "{exercises, plural, =1 {1 exercice} other {# exercices}} · {sets, plural, =1 {1 série} other {# séries}}"
         take_over: "Reprendre sa séance"
         title: "Séances à confirmer"
         unavailable: "Cette demande n'est plus disponible : elle a été annulée, ou tu y as déjà répondu."
     take_over:
+        date_locked: "Date de sa séance : elle ne peut pas être changée."
         notice: "Séance reprise de {nickname} : la date est celle de sa séance."
 year_in_review:
     banner:

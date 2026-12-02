@@ -76,6 +76,39 @@ describe('workout--draft controller', () => {
         expect(document.querySelector('[data-workout--draft-target="banner"]').hidden).toBe(true);
     });
 
+    it('opens the end-of-workout window when the draft asks to save it as is', async () => {
+        saveDraft(USER_ID, { date: '', duration: '', routineId: '', autoSubmit: true, exercises: [{ exerciseId: 'ex-1', sets: [] }] });
+        buildDom();
+        const submit = document.createElement('button');
+        submit.dataset.exerciseTarget = 'submit';
+        const submitted = vi.fn();
+        submit.addEventListener('click', submitted);
+        document.querySelector('[data-controller="workout--draft"]').append(submit);
+
+        await nextTick();
+        await nextTick();
+        await nextTick();
+
+        expect(submitted).toHaveBeenCalledTimes(1);
+        expect(loadDraft(USER_ID)?.autoSubmit).toBeUndefined();
+    });
+
+    it('does not open the end-of-workout window for an ordinary draft', async () => {
+        saveDraft(USER_ID, { date: '', duration: '', routineId: '', exercises: [{ exerciseId: 'ex-1', sets: [] }] });
+        buildDom();
+        const submit = document.createElement('button');
+        submit.dataset.exerciseTarget = 'submit';
+        const submitted = vi.fn();
+        submit.addEventListener('click', submitted);
+        document.querySelector('[data-controller="workout--draft"]').append(submit);
+
+        await nextTick();
+        await nextTick();
+        await nextTick();
+
+        expect(submitted).not.toHaveBeenCalled();
+    });
+
     it('restores the draft cards and fields, and shows the banner', async () => {
         saveDraft(USER_ID, { date: '', duration: '50', routineId: '', exercises: [{ exerciseId: 'ex-1', sets: [] }] });
 

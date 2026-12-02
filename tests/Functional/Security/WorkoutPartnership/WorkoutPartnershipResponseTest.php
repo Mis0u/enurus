@@ -51,49 +51,17 @@ final class WorkoutPartnershipResponseTest extends WebTestCase
         self::assertStringContainsString('user-connection-5', $crawler->filter('[data-test="partnership-request"]')->text());
     }
 
-    public function testLinkingAWorkoutOfTheSameDayConfirmsThePartnership(): void
-    {
-        $client = $this->login(self::PARTNER);
-        $partnership = $this->createPendingRequest();
-        $partnerWorkout = $this->persistWorkout(self::PARTNER, '-400 days 18:30');
-        $crawler = $client->request(Request::METHOD_GET, self::LIST_URL);
-
-        $client->request(Request::METHOD_POST, $this->actionUrl($partnership, 'relier'), [
-            '_token' => $this->tokenOf($crawler, 'relier'),
-            'workoutId' => (string) $partnerWorkout->id,
-        ]);
-
-        self::assertResponseRedirects(self::LIST_URL);
-        $reloaded = $this->reload($partnership);
-        self::assertSame(WorkoutPartnershipStatusEnum::CONFIRMED, $reloaded->status);
-        self::assertSame((string) $partnerWorkout->id, (string) $reloaded->partnerWorkout?->id);
-    }
-
-    public function testOnlyWorkoutsOfTheSameDayAreOffered(): void
+    public function testTheRequestOffersToSaveOrTakeOverTheWorkout(): void
     {
         $client = $this->login(self::PARTNER);
         $this->createPendingRequest();
-        $this->persistWorkout(self::PARTNER, '-401 days 18:30');
 
         $crawler = $client->request(Request::METHOD_GET, self::LIST_URL);
 
-        self::assertCount(0, $crawler->filter('select[name="workoutId"] option'));
-        self::assertNotNull($crawler->filter('select[name="workoutId"]')->attr('disabled'));
-    }
-
-    public function testLinkingAWorkoutOfAnotherDayIsRefused(): void
-    {
-        $client = $this->login(self::PARTNER);
-        $partnership = $this->createPendingRequest();
-        $otherDayWorkout = $this->persistWorkout(self::PARTNER, '-401 days 18:30');
-        $crawler = $client->request(Request::METHOD_GET, self::LIST_URL);
-
-        $client->request(Request::METHOD_POST, $this->actionUrl($partnership, 'relier'), [
-            '_token' => $this->tokenOf($crawler, 'relier'),
-            'workoutId' => (string) $otherDayWorkout->id,
-        ]);
-
-        self::assertSame(WorkoutPartnershipStatusEnum::PENDING, $this->reload($partnership)->status);
+        $card = $crawler->filter('[data-test="partnership-request"]');
+        self::assertCount(1, $card->filter('button[data-profile-connection--workout-copy-auto-submit-param="true"]'));
+        self::assertCount(2, $card->filter('button[data-action="click->profile-connection--workout-copy#copy"]'));
+        self::assertCount(0, $card->filter('select'));
     }
 
     public function testDecliningMarksThePartnershipDeclined(): void

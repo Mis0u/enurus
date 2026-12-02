@@ -13,8 +13,8 @@ use App\Service\ProfileSharing\WorkoutCopy\WorkoutCopyPlanner;
 use App\Service\ProfileSharing\WorkoutCopy\WorkoutCopyPreviewBuilder;
 
 /**
- * Les « Séances à confirmer » de la page Connexions. Quelques requêtes par demande (séances du
- * jour, aperçu de reprise) : il n'y en a jamais qu'une poignée en attente.
+ * Les « Séances à confirmer » de la page Connexions. L'aperçu de reprise coûte quelques requêtes
+ * par demande : il n'y en a jamais qu'une poignée en attente.
  */
 final readonly class WorkoutPartnershipInboxBuilder
 {
@@ -47,7 +47,6 @@ final readonly class WorkoutPartnershipInboxBuilder
             requesterWorkout: $requesterWorkout,
             exerciseCount: $requesterWorkout->workoutExercises->count(),
             setCount: $this->countSets($requesterWorkout),
-            linkableWorkouts: $this->partnershipRepository->findUnlinkedWorkoutsOfDay($partner, $requesterWorkout->performedAt),
             copyPreview: $this->copyPreviewBuilder->build($this->copyPlanner->plan($requesterWorkout, $partner)),
         );
     }

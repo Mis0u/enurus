@@ -29,8 +29,12 @@ export default class extends Controller {
 
     async connect() {
         this.#listen();
-        await this.#restore();
+        const autoSubmit = await this.#restore();
         this.#frozen = false;
+
+        if (autoSubmit) {
+            this.#openSubmission();
+        }
     }
 
     disconnect() {
@@ -68,6 +72,16 @@ export default class extends Controller {
             restoreDraftFields(this.element, draft);
             this.#showBanner(draft.notice);
         }
+
+        return draft?.autoSubmit === true;
+    }
+
+    // « Enregistrer sa séance » d'une séance à deux : la séance est déjà complète, la fenêtre de
+    // fin (note, humeur) s'ouvre comme au clic sur Valider. Le brouillon est réécrit sans la
+    // demande d'ouverture, pour qu'un rechargement ne la rouvre pas.
+    #openSubmission() {
+        this.#flush();
+        setTimeout(() => this.element.querySelector('[data-exercise-target="submit"]')?.click(), 0);
     }
 
     // `notice` : texte apporté par le brouillon lui-même (séance copiée d'une connexion), déjà

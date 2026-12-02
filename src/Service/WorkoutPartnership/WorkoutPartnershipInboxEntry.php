@@ -10,15 +10,14 @@ use App\Entity\WorkoutPartnership;
 use App\Service\ProfileSharing\WorkoutCopy\WorkoutCopyPreviewBuilder;
 
 /**
- * Une demande de séance à deux reçue, prête à afficher : la séance du demandeur et ses compteurs,
- * les séances du même jour que le partenaire peut y relier, et l'aperçu de sa reprise.
+ * Une demande de séance à deux reçue, prête à afficher : la séance du demandeur, ses compteurs et
+ * l'aperçu de sa reprise (exercices ajoutés à la bibliothèque, poids de corps manquant).
  *
  * @phpstan-import-type WorkoutCopyPreview from WorkoutCopyPreviewBuilder
  */
 final readonly class WorkoutPartnershipInboxEntry
 {
     /**
-     * @param list<Workout>      $linkableWorkouts
      * @param WorkoutCopyPreview $copyPreview
      */
     public function __construct(
@@ -27,7 +26,6 @@ final readonly class WorkoutPartnershipInboxEntry
         public Workout $requesterWorkout,
         public int $exerciseCount,
         public int $setCount,
-        public array $linkableWorkouts,
         public array $copyPreview,
     ) {
     }

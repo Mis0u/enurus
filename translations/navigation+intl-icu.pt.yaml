@@ -1218,22 +1218,19 @@ workout_partnership:
         workout_already_linked: "Este treino já está ligado a um treino a dois."
     flash:
         declined: "Pedido de {nickname} recusado."
-        linked: "Registado: treino feito com {nickname}."
     inbox:
         claim: "{nickname} indica que fez contigo o treino «{workout}» de {date}."
         decline:
             button: "Recusar"
             confirm_text: "{nickname} deixará de poder propor-te este treino."
             confirm_title: "Recusar este treino a dois?"
-        link:
-            label: "Ligar ao meu treino do mesmo dia"
-            none: "Nenhum treino registado nesse dia: podes retomar o dele."
-            submit: "Ligar"
+        save: "Guardar o treino"
         summary: "{exercises, plural, =1 {1 exercício} other {# exercícios}} · {sets, plural, =1 {1 série} other {# séries}}"
         take_over: "Retomar o treino"
         title: "Treinos por confirmar"
         unavailable: "Este pedido já não está disponível: foi cancelado ou já respondeste."
     take_over:
+        date_locked: "Data do treino original: não pode ser alterada."
         notice: "Treino retomado de {nickname}: a data é a do treino original."
 year_in_review:
     banner:

@@ -1234,22 +1234,19 @@ workout_partnership:
         workout_already_linked: "Ten trening jest już powiązany ze wspólnym treningiem."
     flash:
         declined: "Prośba od {nickname} odrzucona."
-        linked: "Zapisano: trening z {nickname}."
     inbox:
         claim: "{nickname} zaznacza, że trening „{workout}” z {date} był wspólny z Tobą."
         decline:
             button: "Odrzuć"
             confirm_text: "{nickname} nie będzie mógł ponownie zaproponować Ci tego treningu."
             confirm_title: "Odrzucić ten wspólny trening?"
-        link:
-            label: "Powiąż z moim treningiem z tego samego dnia"
-            none: "Brak treningu zapisanego tego dnia: możesz przejąć trening tej osoby."
-            submit: "Powiąż"
+        save: "Zapisz trening"
         summary: "{exercises, plural, one {# ćwiczenie} few {# ćwiczenia} many {# ćwiczeń} other {# ćwiczenia}} · {sets, plural, one {# seria} few {# serie} many {# serii} other {# serii}}"
         take_over: "Przejmij trening"
         title: "Treningi do potwierdzenia"
         unavailable: "Ta prośba nie jest już dostępna: została anulowana lub już na nią odpowiedziano."
     take_over:
+        date_locked: "Data oryginalnego treningu: nie można jej zmienić."
         notice: "Trening przejęty od {nickname}: data jest taka sama jak w oryginalnym treningu."
 year_in_review:
     banner:

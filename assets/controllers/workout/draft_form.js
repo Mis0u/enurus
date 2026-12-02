@@ -22,6 +22,29 @@ export function restoreDraftFields(root, draft) {
     restoreRoutine(root, draft.routineId);
     restorePartner(root.querySelector('#workout_partner'), draft.partnerId);
     restoreValue(root.querySelector('#workout_partnership'), draft.partnershipId);
+
+    if (draft.partnershipId) {
+        lockDate(root, root.querySelector('#workout_performedAt'));
+    }
+}
+
+// Séance reprise d'une séance à deux : elle garde la date de celle du demandeur (le serveur
+// l'impose de toute façon). `data-date-locked` sert au calendrier s'il s'initialise après.
+function lockDate(root, input) {
+    if (!input) {
+        return;
+    }
+
+    input.readOnly = true;
+    input.dataset.dateLocked = 'true';
+    input._flatpickr?.set('clickOpens', false);
+    input._flatpickr?.mobileInput?.setAttribute('readonly', '');
+
+    const hint = root.querySelector('#workout-date-locked');
+
+    if (hint) {
+        hint.hidden = false;
+    }
 }
 
 function readRoutineId(root) {

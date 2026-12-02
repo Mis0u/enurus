@@ -1218,22 +1218,19 @@ workout_partnership:
         workout_already_linked: "Dieses Training ist bereits mit einem gemeinsamen Training verknüpft."
     flash:
         declined: "Anfrage von {nickname} abgelehnt."
-        linked: "Notiert: Training mit {nickname} absolviert."
     inbox:
         claim: "{nickname} gibt an, das Training „{workout}“ vom {date} mit dir gemacht zu haben."
         decline:
             button: "Ablehnen"
             confirm_text: "{nickname} kann dir dieses Training nicht erneut vorschlagen."
             confirm_title: "Dieses gemeinsame Training ablehnen?"
-        link:
-            label: "Mit meinem Training vom selben Tag verknüpfen"
-            none: "An diesem Tag ist kein Training erfasst: Du kannst das andere übernehmen."
-            submit: "Verknüpfen"
+        save: "Training speichern"
         summary: "{exercises, plural, =1 {1 Übung} other {# Übungen}} · {sets, plural, =1 {1 Satz} other {# Sätze}}"
         take_over: "Training übernehmen"
         title: "Zu bestätigende Trainings"
         unavailable: "Diese Anfrage ist nicht mehr verfügbar: Sie wurde zurückgezogen oder du hast bereits geantwortet."
     take_over:
+        date_locked: "Datum des Originaltrainings: Es kann nicht geändert werden."
         notice: "Training von {nickname} übernommen: Das Datum ist das des Originaltrainings."
 year_in_review:
     banner:

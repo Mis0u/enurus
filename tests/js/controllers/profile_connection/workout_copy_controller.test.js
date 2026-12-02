@@ -109,6 +109,22 @@ describe('profile-connection--workout-copy controller', () => {
         });
     });
 
+    it('asks the workout page to open the end-of-workout window when saving as is', async () => {
+        render();
+        const saveButton = document.createElement('button');
+        saveButton.type = 'button';
+        saveButton.setAttribute('data-action', 'click->profile-connection--workout-copy#copy');
+        saveButton.setAttribute('data-profile-connection--workout-copy-auto-submit-param', 'true');
+        saveButton.setAttribute('data-profile-connection--workout-copy-target', 'button');
+        document.querySelector('[data-controller]').append(saveButton);
+        await start();
+
+        saveButton.click();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        expect(saveDraft).toHaveBeenCalledWith('user-42', expect.objectContaining({ autoSubmit: true }));
+    });
+
     it('shows the summary first and copies once accepted', async () => {
         render('<template data-profile-connection--workout-copy-target="summary"><p>Hip thrust</p></template>');
         await start();

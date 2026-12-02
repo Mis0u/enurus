@@ -1218,22 +1218,19 @@ workout_partnership:
         workout_already_linked: "This workout is already linked to a workout together."
     flash:
         declined: "Request from {nickname} declined."
-        linked: "Noted: workout done with {nickname}."
     inbox:
         claim: "{nickname} says you did their “{workout}” workout of {date} together."
         decline:
             button: "Decline"
             confirm_text: "{nickname} will not be able to suggest this workout to you again."
             confirm_title: "Decline this workout together?"
-        link:
-            label: "Link to my workout of the same day"
-            none: "No workout logged that day: you can take over theirs."
-            submit: "Link"
+        save: "Save their workout"
         summary: "{exercises, plural, =1 {1 exercise} other {# exercises}} · {sets, plural, =1 {1 set} other {# sets}}"
         take_over: "Take over their workout"
         title: "Workouts to confirm"
         unavailable: "This request is no longer available: it was cancelled, or you already answered it."
     take_over:
+        date_locked: "Date of their workout: it cannot be changed."
         notice: "Workout taken over from {nickname}: the date is the one of their workout."
 year_in_review:
     banner:
