@@ -72,6 +72,17 @@ describe('goal--achieved controller', () => {
         expect(fireMock).toHaveBeenCalledTimes(2);
     });
 
+    it('leaves the page once read, so that Turbo never caches it and replays it', async () => {
+        connectWith([
+            { title: 'Objectif atteint ! 🎉', text: 'Squat : 100 kg !', confirmButtonText: 'Continuer' },
+        ]);
+
+        await vi.runAllTimersAsync();
+
+        expect(document.querySelector('[data-controller="goal--achieved"]')).toBeNull();
+        expect(fireMock).toHaveBeenCalledTimes(1);
+    });
+
     it('does nothing when there is no achievement to display', async () => {
         connectWith([]);
 
