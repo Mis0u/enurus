@@ -1226,7 +1226,6 @@ workout_partnership:
             confirm_title: "¿Rechazar este entrenamiento en pareja?"
         save: "Guardar su entrenamiento"
         summary: "{exercises, plural, =1 {1 ejercicio} other {# ejercicios}} · {sets, plural, =1 {1 serie} other {# series}}"
-        take_over: "Retomar su entrenamiento"
         title: "Entrenamientos por confirmar"
         unavailable: "Esta solicitud ya no está disponible: se canceló o ya respondiste."
     take_over:

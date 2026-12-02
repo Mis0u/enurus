@@ -1,9 +1,9 @@
 {#
-    Une demande de séance à deux reçue. « Enregistrer sa séance » et « Reprendre sa séance » copient
-    toutes deux la séance du demandeur (contrôleur `profile-connection--workout-copy`, comme la copie
-    d'une séance partagée) vers « Enregistrer une séance », à sa date : la première ouvre aussitôt
-    la fenêtre de fin (note, humeur) pour l'enregistrer telle quelle, la seconde laisse l'ajuster.
-    « Refuser » demande confirmation : c'est définitif pour cette séance.
+    Une demande de séance à deux reçue. « Enregistrer sa séance » copie la séance du demandeur
+    (contrôleur `profile-connection--workout-copy`, comme la copie d'une séance partagée) vers
+    « Enregistrer une séance », à sa date, et ouvre aussitôt la fenêtre de fin (note, humeur) :
+    la fermer laisse ajuster les séries avant de valider. « Refuser » demande confirmation : c'est
+    définitif pour cette séance.
     Variables attendues (via `only`) :
     - entry : WorkoutPartnershipInboxEntry
 #}
@@ -44,14 +44,6 @@
             data-profile-connection--workout-copy-target="button"
         >
             {{ 'workout_partnership.inbox.save'|trans({}, 'navigation') }}
-        </button>
-        <button
-            type="button"
-            class="{{ secondary_button }}"
-            data-action="click->profile-connection--workout-copy#copy"
-            data-profile-connection--workout-copy-target="button"
-        >
-            {{ 'workout_partnership.inbox.take_over'|trans({}, 'navigation') }}
         </button>
         <form
             method="post"

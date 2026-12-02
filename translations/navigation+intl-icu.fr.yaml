@@ -1226,7 +1226,6 @@ workout_partnership:
             confirm_title: "Refuser cette séance à deux ?"
         save: "Enregistrer sa séance"
         summary: "{exercises, plural, =1 {1 exercice} other {# exercices}} · {sets, plural, =1 {1 série} other {# séries}}"
-        take_over: "Reprendre sa séance"
         title: "Séances à confirmer"
         unavailable: "Cette demande n'est plus disponible : elle a été annulée, ou tu y as déjà répondu."
     take_over:

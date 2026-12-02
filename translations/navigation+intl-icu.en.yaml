@@ -1226,7 +1226,6 @@ workout_partnership:
             confirm_title: "Decline this workout together?"
         save: "Save their workout"
         summary: "{exercises, plural, =1 {1 exercise} other {# exercises}} · {sets, plural, =1 {1 set} other {# sets}}"
-        take_over: "Take over their workout"
         title: "Workouts to confirm"
         unavailable: "This request is no longer available: it was cancelled, or you already answered it."
     take_over:

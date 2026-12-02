@@ -1242,7 +1242,6 @@ workout_partnership:
             confirm_title: "Odrzucić ten wspólny trening?"
         save: "Zapisz trening"
         summary: "{exercises, plural, one {# ćwiczenie} few {# ćwiczenia} many {# ćwiczeń} other {# ćwiczenia}} · {sets, plural, one {# seria} few {# serie} many {# serii} other {# serii}}"
-        take_over: "Przejmij trening"
         title: "Treningi do potwierdzenia"
         unavailable: "Ta prośba nie jest już dostępna: została anulowana lub już na nią odpowiedziano."
     take_over:

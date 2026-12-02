@@ -1226,7 +1226,6 @@ workout_partnership:
             confirm_title: "Deze gezamenlijke training weigeren?"
         save: "Training opslaan"
         summary: "{exercises, plural, =1 {1 oefening} other {# oefeningen}} · {sets, plural, =1 {1 set} other {# sets}}"
-        take_over: "Training overnemen"
         title: "Te bevestigen trainingen"
         unavailable: "Dit verzoek is niet meer beschikbaar: het is ingetrokken of je hebt al geantwoord."
     take_over:

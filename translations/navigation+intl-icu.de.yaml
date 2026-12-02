@@ -1226,7 +1226,6 @@ workout_partnership:
             confirm_title: "Dieses gemeinsame Training ablehnen?"
         save: "Training speichern"
         summary: "{exercises, plural, =1 {1 Übung} other {# Übungen}} · {sets, plural, =1 {1 Satz} other {# Sätze}}"
-        take_over: "Training übernehmen"
         title: "Zu bestätigende Trainings"
         unavailable: "Diese Anfrage ist nicht mehr verfügbar: Sie wurde zurückgezogen oder du hast bereits geantwortet."
     take_over:

@@ -51,7 +51,7 @@ final class WorkoutPartnershipResponseTest extends WebTestCase
         self::assertStringContainsString('user-connection-5', $crawler->filter('[data-test="partnership-request"]')->text());
     }
 
-    public function testTheRequestOffersToSaveOrTakeOverTheWorkout(): void
+    public function testTheRequestOffersASingleButtonToSaveTheWorkout(): void
     {
         $client = $this->login(self::PARTNER);
         $this->createPendingRequest();
@@ -60,7 +60,7 @@ final class WorkoutPartnershipResponseTest extends WebTestCase
 
         $card = $crawler->filter('[data-test="partnership-request"]');
         self::assertCount(1, $card->filter('button[data-profile-connection--workout-copy-auto-submit-param="true"]'));
-        self::assertCount(2, $card->filter('button[data-action="click->profile-connection--workout-copy#copy"]'));
+        self::assertCount(1, $card->filter('button[data-action="click->profile-connection--workout-copy#copy"]'));
         self::assertCount(0, $card->filter('select'));
     }
 
