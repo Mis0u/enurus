@@ -55,7 +55,9 @@ final class SettingsDataExportControllerTest extends WebTestCase
         // Guillemets autour des en-têtes contenant un espace : CSV standard (fputcsv), lu tel quel par Excel.
         self::assertSame('Date;Heure;Séance;"Durée de la séance (min)";Humeur;Exercice;Série;Poids;Unité;Répétitions;"Durée (s)";"Distance (m)"', $lines[0]);
         self::assertCount($this->setCountOf(self::USER_KG) + 1, $lines);
-        self::assertStringContainsString(';kg;', $lines[1]);
+        // Pas forcément la 1re ligne : les fixtures tirent les séances au hasard, et une série
+        // d'exercice à la durée ou à la distance n'a pas d'unité de poids.
+        self::assertNotEmpty(array_filter($lines, static fn (string $line): bool => str_contains($line, ';kg;')));
     }
 
     public function testWeightsAreExportedInTheUnitOfTheUser(): void
