@@ -90,6 +90,7 @@ final class SessionRowTest extends KernelTestCase
             'user' => $user,
             'showUrl' => '/fr/mes-seances',
             'readOnly' => $readOnly,
+            'partnerMention' => null,
         ]));
     }
 }

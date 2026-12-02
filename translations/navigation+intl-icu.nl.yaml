@@ -1218,6 +1218,7 @@ workout_partnership:
         workout_already_linked: "Deze training is al gekoppeld aan een gezamenlijke training."
     flash:
         declined: "Verzoek van {nickname} geweigerd."
+        withdrawn: "Vermelding verwijderd."
     inbox:
         claim: "{nickname} geeft aan de training ‘{workout}’ van {date} samen met je te hebben gedaan."
         decline:
@@ -1228,6 +1229,13 @@ workout_partnership:
         summary: "{exercises, plural, =1 {1 oefening} other {# oefeningen}} · {sets, plural, =1 {1 set} other {# sets}}"
         title: "Te bevestigen trainingen"
         unavailable: "Dit verzoek is niet meer beschikbaar: het is ingetrokken of je hebt al geantwoord."
+    mention:
+        done_with: "Training gedaan met {nickname}"
+        with: "met {nickname}"
+        withdraw:
+            button: "Vermelding verwijderen"
+            confirm_text: "Ze verdwijnt ook bij de training van {nickname}, en voor deze trainingen is geen nieuw verzoek meer mogelijk."
+            confirm_title: "Vermelding verwijderen?"
     take_over:
         date_locked: "Datum van de oorspronkelijke training: deze kan niet worden gewijzigd."
         notice: "Training overgenomen van {nickname}: de datum is die van de oorspronkelijke training."

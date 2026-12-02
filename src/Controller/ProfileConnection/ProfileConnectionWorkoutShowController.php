@@ -13,6 +13,7 @@ use App\Service\ProfileSharing\ProfileConnectionVisitRecorder;
 use App\Service\ProfileSharing\WorkoutCopy\WorkoutCopyPlanner;
 use App\Service\ProfileSharing\WorkoutCopy\WorkoutCopyPreviewBuilder;
 use App\Service\Workout\WorkoutShowDataService;
+use App\Service\WorkoutPartnership\WorkoutPartnerMentionBuilder;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -45,6 +46,7 @@ final class ProfileConnectionWorkoutShowController extends AbstractController
         private readonly ProfileConnectionVisitRecorder $visitRecorder,
         private readonly WorkoutCopyPlanner $workoutCopyPlanner,
         private readonly WorkoutCopyPreviewBuilder $workoutCopyPreviewBuilder,
+        private readonly WorkoutPartnerMentionBuilder $partnerMentionBuilder,
     ) {
     }
 
@@ -77,6 +79,7 @@ final class ProfileConnectionWorkoutShowController extends AbstractController
                 : [],
             'copyPreview' => $this->workoutCopyPreviewBuilder->build($this->workoutCopyPlanner->plan($workout, $viewer)),
             'copyCsrfTokenId' => ProfileConnectionWorkoutCopyController::CSRF_TOKEN_PREFIX . $workout->id,
+            'partnerMention' => $this->partnerMentionBuilder->forWorkout($workout, $viewer),
         ]);
     }
 }

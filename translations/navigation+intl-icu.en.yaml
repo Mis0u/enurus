@@ -1218,6 +1218,7 @@ workout_partnership:
         workout_already_linked: "This workout is already linked to a workout together."
     flash:
         declined: "Request from {nickname} declined."
+        withdrawn: "Mention removed."
     inbox:
         claim: "{nickname} says you did their “{workout}” workout of {date} together."
         decline:
@@ -1228,6 +1229,13 @@ workout_partnership:
         summary: "{exercises, plural, =1 {1 exercise} other {# exercises}} · {sets, plural, =1 {1 set} other {# sets}}"
         title: "Workouts to confirm"
         unavailable: "This request is no longer available: it was cancelled, or you already answered it."
+    mention:
+        done_with: "Workout done with {nickname}"
+        with: "with {nickname}"
+        withdraw:
+            button: "Remove the mention"
+            confirm_text: "It will also disappear from {nickname}’s workout, and no new request will be possible for these workouts."
+            confirm_title: "Remove the mention?"
     take_over:
         date_locked: "Date of their workout: it cannot be changed."
         notice: "Workout taken over from {nickname}: the date is the one of their workout."

@@ -1218,6 +1218,7 @@ workout_partnership:
         workout_already_linked: "Dieses Training ist bereits mit einem gemeinsamen Training verknüpft."
     flash:
         declined: "Anfrage von {nickname} abgelehnt."
+        withdrawn: "Hinweis entfernt."
     inbox:
         claim: "{nickname} gibt an, das Training „{workout}“ vom {date} mit dir gemacht zu haben."
         decline:
@@ -1228,6 +1229,13 @@ workout_partnership:
         summary: "{exercises, plural, =1 {1 Übung} other {# Übungen}} · {sets, plural, =1 {1 Satz} other {# Sätze}}"
         title: "Zu bestätigende Trainings"
         unavailable: "Diese Anfrage ist nicht mehr verfügbar: Sie wurde zurückgezogen oder du hast bereits geantwortet."
+    mention:
+        done_with: "Training mit {nickname}"
+        with: "mit {nickname}"
+        withdraw:
+            button: "Hinweis entfernen"
+            confirm_text: "Er verschwindet auch beim Training von {nickname}, und für diese Trainings ist keine neue Anfrage mehr möglich."
+            confirm_title: "Hinweis entfernen?"
     take_over:
         date_locked: "Datum des Originaltrainings: Es kann nicht geändert werden."
         notice: "Training von {nickname} übernommen: Das Datum ist das des Originaltrainings."

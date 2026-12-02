@@ -4,6 +4,8 @@
     - badges : list<App\Service\Badge\View\BadgeTileView> — badges débloqués par cette séance
     - showUrl : string — URL de destination au clic (propre séance ou séance d'une connexion)
     - readOnly : bool — masque les boutons d'édition/suppression quand vrai
+    - partnerMention : WorkoutPartnerMention|null — séance faite à deux (texte seul : toute la
+      carte est déjà un lien vers le détail, qui porte celui du partenaire)
 #}
 {# Toute la carte mène au détail via le lien du titre, étiré sur la carte (cf. _title.html.twig) :
    un vrai lien, atteignable au clavier, sans imbriquer les boutons d'action dans un <a>. Sur
@@ -22,6 +24,12 @@
     <div class="flex flex-col gap-2 max-md:gap-1 min-w-0 max-md:col-start-1">
 
         {% include 'workout/list/Session/_title.html.twig' with {'workout': workout, 'showUrl': showUrl} only %}
+
+        {% if partnerMention is not null %}
+            <p class="text-[12px] font-medium text-[#67e8f9] truncate" data-test="partner-mention">
+                {{ 'workout_partnership.mention.with'|trans({nickname: partnerMention.alias}, 'navigation') }}
+            </p>
+        {% endif %}
 
         {% include 'workout/list/Session/_metric.html.twig' with {
             'workout': workout,
