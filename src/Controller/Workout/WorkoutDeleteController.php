@@ -9,6 +9,7 @@ use App\Entity\Workout;
 use App\Security\Voter\WorkoutVoter;
 use App\Service\Badge\BadgeSyncService;
 use App\Service\Entity\WorkoutPhotoService;
+use App\Service\WorkoutPartnership\WorkoutPartnershipCleaner;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -27,6 +28,7 @@ final class WorkoutDeleteController extends AbstractController
     public function __construct(
         private readonly WorkoutPhotoService $workoutPhotoService,
         private readonly BadgeSyncService $badgeSyncService,
+        private readonly WorkoutPartnershipCleaner $partnershipCleaner,
         private readonly EntityManagerInterface $em,
         private readonly TranslatorInterface $translator,
     ) {
@@ -70,6 +72,7 @@ final class WorkoutDeleteController extends AbstractController
         $this->workoutPhotoService->deletePhoto($workout);
 
         $owner = $workout->owner;
+        $this->partnershipCleaner->detachWorkout($workout);
         $this->em->remove($workout);
         $this->em->flush();
 

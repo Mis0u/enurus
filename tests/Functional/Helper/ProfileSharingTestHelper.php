@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Functional\Helper;
 
 use App\Entity\User;
+use App\Service\ProfileSharing\RandomShareCodeGenerator;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class ProfileSharingTestHelper
@@ -28,5 +29,14 @@ final class ProfileSharingTestHelper
         $entityManager->flush();
 
         return $user;
+    }
+
+    /**
+     * Le code de partage est unique en base : un test qui crée plusieurs comptes n'a pas à en
+     * inventer un par compte.
+     */
+    public static function uniqueShareCode(): string
+    {
+        return new RandomShareCodeGenerator()->generate();
     }
 }

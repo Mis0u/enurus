@@ -1187,6 +1187,14 @@ workout:
         title: Type de séance
     weight: Poids
     weight_bodyweight: Poids (lest)
+workout_partnership:
+    email:
+        request:
+            body: "{nickname} indique avoir fait sa séance du {date} avec toi. Confirme-la depuis ta page Connexions pour que la mention apparaisse sur vos deux séances."
+            cta: "Voir la demande"
+            subject: "Séance à deux avec {nickname} ?"
+            title: "Séance à deux"
+            why: "Tu reçois cet email car une de tes connexions a indiqué s'être entraînée avec toi."
 year_in_review:
     banner:
         cta: "Découvrir"

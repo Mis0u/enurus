@@ -13,6 +13,7 @@ use App\Repository\UserRepository;
 use App\Service\Email\EmailInterface;
 use App\Service\Entity\AccountDeletionService;
 use App\Service\Utils\ImageUploadService;
+use App\Service\WorkoutPartnership\WorkoutPartnershipCleaner;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
@@ -44,7 +45,7 @@ final class AccountDeletionServiceTest extends TestCase
 
         $deletedAccountTraceRepository = $this->createStub(DeletedAccountTraceRepository::class);
         $logger = $this->createStub(LoggerInterface::class);
-        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger);
+        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger, $this->createStub(WorkoutPartnershipCleaner::class));
 
         self::assertNull($user->deletionRequestedAt);
 
@@ -71,7 +72,7 @@ final class AccountDeletionServiceTest extends TestCase
         $imageUploadService = $this->createStub(ImageUploadService::class);
         $deletedAccountTraceRepository = $this->createStub(DeletedAccountTraceRepository::class);
         $logger = $this->createStub(LoggerInterface::class);
-        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger);
+        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger, $this->createStub(WorkoutPartnershipCleaner::class));
 
         $service->requestDeletion($user);
 
@@ -110,7 +111,7 @@ final class AccountDeletionServiceTest extends TestCase
             }),
         );
 
-        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger);
+        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger, $this->createStub(WorkoutPartnershipCleaner::class));
 
         $service->requestDeletion($user);
 
@@ -140,7 +141,7 @@ final class AccountDeletionServiceTest extends TestCase
 
         $deletedAccountTraceRepository = $this->createStub(DeletedAccountTraceRepository::class);
         $logger = $this->createStub(LoggerInterface::class);
-        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger);
+        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger, $this->createStub(WorkoutPartnershipCleaner::class));
 
         $service->cancelDeletion($user);
 
@@ -164,7 +165,7 @@ final class AccountDeletionServiceTest extends TestCase
 
         $deletedAccountTraceRepository = $this->createStub(DeletedAccountTraceRepository::class);
         $logger = $this->createStub(LoggerInterface::class);
-        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger);
+        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger, $this->createStub(WorkoutPartnershipCleaner::class));
 
         $service->cancelDeletion($user);
 
@@ -188,7 +189,7 @@ final class AccountDeletionServiceTest extends TestCase
 
         $deletedAccountTraceRepository = $this->createStub(DeletedAccountTraceRepository::class);
         $logger = $this->createStub(LoggerInterface::class);
-        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger);
+        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger, $this->createStub(WorkoutPartnershipCleaner::class));
 
         self::assertSame(0, $service->purgeExpired());
     }
@@ -237,7 +238,7 @@ final class AccountDeletionServiceTest extends TestCase
 
         $deletedAccountTraceRepository = $this->createStub(DeletedAccountTraceRepository::class);
         $logger = $this->createStub(LoggerInterface::class);
-        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger);
+        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger, $this->createStub(WorkoutPartnershipCleaner::class));
 
         $service->purgeExpired();
 
@@ -259,7 +260,7 @@ final class AccountDeletionServiceTest extends TestCase
 
         $deletedAccountTraceRepository = $this->createStub(DeletedAccountTraceRepository::class);
         $logger = $this->createStub(LoggerInterface::class);
-        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger);
+        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger, $this->createStub(WorkoutPartnershipCleaner::class));
 
         self::assertNull($service->getDeletionDeadline($user));
     }
@@ -277,7 +278,7 @@ final class AccountDeletionServiceTest extends TestCase
 
         $deletedAccountTraceRepository = $this->createStub(DeletedAccountTraceRepository::class);
         $logger = $this->createStub(LoggerInterface::class);
-        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger);
+        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger, $this->createStub(WorkoutPartnershipCleaner::class));
 
         $deadline = $service->getDeletionDeadline($user);
 
@@ -304,7 +305,7 @@ final class AccountDeletionServiceTest extends TestCase
             ->willReturn(3);
 
         $logger = $this->createStub(LoggerInterface::class);
-        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger);
+        $service = new AccountDeletionService($em, $userRepository, $deletedAccountTraceRepository, $emailService, $translator, $imageUploadService, $logger, $this->createStub(WorkoutPartnershipCleaner::class));
 
         self::assertSame(3, $service->purgeExpiredTraces());
     }

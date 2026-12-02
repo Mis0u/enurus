@@ -10,6 +10,7 @@ use App\Enum\Entity\ProfileConnection\ProfileConnectionStatusEnum;
 use App\Exception\ProfileSharing\ProfileConnectionException;
 use App\Exception\ProfileSharing\ProfileConnectionFailureReasonEnum;
 use App\Service\ProfileSharing\ProfileConnectionResponseService;
+use App\Service\WorkoutPartnership\WorkoutPartnershipCleaner;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -113,6 +114,8 @@ final class ProfileConnectionResponseServiceTest extends TestCase
     private function createConnection(ProfileConnectionStatusEnum $status): ProfileConnection
     {
         $connection = new ProfileConnection();
+        $connection->requester = new User();
+        $connection->addressee = new User();
         $connection->status = $status;
 
         return $connection;
@@ -120,6 +123,10 @@ final class ProfileConnectionResponseServiceTest extends TestCase
 
     private function createService(EntityManagerInterface $entityManager): ProfileConnectionResponseService
     {
-        return new ProfileConnectionResponseService($entityManager, new MockClock(self::NOW));
+        return new ProfileConnectionResponseService(
+            $entityManager,
+            new MockClock(self::NOW),
+            $this->createStub(WorkoutPartnershipCleaner::class),
+        );
     }
 }

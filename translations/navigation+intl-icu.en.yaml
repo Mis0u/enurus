@@ -1187,6 +1187,14 @@ workout:
         title: Workout type
     weight: Weight
     weight_bodyweight: Weight (extra)
+workout_partnership:
+    email:
+        request:
+            body: "{nickname} says you trained together on {date}. Confirm it from your Connections page so the mention shows on both of your workouts."
+            cta: "View the request"
+            subject: "Workout together with {nickname}?"
+            title: "Workout together"
+            why: "You are receiving this email because one of your connections said they trained with you."
 year_in_review:
     banner:
         cta: "Discover"

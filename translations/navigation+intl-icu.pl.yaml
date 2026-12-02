@@ -1203,6 +1203,14 @@ workout:
         title: Rodzaj treningu
     weight: Waga
     weight_bodyweight: Waga (dodatkowo)
+workout_partnership:
+    email:
+        request:
+            body: "{nickname} zaznacza, że {date} trenowaliście razem. Potwierdź to na stronie Połączenia, aby wzmianka pojawiła się przy treningach was obojga."
+            cta: "Zobacz prośbę"
+            subject: "Wspólny trening z {nickname}?"
+            title: "Wspólny trening"
+            why: "Otrzymujesz tę wiadomość, ponieważ jedno z Twoich połączeń podało, że trenowało z Tobą."
 year_in_review:
     banner:
         cta: "Odkryj"

@@ -1187,6 +1187,14 @@ workout:
         title: Tipo de treino
     weight: Peso
     weight_bodyweight: Peso (extra)
+workout_partnership:
+    email:
+        request:
+            body: "{nickname} indica que fez contigo o treino de {date}. Confirma-o na tua página Conexões para que a menção apareça nos treinos de ambos."
+            cta: "Ver o pedido"
+            subject: "Treino a dois com {nickname}?"
+            title: "Treino a dois"
+            why: "Recebes este email porque uma das tuas conexões indicou que treinou contigo."
 year_in_review:
     banner:
         cta: "Descobrir"
