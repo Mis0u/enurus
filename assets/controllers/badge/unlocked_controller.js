@@ -10,6 +10,9 @@ const LEGEND_CONFETTI_COLORS = ['#f43f5e', '#fb7185', '#a855f7', '#22d3ee', '#06
  * serveur). Le visuel des badges est rendu par Twig dans le `<template>` cible ; le texte passe
  * par `textContent`, jamais par du HTML concaténé. Passe par `celebration_queue.js` pour ne jamais
  * écraser une popup d'objectif atteint.
+ *
+ * L'élément quitte la page dès que ses données sont lues : resté dans le DOM, il partirait dans le
+ * cache de Turbo, qui le rejouerait (et la popup avec) à chaque retour sur la page.
  */
 export default class extends Controller {
     static targets = ['content'];
@@ -24,18 +27,28 @@ export default class extends Controller {
     };
 
     connect() {
-        enqueueCelebration(() => this.#celebrate());
+        const popup = {
+            title: this.titleValue,
+            body: this.#buildBody(),
+            seeAllUrl: this.seeAllUrlValue,
+            seeAllLabel: this.seeAllLabelValue,
+            closeLabel: this.closeLabelValue,
+            legend: this.legendValue,
+        };
+
+        this.element.remove();
+        enqueueCelebration(() => this.#celebrate(popup));
     }
 
-    async #celebrate() {
-        this.#throwConfetti();
+    async #celebrate(popup) {
+        this.#throwConfetti(popup.legend);
 
         const result = await Swal.fire({
-            title: this.titleValue,
-            html: this.#buildBody(),
+            title: popup.title,
+            html: popup.body,
             showCancelButton: true,
-            confirmButtonText: this.seeAllLabelValue,
-            cancelButtonText: this.closeLabelValue,
+            confirmButtonText: popup.seeAllLabel,
+            cancelButtonText: popup.closeLabel,
             background: '#0f1928',
             color: '#f0f4ff',
             confirmButtonColor: '#f43f5e',
@@ -43,7 +56,7 @@ export default class extends Controller {
         });
 
         if (result?.isConfirmed) {
-            window.location.assign(this.seeAllUrlValue);
+            window.location.assign(popup.seeAllUrl);
         }
     }
 
@@ -58,8 +71,8 @@ export default class extends Controller {
         return body;
     }
 
-    #throwConfetti() {
-        if (this.legendValue) {
+    #throwConfetti(legend) {
+        if (legend) {
             confetti({ particleCount: 220, spread: 110, startVelocity: 45, origin: { y: 0.55 }, colors: LEGEND_CONFETTI_COLORS });
 
             return;
