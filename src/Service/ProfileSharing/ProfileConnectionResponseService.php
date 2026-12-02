@@ -8,6 +8,7 @@ use App\Entity\ProfileConnection;
 use App\Enum\Entity\ProfileConnection\ProfileConnectionStatusEnum;
 use App\Exception\ProfileSharing\ProfileConnectionException;
 use App\Exception\ProfileSharing\ProfileConnectionFailureReasonEnum;
+use App\Service\WorkoutPartnership\WorkoutPartnershipCleaner;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Clock\ClockInterface;
 
@@ -20,6 +21,7 @@ final readonly class ProfileConnectionResponseService
     public function __construct(
         private EntityManagerInterface $entityManager,
         private ClockInterface $clock,
+        private WorkoutPartnershipCleaner $partnershipCleaner,
     ) {
     }
 
@@ -41,6 +43,7 @@ final readonly class ProfileConnectionResponseService
     public function revoke(ProfileConnection $connection): void
     {
         $this->transition($connection, ProfileConnectionStatusEnum::ACCEPTED, ProfileConnectionStatusEnum::REVOKED);
+        $this->partnershipCleaner->cancelPendingBetween($connection->requester, $connection->addressee);
 
         $this->entityManager->flush();
     }

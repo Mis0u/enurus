@@ -36,7 +36,9 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
  */
 class ProfileConnectionFixtures extends Fixture implements DependentFixtureInterface
 {
-    private const string HUB_USER_EMAIL = 'user-fixture-26-workout@test.com';
+    public const string HUB_USER_EMAIL = 'user-fixture-26-workout@test.com';
+
+    public const string CONNECTION_REFERENCE_PREFIX = 'user-connection-';
 
     private const int OTHER_USERS_COUNT = 10;
 
@@ -56,6 +58,7 @@ class ProfileConnectionFixtures extends Fixture implements DependentFixtureInter
             $other = $this->createUser($index);
             $this->makeDiscoverable($other, \sprintf('CNCT%02d', $index));
             $manager->persist($other);
+            $this->addReference(self::CONNECTION_REFERENCE_PREFIX . $index, $other);
 
             $connection = new ProfileConnection();
             $connection->requester = $hub;

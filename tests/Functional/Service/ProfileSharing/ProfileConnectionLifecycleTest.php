@@ -17,6 +17,7 @@ use App\Service\ProfileSharing\ProfileConnectionResponseService;
 use App\Service\ProfileSharing\ProfileLookupService;
 use App\Service\ProfileSharing\ProfileSharingRateLimitGuard;
 use App\Service\Security\RateLimiterService;
+use App\Service\WorkoutPartnership\WorkoutPartnershipCleaner;
 use App\Tests\Functional\Helper\ProfileSharingTestHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -76,7 +77,11 @@ final class ProfileConnectionLifecycleTest extends KernelTestCase
             $this->clock,
             $this->createStub(ProfileConnectionRequestNotifier::class),
         );
-        $this->responseService = new ProfileConnectionResponseService($this->entityManager, $this->clock);
+        $this->responseService = new ProfileConnectionResponseService(
+            $this->entityManager,
+            $this->clock,
+            $this->createStub(WorkoutPartnershipCleaner::class),
+        );
         $this->lookupService = new ProfileLookupService(
             $userRepository,
             $guard,

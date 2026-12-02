@@ -1187,6 +1187,14 @@ workout:
         title: Trainingstype
     weight: Gewicht
     weight_bodyweight: Gewicht (extra)
+workout_partnership:
+    email:
+        request:
+            body: "{nickname} geeft aan dat jullie op {date} samen hebben getraind. Bevestig het op je pagina Verbindingen zodat de vermelding bij jullie beide trainingen verschijnt."
+            cta: "Verzoek bekijken"
+            subject: "Samen getraind met {nickname}?"
+            title: "Samen trainen"
+            why: "Je ontvangt deze e-mail omdat een van je verbindingen heeft aangegeven met je te hebben getraind."
 year_in_review:
     banner:
         cta: "Ontdekken"

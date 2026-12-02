@@ -1187,6 +1187,14 @@ workout:
         title: Trainingsart
     weight: Gewicht
     weight_bodyweight: Gewicht (Zusatz)
+workout_partnership:
+    email:
+        request:
+            body: "{nickname} gibt an, am {date} mit dir trainiert zu haben. Bestätige es auf deiner Seite Verbindungen, damit der Hinweis bei euren beiden Trainings erscheint."
+            cta: "Anfrage ansehen"
+            subject: "Gemeinsames Training mit {nickname}?"
+            title: "Gemeinsames Training"
+            why: "Du erhältst diese E-Mail, weil eine deiner Verbindungen angegeben hat, mit dir trainiert zu haben."
 year_in_review:
     banner:
         cta: "Entdecken"

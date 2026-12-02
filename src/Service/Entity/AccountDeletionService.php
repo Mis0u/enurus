@@ -10,6 +10,7 @@ use App\Repository\DeletedAccountTraceRepository;
 use App\Repository\UserRepository;
 use App\Service\Email\EmailInterface;
 use App\Service\Utils\ImageUploadService;
+use App\Service\WorkoutPartnership\WorkoutPartnershipCleaner;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use function Symfony\Component\Clock\now;
@@ -35,6 +36,7 @@ readonly class AccountDeletionService
         private TranslatorInterface $translator,
         private ImageUploadService $imageUploadService,
         private LoggerInterface $logger,
+        private WorkoutPartnershipCleaner $partnershipCleaner,
     ) {
     }
 
@@ -146,6 +148,7 @@ readonly class AccountDeletionService
         $this->sendEmail($user, 'settings.account_deletion.deleted.subject', 'emails/account_deletion_deleted.html.twig');
         $this->recordDeletionTrace($user);
         $this->deletePhysicalFiles($user);
+        $this->partnershipCleaner->detachUser($user);
         $this->entityManager->remove($user);
     }
 
