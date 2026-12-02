@@ -4,15 +4,19 @@ import Swal from 'sweetalert2';
 import { enqueueCelebration } from '../../utils/celebration_queue.js';
 
 /**
- * Déclenché une fois par affichage (flash bag lu et vidé côté serveur) — pas de garde
- * anti-double-affichage nécessaire, le message ne réapparaît jamais après un rechargement.
+ * Déclenché une fois par affichage (flash bag lu et vidé côté serveur). L'élément quitte la page
+ * dès que ses données sont lues : resté dans le DOM, il partirait dans le cache de Turbo, qui
+ * rejouerait la popup à chaque retour sur la page.
  * Passe par `celebration_queue.js` pour ne jamais écraser une autre popup (badge débloqué).
  */
 export default class extends Controller {
     static values = { achievements: Array };
 
     connect() {
-        this.achievementsValue.forEach(achievement => {
+        const achievements = this.achievementsValue;
+
+        this.element.remove();
+        achievements.forEach(achievement => {
             enqueueCelebration(() => this.#celebrate(achievement));
         });
     }

@@ -54,6 +54,15 @@ describe('badge--unlocked controller', () => {
         }
     }
 
+    it('leaves the page once read, so that Turbo never caches it and replays it', async () => {
+        fireMock.mockResolvedValue({ isConfirmed: false });
+        connectWith();
+        await flush();
+
+        expect(document.querySelector('[data-controller="badge--unlocked"]')).toBeNull();
+        expect(fireMock.mock.calls[0][0].html.querySelector('svg.badge-svg')).not.toBeNull();
+    });
+
     it('shows the rendered badge, the text and both buttons', async () => {
         fireMock.mockResolvedValue({ isConfirmed: false });
         connectWith();
