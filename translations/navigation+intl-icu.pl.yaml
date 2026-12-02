@@ -1234,6 +1234,7 @@ workout_partnership:
         workout_already_linked: "Ten trening jest już powiązany ze wspólnym treningiem."
     flash:
         declined: "Prośba od {nickname} odrzucona."
+        withdrawn: "Wzmianka usunięta."
     inbox:
         claim: "{nickname} zaznacza, że trening „{workout}” z {date} był wspólny z Tobą."
         decline:
@@ -1244,6 +1245,13 @@ workout_partnership:
         summary: "{exercises, plural, one {# ćwiczenie} few {# ćwiczenia} many {# ćwiczeń} other {# ćwiczenia}} · {sets, plural, one {# seria} few {# serie} many {# serii} other {# serii}}"
         title: "Treningi do potwierdzenia"
         unavailable: "Ta prośba nie jest już dostępna: została anulowana lub już na nią odpowiedziano."
+    mention:
+        done_with: "Trening z {nickname}"
+        with: "z {nickname}"
+        withdraw:
+            button: "Usuń wzmiankę"
+            confirm_text: "Zniknie też z treningu {nickname} i nie będzie można wysłać nowej prośby dla tych treningów."
+            confirm_title: "Usunąć wzmiankę?"
     take_over:
         date_locked: "Data oryginalnego treningu: nie można jej zmienić."
         notice: "Trening przejęty od {nickname}: data jest taka sama jak w oryginalnym treningu."

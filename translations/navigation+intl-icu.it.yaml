@@ -1218,6 +1218,7 @@ workout_partnership:
         workout_already_linked: "Questo allenamento è già collegato a un allenamento in coppia."
     flash:
         declined: "Richiesta di {nickname} rifiutata."
+        withdrawn: "Menzione rimossa."
     inbox:
         claim: "{nickname} indica di aver fatto con te l''allenamento «{workout}» di {date}."
         decline:
@@ -1228,6 +1229,13 @@ workout_partnership:
         summary: "{exercises, plural, =1 {1 esercizio} other {# esercizi}} · {sets, plural, =1 {1 serie} other {# serie}}"
         title: "Allenamenti da confermare"
         unavailable: "Questa richiesta non è più disponibile: è stata annullata, oppure hai già risposto."
+    mention:
+        done_with: "Allenamento fatto con {nickname}"
+        with: "con {nickname}"
+        withdraw:
+            button: "Rimuovi la menzione"
+            confirm_text: "Sparirà anche dall'allenamento di {nickname} e non sarà più possibile una nuova richiesta per questi allenamenti."
+            confirm_title: "Rimuovere la menzione?"
     take_over:
         date_locked: "Data del suo allenamento: non può essere modificata."
         notice: "Allenamento ripreso da {nickname}: la data è quella del suo allenamento."

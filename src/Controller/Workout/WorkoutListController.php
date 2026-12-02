@@ -126,6 +126,7 @@ class WorkoutListController extends AbstractController
             'hasPrMap' => $data['hasPrMap'],
             'hasRepsRecordMap' => $data['hasRepsRecordMap'],
             'badgesMap' => $data['badgesMap'],
+            'partnerMentionMap' => $data['partnerMentionMap'],
         ]);
     }
 

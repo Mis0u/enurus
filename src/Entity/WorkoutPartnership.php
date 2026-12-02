@@ -139,6 +139,11 @@ class WorkoutPartnership
         return $this->requester === $user || $this->partner === $user;
     }
 
+    public function concernsWorkout(Workout $workout): bool
+    {
+        return $this->requesterWorkout === $workout || $this->partnerWorkout === $workout;
+    }
+
     /**
      * La partie de l'autre côté de cette séance : le partenaire pour la séance du demandeur, et
      * inversement ; null pour une séance étrangère à cette ligne.

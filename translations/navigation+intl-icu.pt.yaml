@@ -1218,6 +1218,7 @@ workout_partnership:
         workout_already_linked: "Este treino já está ligado a um treino a dois."
     flash:
         declined: "Pedido de {nickname} recusado."
+        withdrawn: "Menção retirada."
     inbox:
         claim: "{nickname} indica que fez contigo o treino «{workout}» de {date}."
         decline:
@@ -1228,6 +1229,13 @@ workout_partnership:
         summary: "{exercises, plural, =1 {1 exercício} other {# exercícios}} · {sets, plural, =1 {1 série} other {# séries}}"
         title: "Treinos por confirmar"
         unavailable: "Este pedido já não está disponível: foi cancelado ou já respondeste."
+    mention:
+        done_with: "Treino feito com {nickname}"
+        with: "com {nickname}"
+        withdraw:
+            button: "Retirar a menção"
+            confirm_text: "Também desaparecerá do treino de {nickname} e não será possível um novo pedido para estes treinos."
+            confirm_title: "Retirar a menção?"
     take_over:
         date_locked: "Data do treino original: não pode ser alterada."
         notice: "Treino retomado de {nickname}: a data é a do treino original."

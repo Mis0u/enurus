@@ -14,6 +14,8 @@ use App\Repository\WorkoutTonnageRepository;
 use App\Service\Badge\BadgeViewBuilder;
 use App\Service\Badge\View\BadgeTileView;
 use App\Service\Utils\WeightConverterService;
+use App\Service\WorkoutPartnership\WorkoutPartnerMention;
+use App\Service\WorkoutPartnership\WorkoutPartnerMentionBuilder;
 use Knp\Component\Pager\Pagination\PaginationInterface;
 use Knp\Component\Pager\PaginatorInterface;
 
@@ -38,6 +40,7 @@ final readonly class WorkoutListViewDataBuilder
         private WeightConverterService $weightConverter,
         private WorkoutRecordDetectionService $workoutRecordDetectionService,
         private BadgeViewBuilder $badgeViewBuilder,
+        private WorkoutPartnerMentionBuilder $partnerMentionBuilder,
     ) {
     }
 
@@ -52,6 +55,7 @@ final readonly class WorkoutListViewDataBuilder
      *     hasPrMap: array<string, bool>,
      *     hasRepsRecordMap: array<string, bool>,
      *     badgesMap: array<string, list<BadgeTileView>>,
+     *     partnerMentionMap: array<string, WorkoutPartnerMention>,
      * }
      */
     public function build(User $subject, User $viewer, array $filters, int $page, int $limit): array
@@ -79,6 +83,7 @@ final readonly class WorkoutListViewDataBuilder
             'hasPrMap' => $this->workoutRecordDetectionService->hasPrByWorkoutId($subject, $workoutIds),
             'hasRepsRecordMap' => $this->workoutRecordDetectionService->hasRepsRecordByWorkoutId($subject, $workoutIds),
             'badgesMap' => $this->badgeViewBuilder->buildForWorkouts(array_values($workoutIds), $viewer),
+            'partnerMentionMap' => $this->partnerMentionBuilder->forWorkouts(array_values(iterator_to_array($pagination)), $viewer),
         ];
     }
 

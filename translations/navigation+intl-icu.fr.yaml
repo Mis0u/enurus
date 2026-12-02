@@ -1218,6 +1218,7 @@ workout_partnership:
         workout_already_linked: "Cette séance est déjà liée à une séance à deux."
     flash:
         declined: "Demande de {nickname} refusée."
+        withdrawn: "Mention retirée."
     inbox:
         claim: "{nickname} indique avoir fait sa séance « {workout} » du {date} avec toi."
         decline:
@@ -1228,6 +1229,13 @@ workout_partnership:
         summary: "{exercises, plural, =1 {1 exercice} other {# exercices}} · {sets, plural, =1 {1 série} other {# séries}}"
         title: "Séances à confirmer"
         unavailable: "Cette demande n'est plus disponible : elle a été annulée, ou tu y as déjà répondu."
+    mention:
+        done_with: "Séance faite avec {nickname}"
+        with: "avec {nickname}"
+        withdraw:
+            button: "Retirer la mention"
+            confirm_text: "Elle disparaîtra aussi de la séance de {nickname}, et aucune nouvelle demande ne sera possible pour ces séances."
+            confirm_title: "Retirer la mention ?"
     take_over:
         date_locked: "Date de sa séance : elle ne peut pas être changée."
         notice: "Séance reprise de {nickname} : la date est celle de sa séance."

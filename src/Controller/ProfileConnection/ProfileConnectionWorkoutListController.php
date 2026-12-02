@@ -115,6 +115,7 @@ final class ProfileConnectionWorkoutListController extends AbstractController
             'hasRepsRecordMap' => $data['hasRepsRecordMap'],
             // Mêmes droits que la page de ses badges : rien si la connexion a masqué son widget Badges.
             'badgesMap' => $this->isGranted(ProfileConnectionVoter::VIEW_BADGES, $connection) ? $data['badgesMap'] : [],
+            'partnerMentionMap' => $data['partnerMentionMap'],
         ]);
     }
 

@@ -63,6 +63,7 @@
                         hasPr: hasPrMap[workout.id] ?? false,
                         hasRepsRecord: hasRepsRecordMap[workout.id] ?? false,
                         badges: badgesMap[workout.id ~ ''] ?? [],
+                        partnerMention: partnerMentionMap[workout.id ~ ''] ?? null,
                         user: app.user,
                         showUrl: path('app_profile_connection_workout_show', {id: connection.id, workoutId: workout.id}),
                         readOnly: true,

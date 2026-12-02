@@ -9,6 +9,7 @@ use App\Entity\Workout;
 use App\Security\Voter\WorkoutVoter;
 use App\Service\Badge\BadgeViewBuilder;
 use App\Service\Workout\WorkoutShowDataService;
+use App\Service\WorkoutPartnership\WorkoutPartnerMentionBuilder;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -33,6 +34,7 @@ class WorkoutShowController extends AbstractController
         Workout $workout,
         WorkoutShowDataService $workoutShowDataService,
         BadgeViewBuilder $badgeViewBuilder,
+        WorkoutPartnerMentionBuilder $partnerMentionBuilder,
     ): Response {
         $this->denyAccessUnlessGranted(WorkoutVoter::VIEW, $workout);
 
@@ -52,6 +54,7 @@ class WorkoutShowController extends AbstractController
             'allSecondarySvgIds' => $data['allSecondarySvgIds'],
             'user' => $user,
             'unlockedBadges' => $badgeViewBuilder->buildForWorkout($workout, $user),
+            'partnerMention' => $partnerMentionBuilder->forWorkout($workout, $user),
         ]);
     }
 }

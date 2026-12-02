@@ -111,4 +111,32 @@ class WorkoutPartnershipRepository extends ServiceEntityRepository
             ->getQuery()
             ->getSingleScalarResult();
     }
+
+    /**
+     * Séances à deux confirmées où figure au moins l'une de ces séances, d'un côté ou de l'autre.
+     *
+     * @param list<Workout> $workouts
+     *
+     * @return list<WorkoutPartnership>
+     */
+    public function findConfirmedInvolvingWorkouts(array $workouts): array
+    {
+        if ([] === $workouts) {
+            return [];
+        }
+
+        /** @var list<WorkoutPartnership> $partnerships */
+        $partnerships = $this->createQueryBuilder('p')
+            ->addSelect('requester', 'partner')
+            ->leftJoin('p.requester', 'requester')
+            ->leftJoin('p.partner', 'partner')
+            ->where('p.status = :confirmed')
+            ->andWhere('p.requesterWorkout IN (:workouts) OR p.partnerWorkout IN (:workouts)')
+            ->setParameter('confirmed', WorkoutPartnershipStatusEnum::CONFIRMED)
+            ->setParameter('workouts', $workouts)
+            ->getQuery()
+            ->getResult();
+
+        return $partnerships;
+    }
 }
