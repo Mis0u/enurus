@@ -3,8 +3,8 @@ section:
         intro: "Las insignias premian tu constancia y tus progresos, del bronce al rubí."
         open: "Ver mis insignias"
         points:
-            families: "4 familias: número de entrenamientos, antigüedad, regularidad (semanas de entrenamiento seguidas) y tonelaje acumulado. Cada una tiene 6 niveles: bronce, plata, oro, platino, esmeralda y rubí."
-            legend: "Consigue el rubí en las 4 familias para obtener la insignia suprema: « Leyenda Enurus »."
+            families: "5 familias: número de entrenamientos, antigüedad, regularidad (semanas de entrenamiento seguidas), tonelaje acumulado y binomio (entrenamientos en pareja, confirmados por tu compañero). Cada una tiene 6 niveles: bronce, plata, oro, platino, esmeralda y rubí."
+            legend: "Consigue el rubí en las 5 familias para obtener la insignia suprema: « Leyenda Enurus »."
             where: "Encuéntralas todas en « Mis insignias », con tu progreso hacia el siguiente nivel. Una nueva insignia se anuncia en cuanto la consigues."
         title: "Insignias"
     connections:
@@ -17,6 +17,7 @@ section:
             principle: "Una vez conectados, cada uno ve el panel del otro, en modo solo lectura."
             request: "Introduce el código de un amigo en « Añadir una conexión »: recibe tu solicitud (y un email, desactivable) y puede aceptarla o rechazarla."
             share: "Activa primero « Compartir mi perfil »: obtienes un código para dar a tus amigos, con la forma Alias#CÓDIGO."
+            together: "¿Entrenamiento con una conexión? Elígela en «Hecho con» al registrar tu entrenamiento. Recibe una solicitud (y un email, desactivable) en «Mis conexiones»: «Guardar su entrenamiento» copia tu entrenamiento para ella, en la misma fecha, y abre la ventana final (ciérrala para ajustar las series antes de guardar). También puede rechazarla. Una vez guardado, «Entrenamiento hecho con…» aparece en los dos entrenamientos y cuenta para las insignias «Binomio»; cualquiera puede quitar la mención."
         title: "Conexiones"
     dashboard:
         intro: "Tu panel resume tu actividad y se enriquece con cada entrenamiento."

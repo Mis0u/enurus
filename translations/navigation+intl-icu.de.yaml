@@ -23,6 +23,9 @@ badge:
         assiduity:
             description: "Gesamtzahl der Trainings"
             title: "Beständigkeit"
+        duo:
+            description: "Trainings mit einem Trainingspartner, von ihm bestätigt"
+            title: "Trainingspartner"
         regularity:
             description: "Aufeinanderfolgende Wochen mit mindestens einem Training · geplante Erholungswochen unterbrechen die Serie nicht"
             title: "Regelmäßigkeit"
@@ -33,7 +36,7 @@ badge:
             description: "Insgesamt gehobenes Gewicht seit Beginn"
             title: "Gesamtvolumen"
     legend:
-        description: "Hol dir den Rubin in allen 4 Kategorien. Du verlierst dieses Abzeichen, wenn ein Rubin wegfällt – außer dem für Treue, der bleibt dir."
+        description: "Hol dir den Rubin in allen 5 Kategorien. Du verlierst dieses Abzeichen, wenn ein Rubin wegfällt – außer dem für Treue, der bleibt dir."
         kicker: "Meta-Abzeichen"
         mystery_label: "Geheimes Abzeichen (gesperrt)"
         rubies_label: "Rubine pro Kategorie"
@@ -43,6 +46,7 @@ badge:
     max_reached: "Höchste Stufe erreicht"
     name:
         assiduity: "{count, plural, =1 {# Training} other {# Trainings}}"
+        duo: "{count, plural, =1 {# gemeinsames Training} other {# gemeinsame Trainings}}"
         legend: "Enurus-Legende"
         regularity: "{count, plural, =1 {# Woche} other {# Wochen}}"
         seniority_months: "{count, plural, =1 {# Monat} other {# Monate}}"
@@ -52,7 +56,7 @@ badge:
     popup:
         close: "Weiter"
         legend:
-            text: "Rubin in allen 4 Kategorien: Du hast den Gipfel erreicht."
+            text: "Rubin in allen 5 Kategorien: Du hast den Gipfel erreicht."
             title: "Enurus-Legende!"
         retroactive:
             text: "{count, plural, =1 {Dank deiner bisherigen Trainings hast du bereits # Abzeichen freigeschaltet.} other {Dank deiner bisherigen Trainings hast du bereits # Abzeichen freigeschaltet.}}"
@@ -63,12 +67,14 @@ badge:
         title: "{count, plural, =1 {Neues Abzeichen!} other {# neue Abzeichen!}}"
     progress:
         assiduity: "{current, number} / {target, number} Trainings"
+        duo: "{current, number} / {target, number} gemeinsame Trainings"
         regularity: "{current, number} / {target, number} Wo."
         seniority: "{current, number} / {target, number} Monate"
         tonnage: "{current, number} / {target, number} t"
         tonnage_lbs: "{current, number} / {target, number} lb"
     ribbon:
         assiduity: "{count, number}"
+        duo: "{count, number}"
         legend: "LEGENDE"
         regularity: "{count, number} WO"
         seniority_months: "{count, number} MON"

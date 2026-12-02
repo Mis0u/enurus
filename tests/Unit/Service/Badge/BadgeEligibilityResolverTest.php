@@ -46,14 +46,21 @@ final class BadgeEligibilityResolverTest extends TestCase
         self::assertSame(['regularity:1', 'regularity:2', 'regularity:3'], $ids);
     }
 
-    public function testLegendRequiresRubyInAllFourFamilies(): void
+    public function testDuoCountsTheConfirmedWorkoutsDoneTogether(): void
     {
-        $almost = $this->resolve(new BadgeProgress(workoutCount: 1000, seniorityMonths: 60, bestRegularityStreakWeeks: 208, totalTonnageKg: 9_999_000.0));
-        $all = $this->resolve(new BadgeProgress(workoutCount: 1000, seniorityMonths: 60, bestRegularityStreakWeeks: 208, totalTonnageKg: 10_000_000.0));
+        $ids = $this->resolve(new BadgeProgress(workoutCount: 0, seniorityMonths: 0, bestRegularityStreakWeeks: 0, totalTonnageKg: 0.0, workoutsTogetherCount: 15));
 
-        self::assertNotContains('legend:6', $almost);
+        self::assertSame(['duo:1', 'duo:2', 'duo:3'], $ids);
+    }
+
+    public function testLegendRequiresRubyInAllFiveFamilies(): void
+    {
+        $withoutDuoRuby = $this->resolve(new BadgeProgress(workoutCount: 1000, seniorityMonths: 60, bestRegularityStreakWeeks: 208, totalTonnageKg: 10_000_000.0, workoutsTogetherCount: 119));
+        $all = $this->resolve(new BadgeProgress(workoutCount: 1000, seniorityMonths: 60, bestRegularityStreakWeeks: 208, totalTonnageKg: 10_000_000.0, workoutsTogetherCount: 120));
+
+        self::assertNotContains('legend:6', $withoutDuoRuby);
         self::assertContains('legend:6', $all);
-        self::assertCount(25, $all);
+        self::assertCount(31, $all);
     }
 
     public function testKeysAreIndexedById(): void

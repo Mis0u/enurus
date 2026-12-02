@@ -7,8 +7,11 @@ namespace App\Tests\Functional\Security\WorkoutPartnership;
 use App\Entity\Exercise;
 use App\Entity\Workout;
 use App\Entity\WorkoutPartnership;
+use App\Enum\Badge\BadgeFamilyEnum;
+use App\Enum\Badge\BadgeTierEnum;
 use App\Enum\Entity\WorkoutPartnership\WorkoutPartnershipStatusEnum;
 use App\Repository\ExerciseRepository;
+use App\Repository\UserBadgeRepository;
 use App\Tests\Functional\Helper\WorkoutTestHelper;
 use App\Tests\Functional\Security\Trait\FunctionalTestTrait;
 use Doctrine\ORM\EntityManagerInterface;
@@ -128,6 +131,27 @@ final class WorkoutPartnershipResponseTest extends WebTestCase
             $this->requesterWorkoutOf($reloaded)->performedAt->format('Y-m-d'),
             $reloaded->partnerWorkout?->performedAt->format('Y-m-d'),
         );
+    }
+
+    public function testSavingTheTakenOverWorkoutUnlocksTheFirstDuoBadge(): void
+    {
+        $client = $this->login(self::PARTNER);
+        $partnership = $this->createPendingRequest();
+
+        $this->submitWorkout($client, [
+            'workout' => [
+                'partnership' => (string) $partnership->id,
+            ],
+        ]);
+
+        /** @var UserBadgeRepository $badgeRepository */
+        $badgeRepository = static::getContainer()->get(UserBadgeRepository::class);
+        $duoBadge = $badgeRepository->findOneBy([
+            'owner' => $this->getUserByEmail(self::PARTNER),
+            'family' => BadgeFamilyEnum::DUO,
+            'tier' => BadgeTierEnum::BRONZE,
+        ]);
+        self::assertNotNull($duoBadge);
     }
 
     public function testAWorkoutTakenOverFromAnAnsweredRequestIsSavedWithoutMention(): void

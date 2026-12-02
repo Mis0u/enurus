@@ -76,6 +76,11 @@
             <feDropShadow dx="-3" dy="0" stdDeviation="7" flood-color="#f43f5e" flood-opacity=".65"/>
             <feDropShadow dx="3" dy="0" stdDeviation="7" flood-color="#06b6d4" flood-opacity=".55"/>
         </filter>
+        {# Intérieur de l'écusson, dans le repère des icônes (décalées de 5 px vers le haut dans
+           `_badge.html.twig`) : découpe une icône qui va jusqu'aux bords (Binôme). #}
+        <clipPath id="badge-icon-clip">
+            <use href="#badge-shield" transform="translate(0 5) translate(60 66) scale(.8) translate(-60 -66)"/>
+        </clipPath>
         <path id="badge-shield" d="M18 10 H102 Q108 10 108 16 V54 Q108 98 60 126 Q12 98 12 54 V16 Q12 10 18 10 Z"/>
     </defs>
 </svg>

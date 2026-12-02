@@ -23,6 +23,9 @@ badge:
         assiduity:
             description: "Total number of workouts"
             title: "Consistency"
+        duo:
+            description: "Workouts done with a partner who confirmed them"
+            title: "Workout buddies"
         regularity:
             description: "Consecutive weeks with at least one workout · scheduled rest weeks don't break the streak"
             title: "Regularity"
@@ -33,7 +36,7 @@ badge:
             description: "Total lifted since day one"
             title: "Total volume"
     legend:
-        description: "Earn the ruby in all 4 families. You lose it if a ruby drops, except the seniority one, which is yours for good."
+        description: "Earn the ruby in all 5 families. You lose it if a ruby drops, except the seniority one, which is yours for good."
         kicker: "Meta-badge"
         mystery_label: "Mystery badge (locked)"
         rubies_label: "Rubies earned per family"
@@ -43,6 +46,7 @@ badge:
     max_reached: "Top tier reached"
     name:
         assiduity: "{count, plural, =1 {# workout} other {# workouts}}"
+        duo: "{count, plural, =1 {# workout together} other {# workouts together}}"
         legend: "Enurus Legend"
         regularity: "{count, plural, =1 {# week} other {# weeks}}"
         seniority_months: "{count, plural, =1 {# month} other {# months}}"
@@ -52,7 +56,7 @@ badge:
     popup:
         close: "Continue"
         legend:
-            text: "Ruby in all 4 families: you've reached the top."
+            text: "Ruby in all 5 families: you've reached the top."
             title: "Enurus Legend!"
         retroactive:
             text: "{count, plural, =1 {You've already unlocked # badge thanks to your past workouts.} other {You've already unlocked # badges thanks to your past workouts.}}"
@@ -63,12 +67,14 @@ badge:
         title: "{count, plural, =1 {New badge!} other {# new badges!}}"
     progress:
         assiduity: "{current, number} / {target, number} workouts"
+        duo: "{current, number} / {target, number} workouts together"
         regularity: "{current, number} / {target, number} wks"
         seniority: "{current, number} / {target, number} months"
         tonnage: "{current, number} / {target, number} t"
         tonnage_lbs: "{current, number} / {target, number} lb"
     ribbon:
         assiduity: "{count, number}"
+        duo: "{count, number}"
         legend: "LEGEND"
         regularity: "{count, number} WK"
         seniority_months: "{count, plural, =1 {# MONTH} other {# MONTHS}}"

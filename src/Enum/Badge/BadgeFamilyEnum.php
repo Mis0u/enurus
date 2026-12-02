@@ -23,6 +23,11 @@ enum BadgeFamilyEnum: string
     /** Tonnage cumulé, en tonnes (stocké en kg en base, comme tout poids). */
     case TONNAGE = 'tonnage';
 
+    /**
+     * Séances faites avec un partenaire, confirmées par lui (`WorkoutPartnership`).
+     */
+    case DUO = 'duo';
+
     case LEGEND = 'legend';
 
     /**
@@ -30,7 +35,7 @@ enum BadgeFamilyEnum: string
      */
     public static function milestoneFamilies(): array
     {
-        return [self::ASSIDUITY, self::SENIORITY, self::REGULARITY, self::TONNAGE];
+        return [self::ASSIDUITY, self::SENIORITY, self::REGULARITY, self::TONNAGE, self::DUO];
     }
 
     /**
@@ -43,6 +48,7 @@ enum BadgeFamilyEnum: string
             self::SENIORITY => [1, 6, 12, 24, 36, 60],
             self::REGULARITY => [4, 12, 26, 52, 104, 208],
             self::TONNAGE => [10, 100, 500, 1000, 5000, 10000],
+            self::DUO => [1, 5, 15, 30, 60, 120],
             self::LEGEND => [],
         };
     }

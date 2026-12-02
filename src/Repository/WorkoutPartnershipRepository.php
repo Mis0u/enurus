@@ -139,4 +139,20 @@ class WorkoutPartnershipRepository extends ServiceEntityRepository
 
         return $partnerships;
     }
+
+    /**
+     * Séances de l'utilisateur faites à deux et confirmées (famille de badges Duo). Une séance
+     * supprimée ne compte plus, même si la mention reste figée chez l'autre.
+     */
+    public function countConfirmedWorkoutsOf(User $user): int
+    {
+        return (int) $this->createQueryBuilder('p')
+            ->select('COUNT(p.id)')
+            ->where('p.status = :confirmed')
+            ->andWhere('(p.requester = :user AND p.requesterWorkout IS NOT NULL) OR (p.partner = :user AND p.partnerWorkout IS NOT NULL)')
+            ->setParameter('confirmed', WorkoutPartnershipStatusEnum::CONFIRMED)
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }

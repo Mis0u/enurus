@@ -62,23 +62,43 @@ final class BadgeCrossingLocatorTest extends TestCase
         self::assertNull($this->locate(new BadgeKey(BadgeFamilyEnum::SENIORITY, BadgeTierEnum::GOLD), []));
     }
 
+    public function testDuoIsCrossedByTheNthWorkoutDoneTogether(): void
+    {
+        $timeline = $this->weeklyTimeline(8, doneTogetherEvery: 2);
+
+        $crossing = $this->located(new BadgeKey(BadgeFamilyEnum::DUO, BadgeTierEnum::BRONZE), $timeline);
+
+        self::assertSame('w2', $crossing->workoutId);
+    }
+
+    public function testDuoNotYetReachedHasNoCrossing(): void
+    {
+        self::assertNull($this->locate(new BadgeKey(BadgeFamilyEnum::DUO, BadgeTierEnum::SILVER), $this->weeklyTimeline(8, doneTogetherEvery: 2)));
+    }
+
     public function testLegendHasNoCrossingUnlessEveryRubyIsReached(): void
     {
         self::assertNull($this->locate(BadgeKey::legend(), $this->weeklyTimeline(20)));
     }
 
     /**
-     * Une séance par semaine, le lundi à 18h, à partir du 06/04/2026 : w1, w2, …
+     * Une séance par semaine, le lundi à 18h, à partir du 06/04/2026 : w1, w2, … Avec
+     * `$doneTogetherEvery`, une séance sur N est faite à deux (w2, w4… pour 2).
      *
      * @return list<WorkoutTimelineEntry>
      */
-    private function weeklyTimeline(int $count, float $tonnageKg = 1000.0): array
+    private function weeklyTimeline(int $count, float $tonnageKg = 1000.0, int $doneTogetherEvery = 0): array
     {
         $timeline = [];
         $monday = new \DateTimeImmutable('2026-04-06 18:00:00');
 
         for ($i = 1; $i <= $count; $i++) {
-            $timeline[] = new WorkoutTimelineEntry('w' . $i, $monday->modify(\sprintf('+%d weeks', $i - 1)), $tonnageKg);
+            $timeline[] = new WorkoutTimelineEntry(
+                'w' . $i,
+                $monday->modify(\sprintf('+%d weeks', $i - 1)),
+                $tonnageKg,
+                0 !== $doneTogetherEvery && 0 === $i % $doneTogetherEvery,
+            );
         }
 
         return $timeline;

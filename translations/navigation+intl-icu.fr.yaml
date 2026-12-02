@@ -23,6 +23,9 @@ badge:
         assiduity:
             description: "Nombre total de séances"
             title: "Assiduité"
+        duo:
+            description: "Séances faites avec un partenaire et confirmées par lui"
+            title: "Binôme"
         regularity:
             description: "Semaines d'affilée avec au moins une séance · les semaines de repos programmées ne cassent pas la série"
             title: "Régularité"
@@ -33,7 +36,7 @@ badge:
             description: "Total soulevé depuis le début"
             title: "Tonnage cumulé"
     legend:
-        description: "Décroche le rubis dans les 4 familles. Tu le perds si un rubis retombe, sauf celui d'ancienneté qui reste acquis."
+        description: "Décroche le rubis dans les 5 familles. Tu le perds si un rubis retombe, sauf celui d'ancienneté qui reste acquis."
         kicker: "Méta-badge"
         mystery_label: "Badge mystère (verrouillé)"
         rubies_label: "Rubis obtenus par famille"
@@ -43,6 +46,7 @@ badge:
     max_reached: "Palier maximum atteint"
     name:
         assiduity: "{count, plural, =1 {# séance} other {# séances}}"
+        duo: "{count, plural, =1 {# séance à deux} other {# séances à deux}}"
         legend: "Légende Enurus"
         regularity: "{count, plural, =1 {# semaine} other {# semaines}}"
         seniority_months: "{count, plural, other {# mois}}"
@@ -52,7 +56,7 @@ badge:
     popup:
         close: "Continuer"
         legend:
-            text: "Rubis dans les 4 familles : tu as atteint le sommet."
+            text: "Rubis dans les 5 familles : tu as atteint le sommet."
             title: "Légende Enurus !"
         retroactive:
             text: "{count, plural, =1 {Tu as déjà débloqué # badge grâce à tes séances passées.} other {Tu as déjà débloqué # badges grâce à tes séances passées.}}"
@@ -63,12 +67,14 @@ badge:
         title: "{count, plural, =1 {Nouveau badge !} other {# nouveaux badges !}}"
     progress:
         assiduity: "{current, number} / {target, number} séances"
+        duo: "{current, number} / {target, number} séances à deux"
         regularity: "{current, number} / {target, number} sem."
         seniority: "{current, number} / {target, number} mois"
         tonnage: "{current, number} / {target, number} t"
         tonnage_lbs: "{current, number} / {target, number} lb"
     ribbon:
         assiduity: "{count, number}"
+        duo: "{count, number}"
         legend: "LÉGENDE"
         regularity: "{count, number} SEM"
         seniority_months: "{count, number} MOIS"

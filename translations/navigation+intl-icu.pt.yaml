@@ -23,6 +23,9 @@ badge:
         assiduity:
             description: "Número total de treinos"
             title: "Constância"
+        duo:
+            description: "Treinos feitos com um parceiro que os confirmou"
+            title: "Dupla"
         regularity:
             description: "Semanas seguidas com pelo menos um treino · as semanas de descanso programadas não quebram a sequência"
             title: "Regularidade"
@@ -33,7 +36,7 @@ badge:
             description: "Total levantado desde o início"
             title: "Volume acumulado"
     legend:
-        description: "Conquista o rubi nas 4 famílias. Perdes esta insígnia se um rubi cair, exceto o da antiguidade, que é teu para sempre."
+        description: "Conquista o rubi nas 5 famílias. Perdes esta insígnia se um rubi cair, exceto o da antiguidade, que é teu para sempre."
         kicker: "Meta-insígnia"
         mystery_label: "Insígnia misteriosa (bloqueada)"
         rubies_label: "Rubis obtidos por família"
@@ -43,6 +46,7 @@ badge:
     max_reached: "Nível máximo atingido"
     name:
         assiduity: "{count, plural, =1 {# treino} other {# treinos}}"
+        duo: "{count, plural, =1 {# treino a dois} other {# treinos a dois}}"
         legend: "Lenda Enurus"
         regularity: "{count, plural, =1 {# semana} other {# semanas}}"
         seniority_months: "{count, plural, =1 {# mês} other {# meses}}"
@@ -52,7 +56,7 @@ badge:
     popup:
         close: "Continuar"
         legend:
-            text: "Rubi nas 4 famílias: chegaste ao topo."
+            text: "Rubi nas 5 famílias: chegaste ao topo."
             title: "Lenda Enurus!"
         retroactive:
             text: "{count, plural, =1 {Já desbloqueaste # insígnia graças aos teus treinos anteriores.} other {Já desbloqueaste # insígnias graças aos teus treinos anteriores.}}"
@@ -63,12 +67,14 @@ badge:
         title: "{count, plural, =1 {Nova insígnia!} other {# novas insígnias!}}"
     progress:
         assiduity: "{current, number} / {target, number} treinos"
+        duo: "{current, number} / {target, number} treinos a dois"
         regularity: "{current, number} / {target, number} sem."
         seniority: "{current, number} / {target, number} meses"
         tonnage: "{current, number} / {target, number} t"
         tonnage_lbs: "{current, number} / {target, number} lb"
     ribbon:
         assiduity: "{count, number}"
+        duo: "{count, number}"
         legend: "LENDA"
         regularity: "{count, number} SEM"
         seniority_months: "{count, plural, =1 {# MÊS} other {# MESES}}"

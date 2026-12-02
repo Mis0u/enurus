@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\User;
+use App\Entity\WorkoutPartnership;
 use App\Enum\Entity\Exercise\MeasurementType;
+use App\Enum\Entity\WorkoutPartnership\WorkoutPartnershipStatusEnum;
 use DateTimeImmutable;
 use Doctrine\ORM\AbstractQuery;
 
@@ -101,18 +103,24 @@ class WorkoutTonnageRepository
     /**
      * Toutes les séances de l'utilisateur (id, date, tonnage en kg), de la plus ancienne à la plus
      * récente — l'id départage deux séances à la même heure (UUIDv7, ordre de création). Sert à
-     * dater le franchissement d'un palier de badge.
+     * dater le franchissement d'un palier de badge. `doneTogether` : séance d'une séance à deux
+     * confirmée (famille Duo).
      *
-     * @return list<array{id: string, performedAt: DateTimeImmutable, tonnage: float}>
+     * @return list<array{id: string, performedAt: DateTimeImmutable, tonnage: float, doneTogether: bool}>
      */
     public function findTimelineByUser(User $user): array
     {
-        /** @var array<int, array{id: mixed, performedAt: DateTimeImmutable, tonnage: mixed}> $rows */
+        /** @var array<int, array{id: mixed, performedAt: DateTimeImmutable, tonnage: mixed, doneTogether: mixed}> $rows */
         $rows = $this->workoutRepository->createQueryBuilder('w')
             ->select('w.id as id', 'w.performedAt as performedAt')
             ->addSelect(self::TONNAGE_SUBQUERY_DQL)
+            ->addSelect(\sprintf(
+                'CASE WHEN EXISTS (SELECT partnership.id FROM %s partnership WHERE partnership.status = :confirmed AND (partnership.requesterWorkout = w OR partnership.partnerWorkout = w)) THEN true ELSE false END as doneTogether',
+                WorkoutPartnership::class,
+            ))
             ->andWhere('w.owner = :user')
             ->setParameter('user', $user)
+            ->setParameter('confirmed', WorkoutPartnershipStatusEnum::CONFIRMED)
             ->orderBy('w.performedAt', 'ASC')
             ->addOrderBy('w.id', 'ASC')
             ->getQuery()
@@ -122,6 +130,7 @@ class WorkoutTonnageRepository
             'id' => \is_scalar($row['id']) || $row['id'] instanceof \Stringable ? (string) $row['id'] : throw new \LogicException('Unexpected workout id type.'),
             'performedAt' => $row['performedAt'],
             'tonnage' => is_numeric($row['tonnage']) ? (float) $row['tonnage'] : 0.0,
+            'doneTogether' => true === $row['doneTogether'],
         ], $rows));
     }
 

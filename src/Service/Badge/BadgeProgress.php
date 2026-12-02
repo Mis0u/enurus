@@ -19,6 +19,7 @@ final readonly class BadgeProgress
         public int $seniorityMonths,
         public int $bestRegularityStreakWeeks,
         public float $totalTonnageKg,
+        public int $workoutsTogetherCount = 0,
     ) {
     }
 
@@ -29,6 +30,7 @@ final readonly class BadgeProgress
             BadgeFamilyEnum::SENIORITY => $this->seniorityMonths,
             BadgeFamilyEnum::REGULARITY => $this->bestRegularityStreakWeeks,
             BadgeFamilyEnum::TONNAGE => $this->totalTonnageKg / self::KG_PER_TONNE,
+            BadgeFamilyEnum::DUO => $this->workoutsTogetherCount,
             BadgeFamilyEnum::LEGEND => throw new \LogicException('The legend badge has no progress value.'),
         };
     }

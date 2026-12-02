@@ -44,6 +44,13 @@ final class BadgeFamilyEnumTest extends TestCase
         self::assertSame(1000, BadgeFamilyEnum::ASSIDUITY->thresholdOf(BadgeTierEnum::RUBY));
         self::assertSame(60, BadgeFamilyEnum::SENIORITY->thresholdOf(BadgeTierEnum::RUBY));
         self::assertSame(10000, BadgeFamilyEnum::TONNAGE->thresholdOf(BadgeTierEnum::RUBY));
+        self::assertSame(1, BadgeFamilyEnum::DUO->thresholdOf(BadgeTierEnum::BRONZE));
+        self::assertSame(120, BadgeFamilyEnum::DUO->thresholdOf(BadgeTierEnum::RUBY));
+    }
+
+    public function testDuoCountsTowardsTheLegend(): void
+    {
+        self::assertContains(BadgeFamilyEnum::DUO, BadgeFamilyEnum::milestoneFamilies());
     }
 
     public function testLegendHasNoThreshold(): void
@@ -61,6 +68,7 @@ final class BadgeFamilyEnumTest extends TestCase
         self::assertTrue(BadgeFamilyEnum::ASSIDUITY->isRevocable());
         self::assertTrue(BadgeFamilyEnum::REGULARITY->isRevocable());
         self::assertTrue(BadgeFamilyEnum::TONNAGE->isRevocable());
+        self::assertTrue(BadgeFamilyEnum::DUO->isRevocable());
         self::assertTrue(BadgeFamilyEnum::LEGEND->isRevocable());
     }
 }

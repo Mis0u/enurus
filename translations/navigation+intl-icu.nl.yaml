@@ -23,6 +23,9 @@ badge:
         assiduity:
             description: "Totaal aantal trainingen"
             title: "Toewijding"
+        duo:
+            description: "Trainingen met een trainingspartner, door hem of haar bevestigd"
+            title: "Trainingsmaatjes"
         regularity:
             description: "Opeenvolgende weken met minstens één training · geplande rustweken onderbreken de reeks niet"
             title: "Regelmaat"
@@ -33,7 +36,7 @@ badge:
             description: "Totaal geheven gewicht sinds het begin"
             title: "Totaal volume"
     legend:
-        description: "Behaal de robijn in alle 4 families. Je verliest deze badge als een robijn wegvalt, behalve die van anciënniteit: die blijft van jou."
+        description: "Behaal de robijn in alle 5 families. Je verliest deze badge als een robijn wegvalt, behalve die van anciënniteit: die blijft van jou."
         kicker: "Meta-badge"
         mystery_label: "Mysterieuze badge (vergrendeld)"
         rubies_label: "Robijnen per familie"
@@ -43,6 +46,7 @@ badge:
     max_reached: "Hoogste niveau bereikt"
     name:
         assiduity: "{count, plural, =1 {# training} other {# trainingen}}"
+        duo: "{count, plural, =1 {# gezamenlijke training} other {# gezamenlijke trainingen}}"
         legend: "Enurus-legende"
         regularity: "{count, plural, =1 {# week} other {# weken}}"
         seniority_months: "{count, plural, =1 {# maand} other {# maanden}}"
@@ -52,7 +56,7 @@ badge:
     popup:
         close: "Doorgaan"
         legend:
-            text: "Robijn in alle 4 families: je hebt de top bereikt."
+            text: "Robijn in alle 5 families: je hebt de top bereikt."
             title: "Enurus-legende!"
         retroactive:
             text: "{count, plural, =1 {Dankzij je eerdere trainingen heb je al # badge vrijgespeeld.} other {Dankzij je eerdere trainingen heb je al # badges vrijgespeeld.}}"
@@ -63,12 +67,14 @@ badge:
         title: "{count, plural, =1 {Nieuwe badge!} other {# nieuwe badges!}}"
     progress:
         assiduity: "{current, number} / {target, number} trainingen"
+        duo: "{current, number} / {target, number} gezamenlijke trainingen"
         regularity: "{current, number} / {target, number} wk"
         seniority: "{current, number} / {target, number} maanden"
         tonnage: "{current, number} / {target, number} t"
         tonnage_lbs: "{current, number} / {target, number} lb"
     ribbon:
         assiduity: "{count, number}"
+        duo: "{count, number}"
         legend: "LEGENDE"
         regularity: "{count, number} WK"
         seniority_months: "{count, number} MND"

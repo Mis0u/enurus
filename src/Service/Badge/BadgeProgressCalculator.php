@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service\Badge;
 
 use App\Entity\User;
+use App\Repository\WorkoutPartnershipRepository;
 use App\Repository\WorkoutRepository;
 use App\Repository\WorkoutStatsRepository;
 use App\Repository\WorkoutTonnageRepository;
@@ -27,6 +28,7 @@ readonly class BadgeProgressCalculator
         private DeloadPeriodSetService $deloadPeriodSetService,
         private WeeklyStreakCalculator $weeklyStreakCalculator,
         private ClockInterface $clock,
+        private WorkoutPartnershipRepository $workoutPartnershipRepository,
     ) {
     }
 
@@ -43,6 +45,7 @@ readonly class BadgeProgressCalculator
                 $now,
             ),
             totalTonnageKg: $this->workoutTonnageRepository->sumTotalByUser($user),
+            workoutsTogetherCount: $this->workoutPartnershipRepository->countConfirmedWorkoutsOf($user),
         );
     }
 

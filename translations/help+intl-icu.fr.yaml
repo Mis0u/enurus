@@ -3,8 +3,8 @@ section:
         intro: "Des badges récompensent ta constance et tes progrès, du bronze au rubis."
         open: "Voir mes badges"
         points:
-            families: "4 familles : nombre de séances, ancienneté, régularité (semaines d'entraînement d'affilée) et tonnage cumulé. Chacune compte 6 niveaux : bronze, argent, or, platine, émeraude et rubis."
-            legend: "Décroche le rubis dans les 4 familles pour obtenir le badge ultime : « Légende Enurus »."
+            families: "5 familles : nombre de séances, ancienneté, régularité (semaines d'entraînement d'affilée), tonnage cumulé et binôme (séances à deux, confirmées par ton partenaire). Chacune compte 6 niveaux : bronze, argent, or, platine, émeraude et rubis."
+            legend: "Décroche le rubis dans les 5 familles pour obtenir le badge ultime : « Légende Enurus »."
             where: "Retrouve-les tous dans « Mes badges », avec ta progression vers le prochain palier. Un nouveau badge est annoncé dès que tu l'obtiens."
         title: "Badges"
     connections:
@@ -17,6 +17,7 @@ section:
             principle: "Une fois connectés, vous voyez chacun le tableau de bord de l'autre, en lecture seule."
             request: "Saisis le code d'un ami dans « Ajouter une connexion » : il reçoit ta demande (et un email, désactivable) et peut l'accepter ou la refuser."
             share: "Active d'abord « Partage de mon profil » : tu obtiens un code à donner à tes amis, sous la forme Alias#CODE."
+            together: "Entraînement avec une connexion ? Choisis-la dans « Faite avec » en enregistrant ta séance. Elle reçoit une demande (et un email, désactivable) dans « Mes connexions » : « Enregistrer sa séance » recopie ta séance chez elle, à la même date, et ouvre la fenêtre de fin (ferme-la pour ajuster les séries avant de valider). Elle peut aussi refuser. Une fois enregistrée, « Séance faite avec… » s'affiche sur vos deux séances et compte pour les badges « Binôme » ; chacun peut retirer la mention."
         title: "Connexions"
     dashboard:
         intro: "Ton tableau de bord résume ton activité et s'enrichit au fil de tes séances."
