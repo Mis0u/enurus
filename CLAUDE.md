@@ -129,6 +129,10 @@ limiteurs par IP sont partagés entre visiteurs. Les options de cookie de sessio
 (`cookie_secure`, `cookie_samesite`) restent déclarées explicitement : le cookie remember-me ne les
 hérite que si elles sont écrites.
 
+Sentry (`config/packages/sentry.yaml`, prod) ignore les 404 (`NotFoundHttpException`) : bruit des
+robots qui sondent le site. Les chemins de sondage courants (`.env`, `.git`, `wp-`, `.php`…) sont
+aussi bloqués par une règle WAF Cloudflare, configurée dans le tableau de bord, hors dépôt.
+
 Un Voter par entité avec attributs `_VIEW`/`_EDIT`/`_DELETE` (ex. `WorkoutVoter`, `RoutineVoter`,
 `ExerciseVoter`). Règle unique et centralisée : `$entity->owner === $user`. Jamais de vérification
 de propriété dupliquée dans un controller. Pas de voter `_LIST` : une liste n'est pas une ressource
