@@ -13,6 +13,12 @@ when@prod:
             # RoutineVoter, ExerciseVoter) sur un utilisateur authentifié tentant d'accéder à la
             # ressource d'un autre — accepté comme bruit ici (décision actée) plutôt qu'un filtrage
             # ciblé via before_send, pour rester simple.
+            # NotFoundHttpException : un 404 n'est pas une erreur applicative. Les robots qui
+            # sondent le site (/.env.bak, /.git/config, wp-login.php…) en généraient des milliers
+            # par mois (ENURUS-3, 6 000+ occurrences, 0 utilisateur), noyant les vraies erreurs.
+            # Les chemins de sondage les plus courants sont aussi bloqués en amont par une règle
+            # WAF Cloudflare (hors dépôt).
             ignore_exceptions:
                 - Symfony\Component\Security\Core\Exception\LazyResponseException
                 - Symfony\Component\Security\Core\Exception\AccessDeniedException
+                - Symfony\Component\HttpKernel\Exception\NotFoundHttpException
